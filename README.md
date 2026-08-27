@@ -1,11 +1,11 @@
-Mohamed Yasser — AI Automation Engineer
+# Mohamed Yasser — AI Automation Engineer Portfolio
 
-AI Automation Engineer specializing in AI Agents,
-n8n workflow automation, API integrations and
-intelligent business systems.
+A comic-book inspired portfolio for Mohamed Yasser, focused on AI Automation, n8n, AI Agents, APIs, and Backend Development.
 
-Portfolio:
-[Live Website]
+## Training
+- NTI × ITIDA — MEAN-Stack Web Development
+- 120 hours
+- Score: 98.5%
+- 26 July – 20 August 2026
 
-Tech:
-n8n · AI Agents · APIs · Docker · SQL · Node.js
+Open `index.html` locally or deploy the project as a static site.
