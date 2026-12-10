@@ -1,58 +1,49 @@
-# Mohamed Yasser — Spider-Man Comic Portfolio
+# Mohamed Yasser — Spider-Verse Comic Portfolio (Issue #02)
 
-This is a stronger Spider-Man/comic-book visual direction for the supplied CV.
+An interactive Spider-Man / Spider-Verse comic-book portfolio showcasing AI automation workflows, production backend engineering (Node.js / Express / MongoDB), and full-stack ERP/CRM integrations.
 
-Run:
-- Extract the ZIP.
-- Open `index.html` with Live Server or directly in a browser.
-- No npm installation is required.
+## Run Locally
 
-The design uses an original spider/comic visual language: red/blue/black palette, web textures, comic panels, issue/chapter framing, city scene, spider-inspired hero character, POW sticker and web-themed interactions. It does not depend on official Marvel/Spider-Man image assets.
+- Open `index.html` with Live Server or serve the directory over HTTP (for example: `python -m http.server 8765`).
+- Zero build step or npm installation required.
 
-CV-derived content:
-- AI Automation Engineer
-- n8n, AI Agents, APIs, Docker, SQL, HTML/CSS, OOP, DSA
-- EDITH
-- Real Estate AI Assistant
-- AI Startup Validator
-- AI Learning Agent
-- AI Clinic Booking System (Backend + Automation — Node.js, Express, MongoDB)
-- AI Sales Assistant + CRM (Backend + Automation — Node.js, Express, MongoDB)
-- Restaurant CRM System (Backend + Automation — Node.js, Express, MongoDB)
+## Featured Flagship: Alsaeh (السايح) AI Automation
 
-## How to add your photos (إزاي تضيف صورك)
+- **WhatsApp AI Customer Service (`alsaeh-whatsapp-ai`):** 205-node n8n orchestration, deterministic conversation state engine, ERP car rate grounding, 5 Data Tables, and automated regression test coverage.
+- **Telegram Multimodal & Follow-up Recovery (`alsaeh-ai-automation`):** Text/voice/photo input routing, short-lived optimistic locking for scheduled lead recovery, human escalation flags, and Google Drive price cards.
 
-The `images/` folder is empty on purpose. Drop your files there using these exact
-names and they will appear automatically — no HTML editing needed. Until a file
-exists, that spot shows a placeholder box so you know where to put it.
+## Missions Included
 
-مجلد `images/` فاضي عن قصد. حط الصور بالاسماء دي بالظبط وهتظهر لوحدها من غير ما تعدّل أي كود.
-لحد ما تحط الصورة، هيظهر مكانها مربع placeholder يوضحلك مكانها بالظبط.
+1. **Alsaeh (السايح) — AI Booking & ERP Automation** (Flagship)
+2. **EDITH V3** — Personal AI Assistant (Telegram, Gemini, Notion, Gmail, MCP)
+3. **AI Clinic Booking System** — Dental Clinic Automation + Node.js/Express/MongoDB
+4. **AI Sales Assistant + CRM** — Telegram Sales Agent + Payment Proof + CRM
+5. **Restaurant CRM System** — Intent Router + Supabase RAG + Node.js/Express/MongoDB
+6. **Shopify AI Store Assistant** — WhatsApp Text & Voice (STT/TTS) Store Ops
+7. **Real Estate AI Assistant** — Gemini + Supabase Vector + Google Calendar
+8. **AI Startup Validator** — 5-Agent Parallel Business & Market Analyzer
+9. **CV Analyzer & Skill Gap AI** — PDF Extraction + Adzuna Live Jobs Benchmark
 
-| File name (اسم الملف) | Where it shows (فين بتظهر) |
+## Visual & Interactive Features
+
+- Spider-Verse comic palette, Ben-Day halftone dot overlay, chromatic offset titles, and swinging hero rig with non-overlapping ID card & sticker stage.
+- Interactive **Web-Shooter FX** (`THWIP!`) canvas + comic onomatopoeia popups (`POW!`, `ZAP!`, `AUTOMATED!`, `SHIPPED!`).
+- Web scroll-progress bar, active chapter highlighting, and responsive mobile comic drawer menu.
+- Filterable Missions toolbar (`ALL MISSIONS`, `ALSAEH / ERP`, `AI AGENTS & N8N`, `BACKEND + CRM`).
+- Enhanced Mission & Certificate Lightbox with Prev/Next keyboard navigation, vector architecture previews, and direct GitHub repository links.
+
+## Assets (`images/` & `cv.pdf`)
+
+| File | Location |
 |---|---|
-| `images/profile.jpg` | Your personal photo (comic ID card) in the Hero section |
-| `images/edith.jpg` | EDITH project card |
-| `images/real-estate.jpg` | Real Estate AI project card |
-| `images/startup-validator.jpg` | Startup Validator project card |
-| `images/learning-agent.jpg` | Learning Agent project card |
-| `images/dental-clinic.jpg` | AI Clinic Booking System project card |
-| `images/ai-sales-crm.jpg` | AI Sales Assistant + CRM project card |
-| `images/restaurant-crm.jpg` | Restaurant CRM System project card |
-
-Tip: keep screenshots roughly landscape (e.g. 800×500px) so they crop nicely
-inside the comic panels.
-
-
-## Training & CV
-
-The portfolio now includes:
-- NTI × ITIDA MEAN-Stack Web Development training
-- 120 hours, 26 July – 20 August 2026
-- Training score: 98.5%
-- NTI training certificate at `images/nti-certificate.png`
-- Full CV at `cv.pdf`
-- Navigation links for Training and CV
-
-- 1 Million Prompters — AI Prompting Initiative certificate
-- Certificate image at `images/1-million-prompters-certificate.png`
+| `images/profile.jpg` | Hero comic ID card |
+| `images/edith.jpg` | EDITH V3 mission card |
+| `images/dental-clinic.jpg` | AI Clinic Booking System card |
+| `images/ai-sales-crm.jpg` | AI Sales Assistant + CRM card |
+| `images/restaurant-crm.jpg` | Restaurant CRM System card |
+| `images/real-estate.jpg` | Real Estate AI Assistant card |
+| `images/startup-validator.jpg` | AI Startup Validator card |
+| `images/cv-analyzer.jpg` | CV Analyzer card |
+| `images/nti-certificate.png` | NTI × ITIDA MEAN-Stack Training Certificate |
+| `images/1-million-prompters-certificate.png` | 1 Million Prompters Certificate |
+| `cv.pdf` | Full downloadable CV |

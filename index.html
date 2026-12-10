@@ -3,48 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MOHAMED YASSER — AI Automation Engineer & Backend Developer (Node.js)</title>
+<title>MOHAMED YASSER — AI Automation Engineer &amp; Backend Developer (Node.js)</title>
+<meta name="description" content="Mohamed Yasser Gaber — AI Automation Engineer &amp; Backend Developer (Node.js). Building production AI agents, n8n workflows, ERP integrations, and Node.js/Express/MongoDB backends including Alsaeh AI Automation.">
+<meta property="og:title" content="MOHAMED YASSER — AI Automation Engineer &amp; Backend Developer">
+<meta property="og:description" content="Spider-Verse comic portfolio showcasing Alsaeh AI Automation, EDITH V3, and full-stack Node.js + n8n production systems.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ed1c24' stroke='%23111' stroke-width='4'/%3E%3Cpath d='M32 18c-5 0-8 4-8 8 0 2 1 4 2 5-3 3-4 8-4 13 0 6 4 10 10 10s10-4 10-10c0-5-1-10-4-13 1-1 2-3 2-5 0-4-3-8-8-8z' fill='%23111'/%3E%3Cpath d='M24 28L12 18M23 33L10 34M24 38L13 49M40 28L52 18M41 33L54 34M40 38L51 49' stroke='%23111' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>
-function handleImgError(el,label){el.onerror=null;const ph=document.createElement("div");ph.className="photo-placeholder";ph.innerHTML='<span class="cam">📷</span><small>'+(label||"ADD PROJECT SCREENSHOT")+'<br>ضع الصورة هنا</small>';el.replaceWith(ph)}
+function handleImgError(el, label) {
+  el.onerror = null;
+  var ph = document.createElement("div");
+  ph.className = "photo-placeholder";
+  ph.innerHTML = '<span class="cam">&#128247;</span><small>' + (label || "PROJECT PREVIEW") + '</small>';
+  el.replaceWith(ph);
+}
 </script>
 </head>
 <body>
-<div class="web web1"></div><div class="web web2"></div><div class="city"></div>
-<div class="topbar"><div class="issue">ISSUE #01</div><div class="top-title">THE AUTOMATION CHRONICLES</div><div class="signal">● SYSTEM ONLINE</div></div>
+<canvas id="webFxCanvas" aria-hidden="true"></canvas>
+<div class="comic-pop-layer" id="comicPopLayer" aria-hidden="true"></div>
+<div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
+
+<div class="topbar">
+  <div class="issue">ISSUE #02 · ALSAEH EDITION</div>
+  <div class="top-title">THE AUTOMATION CHRONICLES</div>
+  <div class="signal"><span class="pulse-dot" aria-hidden="true"></span> SYSTEM ONLINE</div>
+</div>
 
 <header>
-  <a class="logo" href="#home"><span class="spider-symbol">🕷</span><span>MY<span>.</span></span></a>
-  <nav><a href="#about">ORIGIN</a><a href="#powers">POWERS</a><a href="#projects">MISSIONS</a><a href="#training">TRAINING</a><a href="#cv">CV</a><a href="#contact">CALL ME</a></nav>
-  <a class="web-btn" href="#contact">SHOOT A WEB <b>↗</b></a>
+  <a class="logo" href="#home" aria-label="Mohamed Yasser Home">
+    <span class="spider-emblem" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+        <ellipse cx="24" cy="18" rx="6" ry="5.5" fill="#111"/>
+        <ellipse cx="24" cy="30" rx="7.5" ry="9" fill="#111"/>
+        <path d="M18 19L7 10M17 24L5 24M17 29L7 38M19 34L11 43M30 19L41 10M31 24L43 24M31 29L41 38M29 34L37 43" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="logo-text">MY<span>.</span></span>
+  </a>
+
+  <nav id="primaryNav" aria-label="Primary Navigation">
+    <a href="#about">ORIGIN</a>
+    <a href="#powers">POWERS</a>
+    <a href="#projects">MISSIONS</a>
+    <a href="#training">TRAINING</a>
+    <a href="#process">METHOD</a>
+    <a href="#cv">CV</a>
+    <a href="#contact">CALL ME</a>
+  </nav>
+
+  <div class="header-actions">
+    <button type="button" class="web-btn thwip-trigger" id="shootWebBtn" title="Fire Web-Shooter FX">
+      THWIP!
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="12" cy="12" r="9" stroke-dasharray="3 2"/>
+        <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/>
+      </svg>
+    </button>
+    <a class="web-btn cta-head" href="#contact">HIRE ME <b>&#8599;</b></a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle Navigation Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="web-progress" aria-hidden="true"><div class="web-progress-fill" id="webProgressFill"></div></div>
 </header>
+
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="mobile-drawer-inner">
+    <a href="#about">01 · THE ORIGIN</a>
+    <a href="#powers">02 · THE POWERS</a>
+    <a href="#projects">03 · THE MISSIONS</a>
+    <a href="#training">04 · THE TRAINING</a>
+    <a href="#process">05 · THE METHOD</a>
+    <a href="#cv">06 · THE DOSSIER (CV)</a>
+    <a href="#contact">07 · CALL ME</a>
+    <div class="mobile-drawer-cta">
+      <a class="comic-btn yellow" href="https://github.com/MOHAME-D-69" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
+      <a class="comic-btn red" href="#contact">SHOOT A WEB &#8599;</a>
+    </div>
+  </div>
+</div>
 
 <main>
 <section id="home" class="hero">
   <div class="hero-copy">
     <div class="caption">WITH GREAT CODE COMES GREAT AUTOMATION.</div>
-    <h1>MOHAMED<br><span>YASSER</span></h1>
-    <div class="role">AI AUTOMATION ENGINEER <span class="role-sep">×</span> BACKEND DEVELOPER (NODE.JS)</div>
-    <p>I build AI agents, n8n workflows and Node.js/Express/MongoDB backends — then connect them end-to-end into production-ready business systems.</p>
-    <div class="actions"><a class="comic-btn red" href="#projects">SEE MY MISSIONS ↘</a><a class="comic-btn blue" href="mailto:mohamedyassergaber2005@gmail.com">HIRE THE ENGINEER</a></div>
-    <div class="hero-facts"><span>EGYPT</span><i></i><span>AI AGENTS</span><i></i><span>N8N</span><i></i><span>APIs</span></div>
-  </div>
-  <div class="hero-character">
-    <div class="sun"></div>
-    <div class="building b1"></div><div class="building b2"></div><div class="building b3"></div><div class="building b4"></div>
-    <div class="swing-line"></div>
-    <div class="hero-spider">
-      <div class="head"></div><div class="body"></div><div class="eye e1"></div><div class="eye e2"></div>
-      <i class="leg l1"></i><i class="leg l2"></i><i class="leg l3"></i><i class="leg l4"></i><i class="leg l5"></i><i class="leg l6"></i>
+    <h1 data-text="MOHAMED YASSER">MOHAMED<br><span>YASSER</span></h1>
+    <div class="role">AI AUTOMATION ENGINEER <span class="role-sep">&times;</span> BACKEND DEVELOPER (NODE.JS)</div>
+    <p>I build production AI agents, resilient n8n workflows, and Node.js / Express / MongoDB backends — connecting WhatsApp, Telegram, ERP ledgers, and databases into systems that actually ship.</p>
+    <div class="actions">
+      <a class="comic-btn red" href="#projects">SEE MY MISSIONS &#8600;</a>
+      <a class="comic-btn blue" href="#alsaeh-feature">ALSAEH CASE STUDY &#9889;</a>
+      <a class="comic-btn dark-outline" href="https://github.com/MOHAME-D-69" target="_blank" rel="noopener noreferrer">GITHUB PROFILE &#8599;</a>
     </div>
-    <div class="pow">POW!</div>
-    <div class="hero-sticker">YOUR FRIENDLY<br><strong>AUTOMATION</strong><br>+ BACKEND ENGINEER</div>
-    <div class="id-card">
-      <div class="id-photo photo-slot"><img src="images/profile.jpg" alt="Mohamed Yasser" onerror="handleImgError(this,'ADD YOUR PHOTO')"></div>
-      <div class="id-label">MOHAMED YASSER<small>AUTOMATION &amp; BACKEND (NODE.JS)</small></div>
+    <div class="hero-facts">
+      <span>ASSIUT, EGYPT</span><i></i>
+      <span>ALSAEH 205-NODE AI</span><i></i>
+      <span>N8N + NODE.JS</span><i></i>
+      <span>PRODUCTION APIS</span>
+    </div>
+  </div>
+
+  <div class="hero-character" id="heroStage">
+    <div class="comic-bursts" aria-hidden="true"></div>
+    <div class="sun" aria-hidden="true"></div>
+    <div class="skyline" aria-hidden="true">
+      <div class="building b1"></div>
+      <div class="building b2"></div>
+      <div class="building b3"></div>
+      <div class="building b4"></div>
+    </div>
+
+    <div class="spider-rig" aria-hidden="true">
+      <div class="swing-line"></div>
+      <div class="hero-spider" id="heroSpider">
+        <div class="spider-sense"></div>
+        <div class="head"></div>
+        <div class="body"></div>
+        <div class="eye e1"></div>
+        <div class="eye e2"></div>
+        <i class="leg l1"></i><i class="leg l2"></i><i class="leg l3"></i>
+        <i class="leg l4"></i><i class="leg l5"></i><i class="leg l6"></i>
+      </div>
+    </div>
+
+    <button type="button" class="pow comic-sfx-btn" data-sfx="THWIP!" aria-label="Trigger POW comic burst">POW!</button>
+
+    <div class="hero-stage-bottom">
+      <div class="id-card">
+        <div class="id-pin" aria-hidden="true"></div>
+        <div class="id-photo photo-slot">
+          <img src="images/profile.jpg" alt="Mohamed Yasser Spider-Man portrait" onerror="handleImgError(this,'ADD YOUR PHOTO')">
+        </div>
+        <div class="id-label">
+          MOHAMED YASSER
+          <small>AI AUTOMATION &amp; NODE.JS</small>
+        </div>
+      </div>
+
+      <div class="hero-sticker">
+        <span>YOUR FRIENDLY</span>
+        <strong>AUTOMATION</strong>
+        <span>+ BACKEND ENGINEER</span>
+      </div>
     </div>
   </div>
 </section>
@@ -53,11 +159,18 @@ function handleImgError(el,label){el.onerror=null;const ph=document.createElemen
   <div class="chapter">CHAPTER 01</div>
   <div class="section-title"><span>THE ORIGIN</span><h2>FROM STUDENT<br>TO <b>SYSTEM BUILDER.</b></h2></div>
   <div class="about-grid">
-    <div class="speech">I DON'T JUST CONNECT TOOLS.<strong>I BUILD THE BACKEND THAT RUNS THEM.</strong></div>
+    <div class="speech reveal">
+      I DON'T JUST CONNECT TOOLS.
+      <strong>I BUILD THE BACKEND &amp; SAFEGUARDS THAT RUN THEM.</strong>
+    </div>
     <div class="about-text">
-      <p>AI Automation Engineer &amp; Backend Developer (Node.js) who builds AI agents and n8n workflows, then backs them with real production-grade backend services — not just automations sitting on their own.</p>
-      <p>On the automation side: n8n, AI/LLM APIs, prompt engineering, webhooks and Telegram integrations. On the backend side: Node.js, Express.js, MongoDB and REST API design for CRMs, booking systems and customer-facing apps.</p>
-      <div class="stats"><div><b>10+</b><small>PROJECTS</small></div><div><b>2027</b><small>GRADUATION</small></div><div><b>∞</b><small>IDEAS TO AUTOMATE</small></div></div>
+      <p>AI Automation Engineer &amp; Backend Developer (Node.js) who designs AI agents and multi-workflow n8n systems, backed by real production APIs, concurrency locks, and validated databases — not fragile zaps sitting on their own.</p>
+      <p>From a 205-node Saudi transportation WhatsApp &amp; ERP automation system (<strong>Alsaeh / السايح</strong>) to Node.js/Express/MongoDB CRMs and clinic schedulers, I own the full pipeline from prompt &amp; state engine down to the API and ledger.</p>
+      <div class="stats">
+        <div class="reveal"><b>10+</b><small>GITHUB SYSTEMS</small></div>
+        <div class="reveal"><b>205</b><small>NODES IN ALSAEH</small></div>
+        <div class="reveal"><b>2027</b><small>GRADUATION</small></div>
+      </div>
     </div>
   </div>
 </section>
@@ -66,15 +179,15 @@ function handleImgError(el,label){el.onerror=null;const ph=document.createElemen
   <div class="chapter">CHAPTER 02</div>
   <div class="section-title"><span>THE POWERS</span><h2>MY <b>WEB-SHOOTERS</b><br>ARE TOOLS.</h2></div>
   <div class="power-grid">
-    <article><div class="power-icon">N8N</div><h3>WORKFLOW<br>AUTOMATION</h3><p>n8n, multi-step workflows, scheduled jobs and business process automation.</p></article>
-    <article><div class="power-icon">AI</div><h3>AI AGENTS<br>&amp; LLM</h3><p>Prompt engineering, OpenRouter/OpenAI APIs, structured outputs, RAG concepts.</p></article>
-    <article><div class="power-icon">NODE</div><h3>BACKEND<br>DEVELOPMENT</h3><p>Node.js, Express.js, REST API design, JavaScript (ES6+) and TypeScript.</p></article>
-    <article><div class="power-icon">DB</div><h3>DATABASES<br>&amp; DATA</h3><p>MongoDB, Mongoose, Supabase, SQL, database design and vector stores.</p></article>
-    <article><div class="power-icon">API</div><h3>INTEGRATIONS</h3><p>Webhooks, REST APIs, third-party SaaS integrations and Telegram bot automation.</p></article>
-    <article><div class="power-icon">CRM</div><h3>BUSINESS<br>AUTOMATION</h3><p>Lead qualification, CRM workflows, appointment booking and sales handoff.</p></article>
-    <article><div class="power-icon">GIT</div><h3>DEPLOYMENT<br>&amp; TOOLING</h3><p>Docker fundamentals, Git/GitHub and modular workflow design.</p></article>
-    <article><div class="power-icon">&lt;/&gt;</div><h3>WEB &amp;<br>LOGIC</h3><p>HTML, CSS, OOP, data structures and algorithms.</p></article>
-    <article><div class="power-icon">QA</div><h3>RELIABILITY<br>&amp; TESTING</h3><p>Workflow testing, debugging, error-handling and fallback logic.</p></article>
+    <article class="reveal"><div class="power-icon">N8N</div><h3>WORKFLOW<br>AUTOMATION</h3><p>n8n, 200+ node orchestrations, scheduled recovery loops, optimistic locks &amp; webhooks.</p></article>
+    <article class="reveal"><div class="power-icon">AI</div><h3>AI AGENTS<br>&amp; LLM</h3><p>Google Gemini, OpenAI, OpenRouter, structured JSON outputs, RAG, vision &amp; voice STT/TTS.</p></article>
+    <article class="reveal"><div class="power-icon">NODE</div><h3>BACKEND<br>DEVELOPMENT</h3><p>Node.js, Express.js, REST API design, deterministic state engines, JS (ES6+) &amp; TypeScript.</p></article>
+    <article class="reveal"><div class="power-icon">DB</div><h3>DATABASES<br>&amp; LEDGERS</h3><p>MongoDB, Mongoose, Supabase Vector, PostgreSQL, SQL &amp; n8n Data Tables.</p></article>
+    <article class="reveal"><div class="power-icon">API</div><h3>MESSAGING<br>&amp; APIS</h3><p>WhatsApp (Evolution API), Telegram bots, Shopify, Google Drive/Calendar/Gmail &amp; ERP APIs.</p></article>
+    <article class="reveal"><div class="power-icon">CRM</div><h3>BUSINESS<br>SYSTEMS</h3><p>Lead qualification, CRM pipelines, booking validation, payment proof &amp; human takeover.</p></article>
+    <article class="reveal"><div class="power-icon">QA</div><h3>RELIABILITY<br>&amp; TESTING</h3><p>Automated scenario tests, concurrency locks, error branches &amp; fallback guards.</p></article>
+    <article class="reveal"><div class="power-icon">GIT</div><h3>TOOLING &amp;<br>DEPLOYMENT</h3><p>Docker fundamentals, Git/GitHub, modular workflow builders &amp; Vercel.</p></article>
+    <article class="reveal"><div class="power-icon">&lt;/&gt;</div><h3>CS &amp; WEB<br>FOUNDATIONS</h3><p>Python, C++, Java, C#, HTML/CSS, OOP, data structures &amp; algorithms.</p></article>
   </div>
 </section>
 
@@ -82,42 +195,423 @@ function handleImgError(el,label){el.onerror=null;const ph=document.createElemen
   <div class="chapter">CHAPTER 03</div>
   <div class="section-title"><span>THE MISSIONS</span><h2>REAL <b>AUTOMATION</b><br>IN ACTION.</h2></div>
 
-  <div class="sub-chapter">AUTOMATION MISSIONS</div>
-  <div class="comic-grid">
-    <article class="panel big-panel" data-project="edith" data-img="images/edith.jpg" data-label="AI AGENT / N8N" data-title="EDITH" data-impact="TELEGRAM · GOOGLE GEMINI · N8N" data-detail="EDITH is a full personal-assistant AI agent triggered from Telegram or a daily schedule. A Google Gemini-powered agent with memory and structured output routes requests into four connected systems: email (send/read Gmail), calendar (create, read and update meetings), tasks (Notion-backed task management) and a transactions module (add, read, update and delete financial records). It also has live web search and weather tools, so it can answer questions and take action in one conversation."><div class="panel-no">001</div><div class="panel-art photo-slot"><img src="images/edith.jpg" alt="EDITH project screenshot" onerror="handleImgError(this)"></div><div class="panel-copy"><label>AI AGENT / N8N</label><h3>EDITH</h3><p>AI personal assistant capable of task automation, information retrieval and workflow execution.</p><span class="impact">SYSTEM: READY</span><button type="button" class="view-btn">VIEW MISSION ↗</button></div></article>
-    <article class="panel" data-project="real-estate" data-img="images/real-estate.jpg" data-label="SALES AUTOMATION" data-title="REAL ESTATE AI" data-impact="TELEGRAM · GEMINI · SUPABASE VECTOR" data-detail="A Telegram-based sales and support assistant for real estate leads. An AI agent (Google Gemini) with conversation memory answers property questions using a Supabase vector store for knowledge retrieval, then acts on qualified leads by booking a viewing directly in Google Calendar and logging the lead into a Google Sheet — so every conversation ends with either an answer or a captured lead."><div class="panel-no">002</div><div class="panel-art photo-slot"><img src="images/real-estate.jpg" alt="Real Estate AI project screenshot" onerror="handleImgError(this)"></div><div class="panel-copy"><label>SALES AUTOMATION</label><h3>REAL ESTATE AI</h3><p>AI sales and support assistant with automated conversations and lead handling.</p><button type="button" class="view-btn">VIEW MISSION ↗</button></div></article>
-    <article class="panel" data-project="startup-validator" data-img="images/startup-validator.jpg" data-label="STARTUP AI" data-title="STARTUP VALIDATOR" data-impact="MULTI-AGENT · GEMINI · GMAIL" data-detail="Submit a startup idea through a form and a team of specialist AI agents evaluates it in parallel: a business analyst, a market researcher (with live web search), a financial analyst, a marketing strategist and a business consultant — each powered by Google Gemini. Their outputs are merged, compiled by a final agent into one coherent validation report, formatted, and emailed back automatically."><div class="panel-no">003</div><div class="panel-art photo-slot"><img src="images/startup-validator.jpg" alt="Startup Validator project screenshot" onerror="handleImgError(this)"></div><div class="panel-copy"><label>STARTUP AI</label><h3>STARTUP VALIDATOR</h3><p>Analyzes startup ideas, evaluates opportunities and generates validation reports.</p><button type="button" class="view-btn">VIEW MISSION ↗</button></div></article>
-    <article class="panel" data-project="cv-analyzer" data-img="images/cv-analyzer.jpg" data-label="RECRUITMENT AI" data-title="CV ANALYZER" data-impact="OPENAI · ADZUNA JOBS API · GMAIL" data-detail="Submit a CV through a form and the system extracts and parses it with an AI agent to build a structured profile. A second agent pulls live job postings from the Adzuna Jobs API for that field, a gap-analysis agent compares the candidate's profile against real market demand, and a final report-generator agent produces a structured candidate report that's emailed out automatically."><div class="panel-no">004</div><div class="panel-art photo-slot"><img src="images/cv-analyzer.jpg" alt="CV Analyzer project screenshot" onerror="handleImgError(this)"></div><div class="panel-copy"><label>RECRUITMENT AI</label><h3>CV ANALYZER</h3><p>AI agent that reads CVs, analyzes skill gaps against market/job data and generates a structured candidate report.</p><button type="button" class="view-btn">VIEW MISSION ↗</button></div></article>
+  <div class="mission-toolbar">
+    <div class="filter-pills" role="tablist" aria-label="Filter missions by category">
+      <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">ALL MISSIONS <span>9</span></button>
+      <button type="button" class="filter-btn" data-filter="flagship" role="tab" aria-selected="false">ALSAEH / ERP <span>1</span></button>
+      <button type="button" class="filter-btn" data-filter="automation" role="tab" aria-selected="false">AI AGENTS &amp; N8N <span>5</span></button>
+      <button type="button" class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">BACKEND + CRM <span>3</span></button>
+    </div>
+    <a class="comic-btn yellow small-btn" href="https://github.com/MOHAME-D-69?tab=repositories" target="_blank" rel="noopener noreferrer">ALL 10+ REPOS ON GITHUB &#8599;</a>
   </div>
 
-  <div class="sub-chapter alt">FULL-STACK / BACKEND + AUTOMATION MISSIONS</div>
+  <!-- FLAGSHIP COVER MISSION: ALSAEH -->
+  <div class="sub-chapter">FLAGSHIP SYSTEM · ALSAEH (السايح)</div>
   <div class="comic-grid">
-    <article class="panel" data-project="dental-clinic" data-img="images/dental-clinic.jpg" data-label="BACKEND + AUTOMATION" data-title="AI CLINIC BOOKING SYSTEM" data-impact="NODE.JS · EXPRESS · MONGODB · N8N" data-detail="A dental clinic assistant on Telegram, backed by a real Node.js/Express/MongoDB API. The AI agent calls dedicated backend endpoints to check availability, create appointments, edit them, or cancel them — with date/time logic handled server-side — so every booking is a real, validated database record instead of something stored only inside the automation."><div class="panel-no">005</div><div class="panel-art photo-slot"><img src="images/dental-clinic.jpg" alt="AI Clinic Booking System project screenshot" onerror="handleImgError(this)"></div><div class="panel-copy"><label>BACKEND + AUTOMATION</label><h3>AI CLINIC BOOKING SYSTEM</h3><p>Dental clinic booking system pairing an n8n/AI automation layer with a Node.js, Express &amp; MongoDB backend for patients, doctors, availability and appointment records.</p><span class="impact">NODE.JS · EXPRESS · MONGODB · N8N</span><button type="button" class="view-btn">VIEW MISSION ↗</button></div></article>
-    <article class="panel" data-project="ai-sales-crm" data-img="images/ai-sales-crm.jpg" data-label="BACKEND + AUTOMATION" data-title="AI SALES ASSISTANT + CRM" data-impact="NODE.JS · EXPRESS · MONGODB · AI AGENT" data-detail="An AI sales agent on Telegram that qualifies leads, answers product/pricing/policy questions, and can escalate to a human when needed. It handles payment screenshots (uploading them straight to the CRM), confirms payments via a staff webhook, sends product photos/videos on request, and runs an hourly follow-up check on incomplete orders — all backed by a dedicated CRM built with Node.js, Express &amp; MongoDB."><div class="panel-no">006</div><div class="panel-art photo-slot"><img src="images/ai-sales-crm.jpg" alt="AI Sales Assistant with CRM project screenshot" onerror="handleImgError(this)"></div><div class="panel-copy"><label>BACKEND + AUTOMATION</label><h3>AI SALES ASSISTANT + CRM</h3><p>AI sales agent that talks to leads, qualifies them, and pushes structured data in real time into a dedicated CRM backend built with Node.js, Express &amp; MongoDB.</p><span class="impact">NODE.JS · EXPRESS · MONGODB · AI AGENT</span><button type="button" class="view-btn">VIEW MISSION ↗</button></div></article>
-    <article class="panel" data-project="restaurant-crm" data-img="images/restaurant-crm.jpg" data-label="BACKEND + AUTOMATION" data-title="RESTAURANT CRM SYSTEM" data-impact="NODE.JS · EXPRESS · MONGODB" data-detail="A restaurant assistant on Telegram that first classifies each message (order, question, or general chat) and routes it to the right system prompt. The AI agent answers menu/FAQ questions from a Supabase knowledge base and places orders and reservations through REST endpoints on a Node.js/Express/MongoDB backend, which also drives order notifications and customer follow-ups."><div class="panel-no">007</div><div class="panel-art photo-slot"><img src="images/restaurant-crm.jpg" alt="Restaurant CRM System project screenshot" onerror="handleImgError(this)"></div><div class="panel-copy"><label>BACKEND + AUTOMATION</label><h3>RESTAURANT CRM SYSTEM</h3><p>CRM system for a restaurant managing customers, orders, reservations and order history, connected to automation workflows for notifications and follow-ups.</p><span class="impact">NODE.JS · EXPRESS · MONGODB</span><button type="button" class="view-btn">VIEW MISSION ↗</button></div></article>
+    <article id="alsaeh-feature" class="panel big-panel flagship-panel reveal"
+      data-project="alsaeh"
+      data-category="flagship"
+      data-title="ALSAEH (السايح) — AI BOOKING &amp; ERP AUTOMATION"
+      data-label="FLAGSHIP · WHATSAPP + TELEGRAM · N8N · ERP"
+      data-impact="205 NODES · OPTIMISTIC LOCKS · ERP LEDGER · 5 DATA TABLES · REGRESSION TESTS"
+      data-repo="https://github.com/MOHAME-D-69/alsaeh-whatsapp-ai"
+      data-repo2="https://github.com/MOHAME-D-69/alsaeh-ai-automation"
+      data-repo2-label="TELEGRAM REPO"
+      data-detail="Built for a Saudi ground-transportation &amp; Umrah transport business (Alsaeh / السايح), this flagship production architecture spans WhatsApp (Evolution API, 205-node orchestration) and Telegram multimodal channels (Text, Voice transcription, and Image Vision).&#10;&#10;• Deterministic Conversation Engine: Code-node state restoration, route/date/luggage validation, and ERP rate grounding — preventing unverified AI price hallucinations.&#10;• 3-Workflow Production Architecture: (01) WhatsApp AI Customer Service, (02) Scheduled Lead Follow-up Recovery with short-lived optimistic locking &amp; fresh pre-send eligibility checks to block duplicate messages, and (03) ERP Booking Ledger sync.&#10;• Reliability &amp; Takeover: 5 n8n Data Tables (lead status, chat history, follow-up control, ERP ledger, operational events), instant human-escalation flags, Google Drive price cards, and a full automated JavaScript test suite (21+ scenarios, multilingual &amp; quality-guard tests).">
+      <div class="panel-no">001 · COVER</div>
+      <div class="panel-art vector-art alsaeh-art" data-art="alsaeh">
+        <div class="arch-stage">
+          <div class="arch-header">
+            <span class="arch-badge-red">SAUDI TRANSPORT AI</span>
+            <span class="arch-badge-cyan">205 NODES · 3 WORKFLOWS</span>
+          </div>
+          <svg class="arch-svg" viewBox="0 0 600 320" role="img" aria-label="Alsaeh AI Automation Architecture Diagram">
+            <defs>
+              <linearGradient id="alsaehBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#071426"/>
+                <stop offset="100%" stop-color="#11091d"/>
+              </linearGradient>
+              <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#00e5ff"/>
+              </marker>
+              <marker id="arrowYellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffd42a"/>
+              </marker>
+            </defs>
+            <rect width="600" height="320" rx="10" fill="url(#alsaehBg)"/>
+            <!-- Spider web grid -->
+            <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+              <line x1="0" y1="160" x2="600" y2="160"/>
+              <line x1="300" y1="0" x2="300" y2="320"/>
+              <circle cx="300" cy="160" r="70" fill="none"/>
+              <circle cx="300" cy="160" r="140" fill="none"/>
+              <circle cx="300" cy="160" r="220" fill="none"/>
+            </g>
+            <!-- Flow lines -->
+            <path d="M138 78 L215 125" stroke="#00e5ff" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrowCyan)"/>
+            <path d="M138 160 L215 160" stroke="#00e5ff" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+            <path d="M138 242 L215 195" stroke="#00e5ff" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrowCyan)"/>
+            <path d="M385 135 L455 82" stroke="#ffd42a" stroke-width="2.5" marker-end="url(#arrowYellow)"/>
+            <path d="M385 160 L455 160" stroke="#ffd42a" stroke-width="2.5" marker-end="url(#arrowYellow)"/>
+            <path d="M385 188 L455 242" stroke="#ffd42a" stroke-width="2.5" marker-end="url(#arrowYellow)"/>
+
+            <!-- Input Nodes -->
+            <g transform="translate(22,48)">
+              <rect width="116" height="54" rx="8" fill="#132b47" stroke="#00e5ff" stroke-width="2.5"/>
+              <text x="58" y="23" fill="#00e5ff" font-family="Inter,sans-serif" font-weight="800" font-size="10" text-anchor="middle">WHATSAPP + TG</text>
+              <text x="58" y="40" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="11" text-anchor="middle">Text · Voice · Photo</text>
+            </g>
+            <g transform="translate(22,133)">
+              <rect width="116" height="54" rx="8" fill="#132b47" stroke="#5ce27a" stroke-width="2.5"/>
+              <text x="58" y="23" fill="#5ce27a" font-family="Inter,sans-serif" font-weight="800" font-size="10" text-anchor="middle">STT + VISION</text>
+              <text x="58" y="40" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="11" text-anchor="middle">Intent &amp; Router</text>
+            </g>
+            <g transform="translate(22,218)">
+              <rect width="116" height="54" rx="8" fill="#2a1632" stroke="#ffd42a" stroke-width="2.5"/>
+              <text x="58" y="23" fill="#ffd42a" font-family="Inter,sans-serif" font-weight="800" font-size="10" text-anchor="middle">CRON RECOVERY</text>
+              <text x="58" y="40" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="11" text-anchor="middle">Optimistic Lock</text>
+            </g>
+
+            <!-- Center AI + Engine -->
+            <g transform="translate(218,95)">
+              <rect width="164" height="130" rx="12" fill="#ed1c24" stroke="#111" stroke-width="4"/>
+              <rect x="6" y="6" width="152" height="118" rx="8" fill="#141824"/>
+              <text x="82" y="34" fill="#ffd42a" font-family="Bangers,sans-serif" font-size="23" letter-spacing="1.5" text-anchor="middle">ALSAEH BRAIN</text>
+              <text x="82" y="56" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="10.5" text-anchor="middle">AI Agent + State Engine</text>
+              <line x1="18" y1="68" x2="146" y2="68" stroke="rgba(255,255,255,0.16)"/>
+              <text x="82" y="86" fill="#00e5ff" font-family="Inter,sans-serif" font-weight="800" font-size="9.5" text-anchor="middle">Price Grounding &amp; Rules</text>
+              <text x="82" y="104" fill="#5ce27a" font-family="Inter,sans-serif" font-weight="800" font-size="9.5" text-anchor="middle">21+ Scenario Tests Pass</text>
+            </g>
+
+            <!-- Output Nodes -->
+            <g transform="translate(458,50)">
+              <rect width="120" height="54" rx="8" fill="#16283d" stroke="#ffd42a" stroke-width="2.5"/>
+              <text x="60" y="23" fill="#ffd42a" font-family="Inter,sans-serif" font-weight="800" font-size="10" text-anchor="middle">ERP LEDGER</text>
+              <text x="60" y="40" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="11" text-anchor="middle">Validated Booking</text>
+            </g>
+            <g transform="translate(458,133)">
+              <rect width="120" height="54" rx="8" fill="#16283d" stroke="#00e5ff" stroke-width="2.5"/>
+              <text x="60" y="23" fill="#00e5ff" font-family="Inter,sans-serif" font-weight="800" font-size="10" text-anchor="middle">5 DATA TABLES</text>
+              <text x="60" y="40" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="11" text-anchor="middle">Leads &amp; Chat State</text>
+            </g>
+            <g transform="translate(458,216)">
+              <rect width="120" height="54" rx="8" fill="#3a121b" stroke="#ed1c24" stroke-width="2.5"/>
+              <text x="60" y="23" fill="#ff747a" font-family="Inter,sans-serif" font-weight="800" font-size="10" text-anchor="middle">ESCALATION</text>
+              <text x="60" y="40" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="11" text-anchor="middle">Staff Alert &amp; Drive</text>
+            </g>
+          </svg>
+          <div class="arch-pills">
+            <span>Evolution API</span>
+            <span>ERP Sync</span>
+            <span>Optimistic Locking</span>
+            <span>Arabic &amp; Multilingual</span>
+          </div>
+        </div>
+      </div>
+      <div class="panel-copy">
+        <div class="panel-meta-top">
+          <label>FLAGSHIP PRODUCTION SYSTEM · SAUDI TRANSPORT</label>
+          <span class="mission-status">FLAGSHIP</span>
+        </div>
+        <h3>ALSAEH (السايح) AI AUTOMATION</h3>
+        <p>End-to-end WhatsApp (205-node) &amp; Telegram AI customer service, booking, optimistic-lock follow-up recovery, and ERP booking ledger system built with deterministic validation rules, human takeover escalation, and automated test coverage.</p>
+        <div class="panel-highlights-mini">
+          <span><strong>3</strong> Workflows</span>
+          <span><strong>5</strong> Data Tables</span>
+          <span><strong>205</strong> n8n Nodes</span>
+          <span><strong>JS</strong> Test Suite</span>
+        </div>
+        <div class="panel-footer">
+          <span class="impact">N8N · WHATSAPP · TELEGRAM · ERP · JS ENGINE</span>
+          <div class="panel-actions">
+            <a class="repo-btn" href="https://github.com/MOHAME-D-69/alsaeh-whatsapp-ai" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
+            <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="sub-chapter alt">AUTOMATION &amp; BACKEND MISSIONS</div>
+  <div class="comic-grid" id="missionsGrid">
+    <article class="panel reveal"
+      data-project="edith"
+      data-category="automation"
+      data-img="images/edith.jpg"
+      data-label="AI PERSONAL ASSISTANT · N8N"
+      data-title="EDITH V3"
+      data-impact="TELEGRAM · GOOGLE GEMINI · NOTION · GMAIL · MCP"
+      data-repo="https://github.com/MOHAME-D-69/edith-v3"
+      data-detail="EDITH is a full personal-assistant AI agent triggered from Telegram or a daily scheduled briefing. A Google Gemini-powered agent with memory and structured output routes requests into connected systems: Gmail (send/read), Google Calendar (create/read/update), Notion task management, financial transaction tracking, live web search, weather tools, and MCP integrations — answering questions and executing real actions in one conversation.">
+      <div class="panel-no">002</div>
+      <div class="panel-art photo-slot">
+        <img src="images/edith.jpg" alt="EDITH V3 n8n workflow screenshot" onerror="handleImgError(this,'EDITH V3')">
+        <span class="art-zoom-tag">CLICK TO INSPECT</span>
+      </div>
+      <div class="panel-copy">
+        <div class="panel-meta-top"><label>AI AGENT / N8N</label><span class="mission-status">READY</span></div>
+        <h3>EDITH V3</h3>
+        <p>Multi-modal AI personal assistant on Telegram orchestrating Gmail, Google Calendar, Notion tasks, transactions, web search, and daily briefings.</p>
+        <div class="panel-footer">
+          <span class="impact">GEMINI · N8N · NOTION · GMAIL · MCP</span>
+          <div class="panel-actions">
+            <a class="repo-btn" href="https://github.com/MOHAME-D-69/edith-v3" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
+            <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel reveal"
+      data-project="dental-clinic"
+      data-category="fullstack"
+      data-img="images/dental-clinic.jpg"
+      data-label="BACKEND + AUTOMATION"
+      data-title="AI CLINIC BOOKING SYSTEM"
+      data-impact="NODE.JS · EXPRESS · MONGODB · N8N · TELEGRAM"
+      data-repo="https://github.com/MOHAME-D-69/ai-clinic-appointment-automation"
+      data-detail="A dental clinic patient assistant on Telegram backed by a real Node.js/Express/MongoDB API. The AI agent calls dedicated backend endpoints to check doctor &amp; slot availability, create appointments, reschedule, or cancel them — with date, phone, and schedule validation handled server-side so every booking is a real, consistent database record.">
+      <div class="panel-no">003</div>
+      <div class="panel-art photo-slot">
+        <img src="images/dental-clinic.jpg" alt="AI Clinic Booking System n8n workflow screenshot" onerror="handleImgError(this,'CLINIC SYSTEM')">
+        <span class="art-zoom-tag">CLICK TO INSPECT</span>
+      </div>
+      <div class="panel-copy">
+        <div class="panel-meta-top"><label>BACKEND + AUTOMATION</label></div>
+        <h3>AI CLINIC BOOKING SYSTEM</h3>
+        <p>Dental clinic assistant pairing an n8n/AI automation layer with a Node.js, Express &amp; MongoDB backend for doctors, availability, and bookings.</p>
+        <div class="panel-footer">
+          <span class="impact">NODE.JS · EXPRESS · MONGODB · N8N</span>
+          <div class="panel-actions">
+            <a class="repo-btn" href="https://github.com/MOHAME-D-69/ai-clinic-appointment-automation" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
+            <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel reveal"
+      data-project="ai-sales-crm"
+      data-category="fullstack"
+      data-img="images/ai-sales-crm.jpg"
+      data-label="BACKEND + AUTOMATION"
+      data-title="AI SALES ASSISTANT + CRM"
+      data-impact="NODE.JS · EXPRESS · MONGODB · TELEGRAM · AI AGENT"
+      data-repo="https://github.com/MOHAME-D-69/ai-sales-agent-telegram"
+      data-detail="An AI sales agent on Telegram that qualifies leads, answers product/pricing/policy questions, and escalates to a human agent when needed. It processes payment screenshots (uploading them directly to the CRM), confirms payments via a staff webhook, sends product media on request, and runs an hourly follow-up loop on incomplete orders — all backed by Node.js, Express &amp; MongoDB.">
+      <div class="panel-no">004</div>
+      <div class="panel-art photo-slot">
+        <img src="images/ai-sales-crm.jpg" alt="AI Sales Assistant with CRM n8n workflow screenshot" onerror="handleImgError(this,'SALES CRM')">
+        <span class="art-zoom-tag">CLICK TO INSPECT</span>
+      </div>
+      <div class="panel-copy">
+        <div class="panel-meta-top"><label>BACKEND + AUTOMATION</label></div>
+        <h3>AI SALES ASSISTANT + CRM</h3>
+        <p>AI sales agent that qualifies leads, verifies payment screenshots, runs hourly follow-ups, and syncs live records into a Node.js/Express/MongoDB CRM.</p>
+        <div class="panel-footer">
+          <span class="impact">NODE.JS · EXPRESS · MONGODB · AI AGENT</span>
+          <div class="panel-actions">
+            <a class="repo-btn" href="https://github.com/MOHAME-D-69/ai-sales-agent-telegram" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
+            <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel reveal"
+      data-project="restaurant-crm"
+      data-category="fullstack"
+      data-img="images/restaurant-crm.jpg"
+      data-label="BACKEND + AUTOMATION"
+      data-title="RESTAURANT CRM SYSTEM"
+      data-impact="NODE.JS · EXPRESS · MONGODB · SUPABASE VECTOR"
+      data-repo="https://github.com/MOHAME-D-69/ai-restaurant-assistant"
+      data-detail="A restaurant assistant on Telegram that classifies incoming messages (order, FAQ, or general chat) and routes each to its specialized system prompt. It retrieves menu &amp; policy answers from a Supabase Vector knowledge base and places orders and table reservations through REST endpoints on a Node.js/Express/MongoDB backend with order notifications and follow-ups.">
+      <div class="panel-no">005</div>
+      <div class="panel-art photo-slot">
+        <img src="images/restaurant-crm.jpg" alt="Restaurant CRM System n8n workflow screenshot" onerror="handleImgError(this,'RESTAURANT CRM')">
+        <span class="art-zoom-tag">CLICK TO INSPECT</span>
+      </div>
+      <div class="panel-copy">
+        <div class="panel-meta-top"><label>BACKEND + AUTOMATION</label></div>
+        <h3>RESTAURANT CRM SYSTEM</h3>
+        <p>Intent-routed restaurant assistant with RAG menu retrieval and a Node.js, Express &amp; MongoDB backend for orders, reservations, and follow-ups.</p>
+        <div class="panel-footer">
+          <span class="impact">NODE.JS · EXPRESS · MONGODB · RAG</span>
+          <div class="panel-actions">
+            <a class="repo-btn" href="https://github.com/MOHAME-D-69/ai-restaurant-assistant" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
+            <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel reveal"
+      data-project="shopify"
+      data-category="automation"
+      data-title="SHOPIFY AI STORE ASSISTANT"
+      data-label="E-COMMERCE AI · WHATSAPP VOICE &amp; TEXT"
+      data-impact="N8N · SHOPIFY · WHATSAPP · STT / TTS · GOOGLE SHEETS"
+      data-repo="https://github.com/MOHAME-D-69/shopify-automation"
+      data-detail="An AI-powered Shopify operations assistant controlled through WhatsApp using either text or voice messages. Voice notes are automatically downloaded and transcribed (Speech-to-Text), routed to an AI Store Manager with conversation memory, and translated into Shopify order lookups/updates, product CRUD operations, Google Sheets order logging, Gmail customer emails, and optional voice (TTS) responses.">
+      <div class="panel-no">006</div>
+      <div class="panel-art vector-art shopify-art" data-art="shopify">
+        <svg class="mini-arch-svg" viewBox="0 0 420 220" role="img" aria-label="Shopify AI WhatsApp Operations Flow">
+          <rect width="420" height="220" rx="8" fill="#0b1523"/>
+          <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+            <line x1="0" y1="110" x2="420" y2="110"/>
+            <line x1="210" y1="0" x2="210" y2="220"/>
+          </g>
+          <path d="M116 64 L166 105" stroke="#5ce27a" stroke-width="2.5"/>
+          <path d="M116 156 L166 115" stroke="#00e5ff" stroke-width="2.5"/>
+          <path d="M254 102 L302 62" stroke="#ffd42a" stroke-width="2.5"/>
+          <path d="M254 118 L302 158" stroke="#ff5c63" stroke-width="2.5"/>
+          <rect x="18" y="38" width="98" height="48" rx="7" fill="#132b47" stroke="#5ce27a" stroke-width="2"/>
+          <text x="67" y="59" fill="#5ce27a" font-family="Inter,sans-serif" font-weight="800" font-size="9" text-anchor="middle">WHATSAPP</text>
+          <text x="67" y="75" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="10" text-anchor="middle">Text Input</text>
+          <rect x="18" y="134" width="98" height="48" rx="7" fill="#132b47" stroke="#00e5ff" stroke-width="2"/>
+          <text x="67" y="155" fill="#00e5ff" font-family="Inter,sans-serif" font-weight="800" font-size="9" text-anchor="middle">VOICE STT</text>
+          <text x="67" y="171" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="10" text-anchor="middle">Audio Notes</text>
+          <rect x="164" y="70" width="92" height="80" rx="10" fill="#ed1c24" stroke="#111" stroke-width="3"/>
+          <text x="210" y="106" fill="#ffd42a" font-family="Bangers,sans-serif" font-size="20" text-anchor="middle">SHOPIFY</text>
+          <text x="210" y="126" fill="#fff" font-family="Inter,sans-serif" font-weight="800" font-size="9.5" text-anchor="middle">AI STORE AGENT</text>
+          <rect x="302" y="38" width="100" height="48" rx="7" fill="#1b2a1e" stroke="#ffd42a" stroke-width="2"/>
+          <text x="352" y="59" fill="#ffd42a" font-family="Inter,sans-serif" font-weight="800" font-size="9" text-anchor="middle">ORDERS &amp; SKUS</text>
+          <text x="352" y="75" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="10" text-anchor="middle">CRUD + Sheets</text>
+          <rect x="302" y="134" width="100" height="48" rx="7" fill="#2b141a" stroke="#ed1c24" stroke-width="2"/>
+          <text x="352" y="155" fill="#ff747a" font-family="Inter,sans-serif" font-weight="800" font-size="9" text-anchor="middle">GMAIL + TTS</text>
+          <text x="352" y="171" fill="#fff" font-family="Inter,sans-serif" font-weight="700" font-size="10" text-anchor="middle">Customer Ops</text>
+        </svg>
+        <span class="art-zoom-tag">CLICK TO INSPECT</span>
+      </div>
+      <div class="panel-copy">
+        <div class="panel-meta-top"><label>E-COMMERCE AUTOMATION</label></div>
+        <h3>SHOPIFY AI STORE ASSISTANT</h3>
+        <p>Conversational Shopify operations assistant controlled via WhatsApp text &amp; voice notes (STT/TTS) to manage orders, products, Sheets &amp; Gmail.</p>
+        <div class="panel-footer">
+          <span class="impact">SHOPIFY · WHATSAPP · VOICE AI · N8N</span>
+          <div class="panel-actions">
+            <a class="repo-btn" href="https://github.com/MOHAME-D-69/shopify-automation" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
+            <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel reveal"
+      data-project="real-estate"
+      data-category="automation"
+      data-img="images/real-estate.jpg"
+      data-label="SALES AUTOMATION"
+      data-title="REAL ESTATE AI ASSISTANT"
+      data-impact="TELEGRAM · GEMINI · SUPABASE VECTOR · CALENDAR"
+      data-detail="A Telegram-based sales and support assistant for real estate leads. An AI agent (Google Gemini) with conversation memory answers property questions using a Supabase vector store for RAG retrieval, then books property viewings directly in Google Calendar and logs qualified leads into Google Sheets.">
+      <div class="panel-no">007</div>
+      <div class="panel-art photo-slot">
+        <img src="images/real-estate.jpg" alt="Real Estate AI Assistant n8n workflow screenshot" onerror="handleImgError(this,'REAL ESTATE AI')">
+        <span class="art-zoom-tag">CLICK TO INSPECT</span>
+      </div>
+      <div class="panel-copy">
+        <div class="panel-meta-top"><label>SALES AUTOMATION</label></div>
+        <h3>REAL ESTATE AI ASSISTANT</h3>
+        <p>Telegram property sales assistant powered by Gemini, Supabase Vector RAG knowledge retrieval, Google Calendar viewings, and Sheet lead capture.</p>
+        <div class="panel-footer">
+          <span class="impact">GEMINI · SUPABASE VECTOR · CALENDAR</span>
+          <div class="panel-actions">
+            <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel reveal"
+      data-project="startup-validator"
+      data-category="automation"
+      data-img="images/startup-validator.jpg"
+      data-label="MULTI-AGENT AI"
+      data-title="AI STARTUP VALIDATOR"
+      data-impact="MULTI-AGENT · GEMINI · TAVILY SEARCH · GMAIL"
+      data-repo="https://github.com/MOHAME-D-69/ai-business-analyzer"
+      data-detail="Submit a startup idea via a form and a team of specialist AI agents evaluates it in parallel: a Business Analyst, Market Researcher (with live web search), Financial Analyst, Marketing Strategist, and Business Consultant — all powered by Google Gemini. Their findings merge into a final executive validation report emailed automatically.">
+      <div class="panel-no">008</div>
+      <div class="panel-art photo-slot">
+        <img src="images/startup-validator.jpg" alt="AI Startup Validator multi-agent n8n workflow screenshot" onerror="handleImgError(this,'STARTUP VALIDATOR')">
+        <span class="art-zoom-tag">CLICK TO INSPECT</span>
+      </div>
+      <div class="panel-copy">
+        <div class="panel-meta-top"><label>MULTI-AGENT AI</label></div>
+        <h3>AI STARTUP VALIDATOR</h3>
+        <p>Five specialist Gemini agents evaluate business ideas in parallel (market, finance, strategy, research) and compile an automated report via email.</p>
+        <div class="panel-footer">
+          <span class="impact">MULTI-AGENT · GEMINI · WEB SEARCH · GMAIL</span>
+          <div class="panel-actions">
+            <a class="repo-btn" href="https://github.com/MOHAME-D-69/ai-business-analyzer" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
+            <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel reveal"
+      data-project="cv-analyzer"
+      data-category="automation"
+      data-img="images/cv-analyzer.jpg"
+      data-label="RECRUITMENT AI"
+      data-title="CV ANALYZER &amp; SKILL GAP AI"
+      data-impact="OPENAI · ADZUNA JOBS API · STRUCTURED PARSER · GMAIL"
+      data-repo="https://github.com/MOHAME-D-69/ai-cv-screening-recruitment"
+      data-detail="Upload a CV through a form and the workflow extracts PDF text and parses a structured candidate profile with AI. A Market Research Agent pulls live job postings from the Adzuna Jobs API, a Gap Analysis Agent benchmarks candidate skills against live market requirements, and a Report Generator emails a detailed evaluation automatically.">
+      <div class="panel-no">009</div>
+      <div class="panel-art photo-slot">
+        <img src="images/cv-analyzer.jpg" alt="CV Analyzer recruitment n8n workflow screenshot" onerror="handleImgError(this,'CV ANALYZER')">
+        <span class="art-zoom-tag">CLICK TO INSPECT</span>
+      </div>
+      <div class="panel-copy">
+        <div class="panel-meta-top"><label>RECRUITMENT AI</label></div>
+        <h3>CV ANALYZER &amp; SKILL GAP AI</h3>
+        <p>AI recruitment workflow that parses PDF CVs, benchmarks skills against live Adzuna job listings, scores fit, and emails structured reports.</p>
+        <div class="panel-footer">
+          <span class="impact">OPENAI · ADZUNA API · PDF · GMAIL</span>
+          <div class="panel-actions">
+            <a class="repo-btn" href="https://github.com/MOHAME-D-69/ai-cv-screening-recruitment" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
+            <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
+          </div>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
-<div class="lightbox" id="missionLightbox">
+<div class="lightbox" id="missionLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
   <div class="lightbox-box">
-    <button type="button" class="lightbox-close" id="lightboxClose">✕</button>
-    <div class="lightbox-img"><img id="lightboxImg" src="" alt=""></div>
-    <div class="lightbox-copy">
-      <label id="lightboxLabel"></label>
-      <h3 id="lightboxTitle"></h3>
-      <p id="lightboxDetail"></p>
-      <span class="impact" id="lightboxImpact"></span>
+    <div class="lightbox-topbar">
+      <span class="lightbox-kicker" id="lightboxLabel">MISSION DOSSIER</span>
+      <div class="lightbox-nav-controls">
+        <button type="button" class="lb-nav-btn" id="lightboxPrev" aria-label="Previous item">&#8592; PREV</button>
+        <button type="button" class="lb-nav-btn" id="lightboxNext" aria-label="Next item">NEXT &#8594;</button>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close modal">&#10005;</button>
+      </div>
+    </div>
+    <div class="lightbox-content">
+      <div class="lightbox-img" id="lightboxMedia"></div>
+      <div class="lightbox-copy">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDetail"></p>
+        <div class="lightbox-meta-row">
+          <span class="impact" id="lightboxImpact"></span>
+        </div>
+        <div class="lightbox-links" id="lightboxLinks"></div>
+      </div>
     </div>
   </div>
 </div>
-
 
 <section id="training" class="comic-section training-section">
   <div class="chapter">CHAPTER 04</div>
   <div class="section-title"><span>THE TRAINING</span><h2>BUILT THROUGH<br><b>HANDS-ON TRAINING.</b></h2></div>
   <div class="training-grid">
     <div class="training-card">
-      <div class="training-badge">NTI × ITIDA</div>
+      <div class="training-badge">NTI &times; ITIDA</div>
       <label>MEAN-STACK WEB DEVELOPMENT</label>
       <h3>SUMMER TRAINING</h3>
       <p>Completed an intensive hands-on MEAN Stack training track covering MongoDB, Express.js, Angular and Node.js.</p>
@@ -127,44 +621,60 @@ function handleImgError(el,label){el.onerror=null;const ph=document.createElemen
         <span>SCORE: 98.5%</span>
       </div>
       <p class="training-detail">Practiced RESTful APIs, backend services, MongoDB/Mongoose data modeling, authentication basics, CRUD operations and proper project structure.</p>
-      <a class="comic-btn blue" href="#certificate">VIEW CERTIFICATE ↘</a>
+      <button type="button" class="comic-btn blue cert-trigger" data-cert-target="nti-cert">INSPECT CERTIFICATE &#8599;</button>
     </div>
-    <div class="certificate-card" id="certificate">
+
+    <article class="certificate-card panel-cert" id="certificate" data-cert-id="nti-cert"
+      data-img="images/nti-certificate.png"
+      data-label="VERIFIED TRAINING · NTI × ITIDA"
+      data-title="MEAN-STACK WEB DEVELOPMENT CERTIFICATE"
+      data-impact="120 HOURS · 98.5% SCORE · 26 JUL — 20 AUG 2026"
+      data-detail="Certificate of Training awarded to Mohamed Yasser Gaber Eldereiny by ITIDA &amp; the National Telecommunication Institute (NTI) for completing the 120-hour MEAN-Stack Web Development summer track (90 technical hours + 30 freelancing hours) with a 98.5% score.">
       <div class="certificate-frame">
         <img src="images/nti-certificate.png" alt="NTI MEAN Stack Web Development Certificate">
       </div>
       <div class="certificate-caption">
         <strong>CERTIFICATE OF TRAINING</strong>
-        <span>NTI · ITIDA — MEAN-Stack Web Development</span>
+        <span>NTI &middot; ITIDA — MEAN-Stack Web Development</span>
       </div>
-    </div>
-    <div class="certificate-card">
+    </article>
+
+    <article class="certificate-card panel-cert" data-cert-id="prompters-cert"
+      data-img="images/1-million-prompters-certificate.png"
+      data-label="AI PROMPTING · DUBAI FUTURE FOUNDATION"
+      data-title="1 MILLION PROMPTERS CERTIFICATE"
+      data-impact="DUBAI CENTRE FOR ARTIFICIAL INTELLIGENCE"
+      data-detail="Completion certificate awarded to Mohamed Yasser for successfully completing the 1 Million Prompters initiative launched by Dubai Centre for Artificial Intelligence / Dubai Future Foundation, focusing on practical AI prompt engineering and applied AI workflows.">
       <div class="certificate-frame">
         <img src="images/1-million-prompters-certificate.png" alt="1 Million Prompters AI Prompting Certificate">
       </div>
       <div class="certificate-caption">
         <strong>1 MILLION PROMPTERS</strong>
-        <span>AI Prompting Initiative · Dubai Centre for Artificial Intelligence</span>
+        <span>AI Prompting Initiative &middot; Dubai Centre for AI</span>
       </div>
-    </div>
+    </article>
   </div>
 </section>
 
 <section class="quote">
-  <div class="web-ball"></div>
-  <div class="quote-mark">“</div>
+  <div class="web-ball" aria-hidden="true"></div>
+  <div class="quote-mark" aria-hidden="true">&ldquo;</div>
   <p>THE SECRET IDENTITY IS SIMPLE:<br><b>TURN THE BORING STUFF INTO SYSTEMS.</b></p>
 </section>
 
-<section class="comic-section process">
-  <div class="chapter">CHAPTER 06</div>
+<section id="process" class="comic-section process">
+  <div class="chapter">CHAPTER 05</div>
   <div class="section-title"><span>THE METHOD</span><h2>HOW I <b>SWING</b><br>FROM PROBLEM TO PRODUCT.</h2></div>
-  <div class="steps"><div><b>01</b><h3>DISCOVER</h3><p>Find the bottleneck.</p></div><div><b>02</b><h3>MAP</h3><p>Design the workflow.</p></div><div><b>03</b><h3>BUILD</h3><p>Connect AI + APIs.</p></div><div><b>04</b><h3>OPTIMIZE</h3><p>Test and improve.</p></div></div>
+  <div class="steps">
+    <div class="reveal"><b>01</b><h3>DISCOVER</h3><p>Find the manual bottleneck and operational risk.</p></div>
+    <div class="reveal"><b>02</b><h3>MAP</h3><p>Design state flows, locks, and validation rules.</p></div>
+    <div class="reveal"><b>03</b><h3>BUILD</h3><p>Connect AI agents, n8n workflows, and Node.js APIs.</p></div>
+    <div class="reveal"><b>04</b><h3>VERIFY</h3><p>Run scenario tests, error fallbacks, and iterate.</p></div>
+  </div>
 </section>
 
-
 <section id="cv" class="comic-section cv-section">
-  <div class="chapter">CHAPTER 05</div>
+  <div class="chapter">CHAPTER 06</div>
   <div class="section-title"><span>THE DOSSIER</span><h2>MY <b>CV.</b><br>THE FULL STORY.</h2></div>
   <div class="cv-grid">
     <div class="cv-copy">
@@ -172,36 +682,49 @@ function handleImgError(el,label){el.onerror=null;const ph=document.createElemen
       <h3>SOFTWARE ENGINEER</h3>
       <p>Software Engineer working across AI, backend development and automation. I build AI-powered agents and business automation systems with n8n, backed by Node.js, Express.js and MongoDB.</p>
       <div class="cv-highlights">
-        <div><b>AI &amp; AUTOMATION</b><span>n8n · AI Agents · LLM APIs · Webhooks</span></div>
-        <div><b>BACKEND</b><span>Node.js · Express.js · MongoDB · REST APIs</span></div>
-        <div><b>INTEGRATIONS</b><span>Supabase · SQL · Telegram · Third-party APIs</span></div>
-        <div><b>ENGINEERING</b><span>JavaScript · TypeScript · Python · Git/GitHub · Docker</span></div>
+        <div><b>AI &amp; AUTOMATION</b><span>n8n &middot; AI Agents &middot; LLM APIs &middot; Webhooks</span></div>
+        <div><b>BACKEND</b><span>Node.js &middot; Express.js &middot; MongoDB &middot; REST APIs</span></div>
+        <div><b>INTEGRATIONS</b><span>WhatsApp &middot; Telegram &middot; Shopify &middot; Supabase</span></div>
+        <div><b>ENGINEERING</b><span>JavaScript &middot; TypeScript &middot; Python &middot; Docker</span></div>
       </div>
       <div class="cv-actions">
-        <a class="comic-btn red" href="cv.pdf" target="_blank">VIEW MY CV ↗</a>
-        <a class="comic-btn blue" href="cv.pdf" download>DOWNLOAD CV ↓</a>
+        <a class="comic-btn red" href="cv.pdf" target="_blank" rel="noopener noreferrer">VIEW MY CV &#8599;</a>
+        <a class="comic-btn blue" href="cv.pdf" download>DOWNLOAD CV &#8595;</a>
       </div>
     </div>
     <div class="cv-facts">
-      <div><span>EDUCATION</span><strong>Assiut National University</strong><small>Bachelor's Degree · Expected 2027</small></div>
-      <div><span>EXPERIENCE</span><strong>AI Automation &amp; Backend Developer</strong><small>Remote · Project-Based</small></div>
-      <div><span>TRAINING</span><strong>NTI — MEAN Stack Development</strong><small>26 July — 20 August 2026 · 120 hours</small></div>
-      <div><span>LANGUAGES</span><strong>Arabic · English</strong><small>Native · B1 Intermediate</small></div>
+      <div><span>EDUCATION</span><strong>Assiut National University</strong><small>Faculty of Computers &amp; AI &middot; Expected 2027</small></div>
+      <div><span>EXPERIENCE</span><strong>AI Automation &amp; Backend Developer</strong><small>Remote &middot; Project-Based</small></div>
+      <div><span>TRAINING</span><strong>NTI — MEAN Stack Development</strong><small>26 July — 20 August 2026 &middot; 120 hours (98.5%)</small></div>
+      <div><span>LANGUAGES</span><strong>Arabic &middot; English</strong><small>Native &middot; B1 Intermediate</small></div>
     </div>
   </div>
 </section>
 
 <section id="contact" class="contact">
-  <div class="contact-web"></div>
+  <div class="contact-web" aria-hidden="true"></div>
   <div class="chapter">FINAL PAGE</div>
   <h2>NEED AN<br><span>AUTOMATION?</span></h2>
-  <p>Send the problem. I'll figure out the system.</p>
-  <div class="contact-buttons"><a class="comic-btn red" href="mailto:mohamedyassergaber2005@gmail.com">EMAIL ME ↗</a><a class="comic-btn green" href="https://wa.me/201038511009" target="_blank">WHATSAPP ↗</a><a class="comic-btn blue" href="https://www.linkedin.com/in/mohamed-yasser-5753822b0" target="_blank">LINKEDIN ↗</a></div>
-  <div class="contact-data">mohamedyassergaber2005@gmail.com · +20 100 113 4678 · WhatsApp +20 103 851 1009 · ASSIUT, EGYPT</div>
+  <p>Send the problem. I'll architect the AI, workflow, and backend system.</p>
+  <div class="contact-buttons">
+    <a class="comic-btn red" href="mailto:mohamedyassergaber2005@gmail.com">EMAIL ME &#8599;</a>
+    <a class="comic-btn green" href="https://wa.me/201038511009" target="_blank" rel="noopener noreferrer">WHATSAPP &#8599;</a>
+    <a class="comic-btn blue" href="https://www.linkedin.com/in/mohamed-yasser-gaber2005" target="_blank" rel="noopener noreferrer">LINKEDIN &#8599;</a>
+    <a class="comic-btn yellow" href="https://github.com/MOHAME-D-69" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
+  </div>
+  <div class="contact-data">
+    <button type="button" class="copy-email-inline" data-copy-email="mohamedyassergaber2005@gmail.com" title="Click to copy email">mohamedyassergaber2005@gmail.com</button>
+    &middot; +20 100 113 4678 &middot; WhatsApp +20 103 851 1009 &middot; ASSIUT, EGYPT
+  </div>
 </section>
 </main>
 
-<footer><span>MOHAMED YASSER</span><span>AI AUTOMATION ENGINEER · BACKEND DEVELOPER (NODE.JS)</span><span>END OF ISSUE #01</span></footer>
+<footer>
+  <span>MOHAMED YASSER</span>
+  <span>AI AUTOMATION ENGINEER &middot; BACKEND DEVELOPER (NODE.JS)</span>
+  <span>END OF ISSUE #02</span>
+</footer>
+
 <script src="script.js"></script>
 </body>
 </html>
