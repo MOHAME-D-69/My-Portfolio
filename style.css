@@ -1285,10 +1285,10 @@ h1 span {
   margin-top: 16px;
 }
 
-/* Training & Certificates */
+/* Training + Certificates (Full-width banner + 3 balanced certificate columns) */
 .training-grid {
   display: grid;
-  grid-template-columns: 1.05fr .95fr .95fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   align-items: stretch;
 }
@@ -1299,11 +1299,14 @@ h1 span {
   box-shadow: 7px 7px 0 #111;
 }
 .training-card {
-  padding: 30px;
+  grid-column: 1 / -1;
+  padding: 28px 32px;
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 28px;
+  align-items: center;
 }
 .training-card::before {
   content: "";
@@ -1314,18 +1317,28 @@ h1 span {
   border-radius: 50%;
   right: -70px;
   top: -70px;
-  opacity: .25;
+  opacity: .22;
+  pointer-events: none;
+}
+.training-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 .training-badge {
   display: inline-block;
-  align-self: flex-start;
   background: var(--red);
   color: #fff;
-  padding: 8px 12px;
+  padding: 7px 12px;
   font: 800 9px Inter, sans-serif;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.5px;
   transform: skew(-6deg);
-  margin-bottom: 16px;
+}
+.training-badge.excellence {
+  background: var(--yellow);
+  color: #111;
+  border: 2px solid #111;
 }
 .training-card label {
   display: block;
@@ -1333,9 +1346,9 @@ h1 span {
   font: 800 9px Inter, sans-serif;
   letter-spacing: 2px;
 }
-.training-card h3 { font-size: 48px; line-height: .92; margin: 10px 0 14px; }
+.training-card h3 { font-size: clamp(36px, 4vw, 48px); line-height: .92; margin: 8px 0 12px; }
 .training-card p { font-size: 13px; line-height: 1.7; color: #4e535c; margin: 0; }
-.training-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.training-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
 .training-meta span {
   background: #111;
   color: #fff;
@@ -1343,12 +1356,22 @@ h1 span {
   font: 800 8.5px Inter, sans-serif;
   letter-spacing: 1px;
 }
-.training-detail {
-  border-top: 2px solid #ddd;
-  padding-top: 16px;
-  margin-bottom: 20px !important;
+.training-card-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-left: 3px dashed rgba(0, 0, 0, .18);
+  padding-left: 26px;
 }
-.training-card .comic-btn { align-self: flex-start; margin-top: auto; }
+.training-detail {
+  padding-top: 0;
+  margin-bottom: 0 !important;
+}
+.training-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 
 .certificate-card {
   padding: 14px;
@@ -1364,8 +1387,36 @@ h1 span {
   transform: translate(-3px, -3px);
   box-shadow: 10px 10px 0 var(--blue);
 }
-.certificate-frame { background: #111; padding: 10px; line-height: 0; }
-.certificate-frame img { width: 100%; height: auto; display: block; }
+.certificate-frame {
+  position: relative;
+  background: #111;
+  padding: 10px;
+  line-height: 0;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.certificate-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.cert-ribbon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--yellow);
+  color: #111;
+  border: 2px solid #111;
+  padding: 4px 8px;
+  font: 800 8px/1 Inter, sans-serif;
+  letter-spacing: 1.1px;
+  box-shadow: 3px 3px 0 #111;
+  z-index: 2;
+}
 .certificate-caption {
   display: flex;
   flex-direction: column;
@@ -1574,8 +1625,6 @@ footer {
 @media (max-width: 1100px) {
   nav { display: none; }
   .menu-toggle { display: flex; }
-  .training-grid { grid-template-columns: 1fr 1fr; }
-  .training-card { grid-column: 1 / -1; }
 }
 
 @media (max-width: 920px) {
@@ -1589,7 +1638,15 @@ footer {
   }
   .spider-rig { right: 18%; }
   .about-grid,
-  .cv-grid { grid-template-columns: 1fr; }
+  .cv-grid,
+  .training-card,
+  .training-grid { grid-template-columns: 1fr; }
+  .training-card-side {
+    border-left: 0;
+    border-top: 3px dashed rgba(0, 0, 0, .18);
+    padding-left: 0;
+    padding-top: 18px;
+  }
   .power-grid { grid-template-columns: 1fr 1fr; }
   .comic-grid { grid-template-columns: 1fr; }
   .big-panel { grid-template-columns: 1fr; }

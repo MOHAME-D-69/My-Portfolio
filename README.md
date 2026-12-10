@@ -44,6 +44,7 @@ An interactive Spider-Man / Spider-Verse comic-book portfolio showcasing AI auto
 | `images/real-estate.jpg` | Real Estate AI Assistant card |
 | `images/startup-validator.jpg` | AI Startup Validator card |
 | `images/cv-analyzer.jpg` | CV Analyzer card |
+| `images/nti-excellence-certificate.jpg` | NTI × ITIDA Certificate of Excellence (Top Graduates, Oct 2026) |
 | `images/nti-certificate.png` | NTI × ITIDA MEAN-Stack Training Certificate |
 | `images/1-million-prompters-certificate.png` | 1 Million Prompters Certificate |
 | `cv.pdf` | Full downloadable CV |

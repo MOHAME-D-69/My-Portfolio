@@ -611,18 +611,45 @@ function handleImgError(el, label) {
   <div class="section-title"><span>THE TRAINING</span><h2>BUILT THROUGH<br><b>HANDS-ON TRAINING.</b></h2></div>
   <div class="training-grid">
     <div class="training-card">
-      <div class="training-badge">NTI &times; ITIDA</div>
-      <label>MEAN-STACK WEB DEVELOPMENT</label>
-      <h3>SUMMER TRAINING</h3>
-      <p>Completed an intensive hands-on MEAN Stack training track covering MongoDB, Express.js, Angular and Node.js.</p>
-      <div class="training-meta">
-        <span>120 HOURS</span>
-        <span>26 JUL — 20 AUG 2026</span>
-        <span>SCORE: 98.5%</span>
+      <div class="training-card-main">
+        <div class="training-badges-row">
+          <div class="training-badge">NTI &times; ITIDA</div>
+          <div class="training-badge excellence">TOP GRADUATES &middot; EXCELLENCE</div>
+        </div>
+        <label>MEAN-STACK WEB DEVELOPMENT</label>
+        <h3>SUMMER TRAINING &amp; EXCELLENCE</h3>
+        <p>Completed an intensive hands-on MEAN Stack training track covering MongoDB, Express.js, Angular and Node.js — and honored with a <strong>Certificate of Excellence</strong> as one of the Top Graduates.</p>
+        <div class="training-meta">
+          <span>120 HOURS</span>
+          <span>26 JUL — 20 AUG 2026</span>
+          <span>SCORE: 98.5%</span>
+          <span>EXCELLENCE: OCT 2026</span>
+        </div>
       </div>
-      <p class="training-detail">Practiced RESTful APIs, backend services, MongoDB/Mongoose data modeling, authentication basics, CRUD operations and proper project structure.</p>
-      <button type="button" class="comic-btn blue cert-trigger" data-cert-target="nti-cert">INSPECT CERTIFICATE &#8599;</button>
+      <div class="training-card-side">
+        <p class="training-detail">Practiced RESTful APIs, backend services, MongoDB/Mongoose data modeling, authentication basics, CRUD operations and proper project structure, earning top-graduate recognition from ITIDA &amp; NTI.</p>
+        <div class="training-actions">
+          <button type="button" class="comic-btn yellow cert-trigger" data-cert-target="nti-excellence">INSPECT EXCELLENCE CERT &#8599;</button>
+          <button type="button" class="comic-btn blue cert-trigger" data-cert-target="nti-cert">INSPECT TRAINING CERT &#8599;</button>
+        </div>
+      </div>
     </div>
+
+    <article class="certificate-card panel-cert" id="certificate-excellence" data-cert-id="nti-excellence"
+      data-img="images/nti-excellence-certificate.jpg"
+      data-label="CERTIFICATE OF EXCELLENCE · NTI × ITIDA"
+      data-title="TOP GRADUATES — MEAN-STACK EXCELLENCE CERTIFICATE"
+      data-impact="TOP GRADUATES · OCTOBER 2026 · ITIDA × NTI"
+      data-detail="Certificate of Excellence proudly presented to Mohamed Yasser Gaber Eldereiny in recognition of outstanding performance and achievement as one of the Top Graduates of the MEAN-Stack Web Development Summer Training Program (October 2026), organized by ITIDA in collaboration with the National Telecommunication Institute (NTI).">
+      <div class="certificate-frame">
+        <span class="cert-ribbon">TOP GRADUATE</span>
+        <img src="images/nti-excellence-certificate.jpg" alt="NTI and ITIDA Certificate of Excellence — Top Graduates">
+      </div>
+      <div class="certificate-caption">
+        <strong>CERTIFICATE OF EXCELLENCE</strong>
+        <span>NTI &middot; ITIDA — Top Graduates (Oct 2026)</span>
+      </div>
+    </article>
 
     <article class="certificate-card panel-cert" id="certificate" data-cert-id="nti-cert"
       data-img="images/nti-certificate.png"
