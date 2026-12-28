@@ -11,8 +11,8 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ed1c24' stroke='%23111' stroke-width='4'/%3E%3Cpath d='M32 18c-5 0-8 4-8 8 0 2 1 4 2 5-3 3-4 8-4 13 0 6 4 10 10 10s10-4 10-10c0-5-1-10-4-13 1-1 2-3 2-5 0-4-3-8-8-8z' fill='%23111'/%3E%3Cpath d='M24 28L12 18M23 33L10 34M24 38L13 49M40 28L52 18M41 33L54 34M40 38L51 49' stroke='%23111' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261229">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261229b">
 <script>
 function handleImgError(el, label) {
   el.onerror = null;
@@ -49,6 +49,7 @@ function handleImgError(el, label) {
   <nav id="primaryNav" aria-label="Primary Navigation">
     <a href="#about">ORIGIN</a>
     <a href="#powers">POWERS</a>
+    <a href="#workflowSandbox">SANDBOX</a>
     <a href="#projects">MISSIONS</a>
     <a href="#training">TRAINING</a>
     <a href="#process">METHOD</a>
@@ -77,6 +78,7 @@ function handleImgError(el, label) {
   <div class="mobile-drawer-inner">
     <a href="#about">01 · THE ORIGIN</a>
     <a href="#powers">02 · THE POWERS</a>
+    <a href="#workflowSandbox">⚡ LIVE WORKFLOW SANDBOX</a>
     <a href="#projects">03 · THE MISSIONS</a>
     <a href="#training">04 · THE TRAINING</a>
     <a href="#process">05 · THE METHOD</a>
@@ -97,8 +99,8 @@ function handleImgError(el, label) {
     <div class="role">AI AUTOMATION ENGINEER <span class="role-sep">&times;</span> BACKEND DEVELOPER (NODE.JS)</div>
     <p>I build production AI agents, resilient n8n workflows, and Node.js / Express / MongoDB backends — connecting WhatsApp, Telegram, ERP ledgers, and databases into systems that actually ship.</p>
     <div class="actions">
-      <a class="comic-btn red" href="#projects">SEE MY MISSIONS &#8600;</a>
-      <a class="comic-btn blue" href="#alsaeh-feature">ALSAEH CASE STUDY &#9889;</a>
+      <a class="comic-btn red" href="#workflowSandbox">TRY LIVE SANDBOX &#9889;</a>
+      <a class="comic-btn blue" href="#projects">SEE ALL 9 MISSIONS &#8600;</a>
       <a class="comic-btn dark-outline" href="https://github.com/MOHAME-D-69" target="_blank" rel="noopener noreferrer">GITHUB PROFILE &#8599;</a>
     </div>
     <div class="hero-facts">
@@ -191,6 +193,55 @@ function handleImgError(el, label) {
   </div>
 </section>
 
+<section id="workflowSandbox" class="sandbox-section" data-sb-project="alsaeh" data-sb-lang="en">
+  <div class="sb-inner">
+    <div class="sb-top-bar">
+      <div class="sb-head-copy">
+        <span class="sb-eyebrow" id="sbEyebrow">LIVE WORKFLOW SANDBOX · INTERACTIVE EXPERIENCE</span>
+        <h2 id="sbHeadline">TEST MY AI AUTOMATION SYSTEMS LIVE.</h2>
+        <p id="sbSub">Pick a system, customize your inputs &amp; tools, run the n8n-style workflow, click any node to inspect raw JSON, and preview the exact output your business gets.</p>
+      </div>
+      <div class="sb-top-actions">
+        <button type="button" class="sb-lang-btn" id="sbLangToggle">عربي (RTL)</button>
+        <span class="sb-honesty-pill" id="sbHonesty">CLIENT-SIDE SANDBOX · BASED ON REAL PRODUCTION ARCHITECTURE</span>
+      </div>
+    </div>
+
+    <div class="sb-project-tabs" id="sbProjectTabs" role="tablist" aria-label="Interactive AI Automation Systems"></div>
+
+    <div class="sb-workspace">
+      <div class="sb-controls-bar">
+        <div class="sb-controls-grid" id="sbControls"></div>
+        <div class="sb-action-row">
+          <button type="button" class="sb-run-btn" id="sbRunBtn">&#9654; RUN SIMULATION</button>
+          <button type="button" class="sb-cta-btn" id="sbCtaBtn">BUILD THIS FOR MY BUSINESS &#8599;</button>
+        </div>
+      </div>
+
+      <div class="sb-roi-bar" id="sbRoiBar" aria-label="Estimated Workflow ROI Metrics"></div>
+
+      <div class="sb-canvas-panel">
+        <div class="sb-canvas-header">
+          <span class="sb-canvas-kicker"><span class="pulse-dot" aria-hidden="true"></span> N8N-STYLE VISUAL EXECUTION CANVAS</span>
+          <span class="sb-canvas-hint" id="sbCanvasHint">CLICK ANY NODE TO INSPECT RAW INPUT / OUTPUT JSON</span>
+        </div>
+        <div class="sb-canvas-stage" id="sbCanvasStage">
+          <svg class="sb-canvas-svg" id="sbCanvasSvg" aria-hidden="true"></svg>
+          <div class="sb-canvas-nodes" id="sbCanvasNodes"></div>
+        </div>
+      </div>
+
+      <div class="sb-bottom-grid">
+        <div class="sb-output-panel">
+          <div class="sb-panel-kicker" id="sbOutputHeading">LIVE DOMAIN OUTPUT PREVIEW</div>
+          <div id="sbOutputStage"></div>
+        </div>
+        <div class="sb-inspector-panel" id="sbNodeInspector" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="projects" class="comic-section missions">
   <div class="chapter">CHAPTER 03</div>
   <div class="section-title"><span>THE MISSIONS</span><h2>REAL <b>AUTOMATION</b><br>IN ACTION.</h2></div>
@@ -251,20 +302,6 @@ function handleImgError(el, label) {
         </div>
       </div>
     </article>
-  </div>
-
-  <div id="alsaehInlineSim" class="inline-sim-shell reveal" data-inline-project="alsaeh">
-    <div class="inline-sim-head">
-      <div class="inline-sim-title-wrap">
-        <span class="sim-live-pill"><span class="pulse-dot" aria-hidden="true"></span> LIVE ARCHITECTURE SIMULATOR</span>
-        <h3>TRY ALSAEH (السايح) PIPELINE IN ACTION</h3>
-      </div>
-      <div class="inline-sim-meta">
-        <span class="sim-honesty-tag">INTERACTIVE SIMULATION &middot; PRODUCTION LOGIC</span>
-        <button type="button" class="sim-expand-btn" id="inlineSimExpandBtn">OPEN FULL DOSSIER &#8599;</button>
-      </div>
-    </div>
-    <div id="alsaehInlineSimMount" class="sim-mount"></div>
   </div>
 
   <div class="sub-chapter alt">AUTOMATION &amp; BACKEND MISSIONS</div>
@@ -686,7 +723,36 @@ function handleImgError(el, label) {
   <span>END OF ISSUE #02</span>
 </footer>
 
-<script src="missions-data.js?v=20261229"></script>
-<script src="script.js?v=20261229"></script>
+<div class="bfm-modal" id="buildForMeModal" role="dialog" aria-modal="true" aria-labelledby="bfmTitle" aria-hidden="true">
+  <div class="bfm-box">
+    <div class="bfm-top">
+      <span class="bfm-kicker">CUSTOM AUTOMATION BRIEF</span>
+      <button type="button" class="lightbox-close" id="bfmClose" aria-label="Close request modal">&#10005;</button>
+    </div>
+    <div class="bfm-body">
+      <h3 id="bfmTitle">BUILD THIS FOR MY BUSINESS</h3>
+      <p class="bfm-sub" id="bfmSub">Your selected workflow configuration is pre-loaded below — send it directly via WhatsApp or Email.</p>
+      <div class="bfm-config-box">
+        <span>PRE-LOADED WORKFLOW CONFIGURATION</span>
+        <strong id="bfmConfigSummary"></strong>
+      </div>
+      <div class="bfm-fields">
+        <label>Your Name<input type="text" id="bfmName" placeholder="e.g. Ahmed / Sarah"></label>
+        <label>Company / Industry<input type="text" id="bfmBusiness" placeholder="e.g. Saudi Transport / Dental Clinic"></label>
+        <label class="full">Extra Goal or Volume (Optional)<textarea id="bfmNotes" rows="3" placeholder="e.g. 500 WhatsApp messages/day, connect to our ERP or HubSpot..."></textarea></label>
+      </div>
+      <div class="bfm-actions">
+        <button type="button" class="comic-btn green" id="bfmSendWa">SEND VIA WHATSAPP &#8599;</button>
+        <button type="button" class="comic-btn red" id="bfmSendEmail">SEND VIA EMAIL &#8599;</button>
+        <button type="button" class="comic-btn dark-outline" id="bfmCopyBrief">COPY BRIEF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="missions-data.js?v=20261229b"></script>
+<script src="sandbox-data.js?v=20261229b"></script>
+<script src="script.js?v=20261229b"></script>
+<script src="sandbox.js?v=20261229b"></script>
 </body>
 </html>

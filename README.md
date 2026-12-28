@@ -30,8 +30,8 @@ An interactive Spider-Man / Spider-Verse comic-book portfolio showcasing AI auto
 - Interactive **Web-Shooter FX** (`THWIP!`) canvas + comic onomatopoeia popups (`POW!`, `ZAP!`, `AUTOMATED!`, `SHIPPED!`).
 - Web scroll-progress bar, active chapter highlighting, and responsive mobile comic drawer menu.
 - Filterable Missions toolbar (`ALL MISSIONS`, `ALSAEH / ERP`, `AI AGENTS & N8N`, `BACKEND + CRM`).
-- **Interactive Pipeline Simulator & Structured Case Study Engine (`missions-data.js`):** Every mission includes a 3-part Case Study (`Problem`, `Architecture & Safeguards`, `Outcome / Impact`) plus an interactive step-by-step workflow simulator (trigger, animated nodes, JSON state trace, agent output, and replay controls), alongside an inline Alsaeh (السايح) simulator directly below the flagship card.
-- Enhanced Mission & Certificate Lightbox with `CASE STUDY` / `⚡ LIVE SIMULATOR` tabs, Prev/Next keyboard navigation, and direct GitHub repository links.
+- **Live Interactive Workflow Sandbox (`sandbox-data.js` + `sandbox.js`):** 4 distinct themed systems (*Alsaeh AI Dispatch*, *EDITH V4.0 Command*, *AI Sales & CRM Engine*, *AI Clinic & RAG Scheduler*) with dynamic theme transitions, interactive channel/industry selectors, tool toggles, n8n-style visual node canvas with animated SVG (`stroke-dashoffset`) conditional branching, clickable node Input/Output JSON inspector, domain-native preview cards (WhatsApp + ERP ticket, MCP console, CRM deal card, Clinic appointment pass), live ROI calculator bar, EN/AR (RTL) switch, and pre-filled *"Build This For My Business"* modal.
+- **Interactive Pipeline Simulator & Structured Case Study Engine (`missions-data.js`):** Every one of the 9 missions includes a 3-part Case Study (`Problem`, `Architecture & Safeguards`, `Outcome / Impact`) plus a Lightbox workflow simulator (`CASE STUDY` / `⚡ LIVE SIMULATOR` tabs).
 
 ## Assets (`images/` & `cv.pdf`)
 
