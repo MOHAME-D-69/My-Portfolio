@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261229b">
+<link rel="stylesheet" href="style.css?v=20261229c">
 <script>
 function handleImgError(el, label) {
   el.onerror = null;
@@ -197,46 +197,40 @@ function handleImgError(el, label) {
   <div class="sb-inner">
     <div class="sb-top-bar">
       <div class="sb-head-copy">
-        <span class="sb-eyebrow" id="sbEyebrow">LIVE WORKFLOW SANDBOX · INTERACTIVE EXPERIENCE</span>
-        <h2 id="sbHeadline">TEST MY AI AUTOMATION SYSTEMS LIVE.</h2>
-        <p id="sbSub">Pick a system, customize your inputs &amp; tools, run the n8n-style workflow, click any node to inspect raw JSON, and preview the exact output your business gets.</p>
+        <span class="sb-eyebrow" id="sbEyebrow">LIVE EXPERIENCE · TRY IT AS A USER</span>
+        <h2 id="sbHeadline">FEEL THE AUTOMATION BEFORE YOU BUILD IT.</h2>
+        <p id="sbSub">Pick a project below and tap any message inside the app — watch how the customer experiences it and what your team gets live.</p>
       </div>
       <div class="sb-top-actions">
         <button type="button" class="sb-lang-btn" id="sbLangToggle">عربي (RTL)</button>
-        <span class="sb-honesty-pill" id="sbHonesty">CLIENT-SIDE SANDBOX · BASED ON REAL PRODUCTION ARCHITECTURE</span>
       </div>
     </div>
 
-    <div class="sb-project-tabs" id="sbProjectTabs" role="tablist" aria-label="Interactive AI Automation Systems"></div>
+    <div class="ux-tabs" id="sbProjectTabs" role="tablist" aria-label="Choose a live app experience"></div>
 
-    <div class="sb-workspace">
-      <div class="sb-controls-bar">
-        <div class="sb-controls-grid" id="sbControls"></div>
-        <div class="sb-action-row">
-          <button type="button" class="sb-run-btn" id="sbRunBtn">&#9654; RUN SIMULATION</button>
-          <button type="button" class="sb-cta-btn" id="sbCtaBtn">BUILD THIS FOR MY BUSINESS &#8599;</button>
-        </div>
+    <div class="ux-stage">
+      <div class="ux-phone-wrap">
+        <div class="ux-phone" id="sbPhoneMockup"></div>
       </div>
 
-      <div class="sb-roi-bar" id="sbRoiBar" aria-label="Estimated Workflow ROI Metrics"></div>
+      <div class="ux-outcome-col">
+        <div class="ux-outcome-panel">
+          <div class="ux-outcome-kicker">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="sbOutcomeTitle">WHAT YOUR TEAM RECEIVES LIVE</span>
+          </div>
+          <div id="sbOutcomeStage"></div>
+          <div class="ux-step-strip" id="sbStepStrip" aria-label="Automation flow progress"></div>
+        </div>
 
-      <div class="sb-canvas-panel">
-        <div class="sb-canvas-header">
-          <span class="sb-canvas-kicker"><span class="pulse-dot" aria-hidden="true"></span> N8N-STYLE VISUAL EXECUTION CANVAS</span>
-          <span class="sb-canvas-hint" id="sbCanvasHint">CLICK ANY NODE TO INSPECT RAW INPUT / OUTPUT JSON</span>
+        <div class="ux-footer-card">
+          <p class="ux-impact-line" id="sbImpactLine"></p>
+          <div class="ux-footer-actions">
+            <button type="button" class="sb-cta-btn" id="sbCtaBtn">BUILD THIS FOR MY BUSINESS &#8599;</button>
+            <button type="button" class="ux-tech-toggle" id="sbTechToggle" aria-expanded="false" aria-controls="sbTechDrawer">&#9881;&#65039; Behind the Scenes (n8n &amp; JSON)</button>
+          </div>
+          <div class="ux-tech-drawer" id="sbTechDrawer" hidden></div>
         </div>
-        <div class="sb-canvas-stage" id="sbCanvasStage">
-          <svg class="sb-canvas-svg" id="sbCanvasSvg" aria-hidden="true"></svg>
-          <div class="sb-canvas-nodes" id="sbCanvasNodes"></div>
-        </div>
-      </div>
-
-      <div class="sb-bottom-grid">
-        <div class="sb-output-panel">
-          <div class="sb-panel-kicker" id="sbOutputHeading">LIVE DOMAIN OUTPUT PREVIEW</div>
-          <div id="sbOutputStage"></div>
-        </div>
-        <div class="sb-inspector-panel" id="sbNodeInspector" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -750,9 +744,9 @@ function handleImgError(el, label) {
   </div>
 </div>
 
-<script src="missions-data.js?v=20261229b"></script>
-<script src="sandbox-data.js?v=20261229b"></script>
-<script src="script.js?v=20261229b"></script>
-<script src="sandbox.js?v=20261229b"></script>
+<script src="missions-data.js?v=20261229c"></script>
+<script src="sandbox-data.js?v=20261229c"></script>
+<script src="script.js?v=20261229c"></script>
+<script src="sandbox.js?v=20261229c"></script>
 </body>
 </html>

@@ -1,109 +1,78 @@
 (function () {
   "use strict";
 
-  var projects = window.SANDBOX_PROJECTS;
+  var apps = window.SANDBOX_APPS;
   var root = document.getElementById("workflowSandbox");
-  if (!root || !Array.isArray(projects) || !projects.length) return;
+  if (!root || !Array.isArray(apps) || !apps.length) return;
 
   var prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var uiCopy = {
+  var copy = {
     en: {
-      eyebrow: "LIVE WORKFLOW SANDBOX · INTERACTIVE EXPERIENCE",
-      headline: "TEST MY AI AUTOMATION SYSTEMS LIVE.",
-      sub: "Pick a system, customize your inputs & tools, run the n8n-style workflow, click any node to inspect raw JSON, and preview the exact output your business gets.",
-      runBtn: "▶ RUN SIMULATION",
+      eyebrow: "LIVE EXPERIENCE · TRY IT AS A USER",
+      headline: "FEEL THE AUTOMATION BEFORE YOU BUILD IT.",
+      sub: "Pick a project below and tap any message inside the app — watch how the customer experiences it and what your team gets live.",
+      promptHint: "TAP A MESSAGE TO TRY:",
+      techClosed: "⚙️ Behind the Scenes (n8n & JSON)",
+      techOpen: "✕ Hide Technical View",
       ctaBtn: "BUILD THIS FOR MY BUSINESS ↗",
-      scenarioLabel: "Test Scenario (Triggers Conditional Branching)",
-      toolsLabel: "Connected Tools & Safeguards",
-      canvasHint: "CLICK ANY NODE TO INSPECT RAW INPUT / OUTPUT JSON",
-      roiSaved: "EST. TIME SAVED",
-      roiCost: "COST / EXECUTION",
-      roiSpeed: "EXECUTION SPEED",
-      roiAcc: "GROUNDED ACCURACY",
-      inspectorTitle: "NODE PAYLOAD INSPECTOR",
-      inputJson: "INPUT PAYLOAD (JSON)",
-      outputJson: "OUTPUT PAYLOAD (JSON)",
-      outputHeading: "LIVE DOMAIN OUTPUT PREVIEW",
-      honesty: "CLIENT-SIDE SANDBOX · BASED ON REAL PRODUCTION ARCHITECTURE",
+      langBtn: "عربي (RTL)",
       modalTitle: "BUILD THIS FOR MY BUSINESS",
-      modalSub: "Your selected workflow configuration is pre-loaded below — send it directly via WhatsApp or Email."
+      modalSub: "The experience you just tested is pre-loaded below — send it directly via WhatsApp or Email."
     },
     ar: {
-      eyebrow: "معمل أتمتة تفاعلي · تجربة حيّة للأنظمة",
-      headline: "جرّب أنظمة الأتمتة والذكاء الاصطناعي بنفسك.",
-      sub: "اختار المشروع، غيّر المجال أو الأدوات، شغّل مسار الـ n8n وشوف التفرّع الشرطي المباشر، واضغط على أي Node لعرض الـ JSON والنتيجة الفعلية لبيزنسك.",
-      runBtn: "▶ تشغيل المحاكاة",
+      eyebrow: "تجربة حية · جرّبها بنفسك كمستخدم",
+      headline: "عيش تجربة المشروع قبل ما تبنيه.",
+      sub: "اختار أي مشروع واضغط على أي رسالة جوه التطبيق — وشوف بعينك تجربة العميل والنتيجة اللي بتوصل لفريقك لحظياً.",
+      promptHint: "اضغط على أي رسالة للتجربة:",
+      techClosed: "⚙️ تفاصيل الكواليس (n8n & JSON)",
+      techOpen: "✕ إخفاء التفاصيل التقنية",
       ctaBtn: "ابني النظام ده لشغلي ↗",
-      scenarioLabel: "اختر السيناريو (يغيّر التفرّع الشرطي في المسار)",
-      toolsLabel: "الأدوات وحمايات التشغيل المتصلة",
-      canvasHint: "اضغط على أي Node لمعاينة بيانات الـ Input / Output JSON",
-      roiSaved: "الوقت الموفَّر شهرياً",
-      roiCost: "تكلفة التشغيل",
-      roiSpeed: "سرعة التنفيذ",
-      roiAcc: "دقة البيانات",
-      inspectorTitle: "فاحص بيانات الـ Node (JSON)",
-      inputJson: "INPUT PAYLOAD (JSON)",
-      outputJson: "OUTPUT PAYLOAD (JSON)",
-      outputHeading: "معاينة النتيجة النهائية بشكل المشروع الفعلي",
-      honesty: "محاكاة تفاعلية فورية · مبنية على معمارية الإنتاج الفعلية",
+      langBtn: "ENGLISH",
       modalTitle: "اطلب بناء نفس النظام لبيزنسك",
-      modalSub: "تم تجهيز تفاصيل النظام والأدوات التي جربتها تلقائياً — أرسلها مباشرة عبر واتساب أو الإيميل."
+      modalSub: "التجربة اللي جربتها متجهّزة تلقائياً تحت — ابعتها مباشرة على واتساب أو الإيميل."
     }
   };
 
   var state = {
     lang: "en",
-    projectId: projects[0].id,
-    selectorId: projects[0].selectorOptions[0].id,
-    scenarioId: projects[0].scenarios[0].id,
-    tools: {},
-    selectedNodeId: "n2",
+    appId: apps[0].id,
+    promptId: apps[0].prompts[0].id,
+    showTech: false,
     timers: [],
-    runToken: 0,
-    lastGraph: null,
-    lastActiveIds: []
+    token: 0
   };
 
-  function initToolsFor(proj) {
-    var map = {};
-    proj.tools.forEach(function (t) {
-      map[t.id] = Boolean(t.defaultOn);
-    });
-    return map;
-  }
-  state.tools = initToolsFor(projects[0]);
-
-  function getProject() {
-    for (var i = 0; i < projects.length; i++) {
-      if (projects[i].id === state.projectId) return projects[i];
+  function getApp() {
+    for (var i = 0; i < apps.length; i++) {
+      if (apps[i].id === state.appId) return apps[i];
     }
-    return projects[0];
+    return apps[0];
   }
 
-  function getScenario(proj) {
-    for (var i = 0; i < proj.scenarios.length; i++) {
-      if (proj.scenarios[i].id === state.scenarioId) return proj.scenarios[i];
+  function getPrompt(app) {
+    for (var i = 0; i < app.prompts.length; i++) {
+      if (app.prompts[i].id === state.promptId) return app.prompts[i];
     }
-    return proj.scenarios[0];
+    return app.prompts[0];
   }
 
   function clearTimers() {
     state.timers.forEach(function (t) { clearTimeout(t); });
     state.timers = [];
-    state.runToken += 1;
+    state.token += 1;
   }
 
   function el(tag, cls, text) {
-    var node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (typeof text === "string") node.textContent = text;
-    return node;
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (typeof text === "string") n.textContent = text;
+    return n;
   }
 
-  function applyTheme(proj) {
-    var t = proj.theme;
+  function applyTheme(app) {
+    var t = app.theme;
     root.style.setProperty("--sb-accent", t.accent);
     root.style.setProperty("--sb-accent-2", t.accent2);
     root.style.setProperty("--sb-bg", t.bg);
@@ -111,54 +80,26 @@
     root.style.setProperty("--sb-surface-2", t.surface2);
     root.style.setProperty("--sb-border", t.border);
     root.style.setProperty("--sb-glow", t.glow);
-    root.style.setProperty("--sb-grid", t.grid);
-    root.setAttribute("data-sb-project", proj.id);
+    root.setAttribute("data-sb-project", app.id);
     root.setAttribute("data-sb-lang", state.lang);
   }
 
-  function computeMetrics(proj, graph, activeBranch) {
-    var hours = proj.baseMetrics.hoursSaved;
-    var cost = proj.baseMetrics.costPerRun;
-    var activeToolCount = 0;
-    proj.tools.forEach(function (t) {
-      if (state.tools[t.id]) {
-        hours += t.hoursSaved;
-        cost += t.costDelta;
-        activeToolCount += 1;
-      }
-    });
-    var activeNodes = graph.shared.concat(activeBranch === "A" ? graph.branchA : graph.branchB);
-    var totalMs = activeNodes.reduce(function (s, n) { return s + (n.ms || 120); }, 0);
-    var accuracy = Math.min(99.8, proj.baseMetrics.accuracy - (proj.tools.length - activeToolCount) * 1.4);
-    return {
-      hoursSaved: hours,
-      costPerRun: "$" + cost.toFixed(4),
-      totalMs: totalMs,
-      speedLabel: totalMs >= 1000 ? (totalMs / 1000).toFixed(2) + "s" : totalMs + "ms",
-      accuracy: accuracy.toFixed(1) + "%"
-    };
-  }
-
-  // DOM refs
+  // DOM Elements
   var eyebrowEl = document.getElementById("sbEyebrow");
   var headlineEl = document.getElementById("sbHeadline");
   var subEl = document.getElementById("sbSub");
-  var honestyEl = document.getElementById("sbHonesty");
-  var langToggleBtn = document.getElementById("sbLangToggle");
-  var projectTabsEl = document.getElementById("sbProjectTabs");
-  var controlsEl = document.getElementById("sbControls");
-  var canvasHintEl = document.getElementById("sbCanvasHint");
-  var canvasStageEl = document.getElementById("sbCanvasStage");
-  var canvasSvgEl = document.getElementById("sbCanvasSvg");
-  var canvasNodesEl = document.getElementById("sbCanvasNodes");
-  var inspectorEl = document.getElementById("sbNodeInspector");
-  var outputHeadingEl = document.getElementById("sbOutputHeading");
-  var outputStageEl = document.getElementById("sbOutputStage");
-  var roiBarEl = document.getElementById("sbRoiBar");
-  var runBtnEl = document.getElementById("sbRunBtn");
-  var ctaBtnEl = document.getElementById("sbCtaBtn");
+  var langBtn = document.getElementById("sbLangToggle");
+  var tabsEl = document.getElementById("sbProjectTabs");
+  var phoneEl = document.getElementById("sbPhoneMockup");
+  var outcomeTitleEl = document.getElementById("sbOutcomeTitle");
+  var outcomeStageEl = document.getElementById("sbOutcomeStage");
+  var stepStripEl = document.getElementById("sbStepStrip");
+  var impactEl = document.getElementById("sbImpactLine");
+  var techToggleBtn = document.getElementById("sbTechToggle");
+  var techDrawerEl = document.getElementById("sbTechDrawer");
+  var ctaBtn = document.getElementById("sbCtaBtn");
 
-  // Modal refs
+  // Modal Elements
   var bfmModal = document.getElementById("buildForMeModal");
   var bfmClose = document.getElementById("bfmClose");
   var bfmTitle = document.getElementById("bfmTitle");
@@ -171,523 +112,272 @@
   var bfmEmailBtn = document.getElementById("bfmSendEmail");
   var bfmCopyBtn = document.getElementById("bfmCopyBrief");
 
-  function renderHeaderCopy() {
-    var c = uiCopy[state.lang];
-    if (eyebrowEl) eyebrowEl.textContent = c.eyebrow;
-    if (headlineEl) headlineEl.textContent = c.headline;
-    if (subEl) subEl.textContent = c.sub;
-    if (honestyEl) honestyEl.textContent = c.honesty;
-    if (canvasHintEl) canvasHintEl.textContent = c.canvasHint;
-    if (outputHeadingEl) outputHeadingEl.textContent = c.outputHeading;
-    if (runBtnEl) runBtnEl.textContent = c.runBtn;
-    if (ctaBtnEl) ctaBtnEl.textContent = c.ctaBtn;
-    if (langToggleBtn) langToggleBtn.textContent = state.lang === "en" ? "عربي (RTL)" : "ENGLISH (LTR)";
-  }
-
-  function renderProjectTabs() {
-    if (!projectTabsEl) return;
-    projectTabsEl.innerHTML = "";
-    projects.forEach(function (proj, idx) {
-      var active = proj.id === state.projectId;
-      var btn = el("button", "sb-proj-tab" + (active ? " active" : ""));
+  function renderTabs() {
+    if (!tabsEl) return;
+    tabsEl.innerHTML = "";
+    apps.forEach(function (app) {
+      var active = app.id === state.appId;
+      var btn = el("button", "ux-tab" + (active ? " active" : ""));
       btn.type = "button";
       btn.setAttribute("role", "tab");
       btn.setAttribute("aria-selected", active ? "true" : "false");
-      btn.style.setProperty("--tab-accent", proj.theme.accent);
+      btn.style.setProperty("--tab-accent", app.theme.accent);
 
-      var top = el("div", "sb-proj-tab-top");
-      top.appendChild(el("span", "sb-proj-dot"));
-      top.appendChild(el("span", "sb-proj-num", "0" + (idx + 1)));
-      top.appendChild(el("span", "sb-proj-badge", proj.badge[state.lang]));
-      btn.appendChild(top);
-
-      btn.appendChild(el("strong", "sb-proj-name", proj.name[state.lang]));
-      btn.appendChild(el("span", "sb-proj-desc", proj.shortDesc[state.lang]));
+      btn.appendChild(el("span", "ux-tab-ico", app.appChrome.avatar));
+      var textWrap = el("span", "ux-tab-copy");
+      textWrap.appendChild(el("strong", "", app.tabName[state.lang]));
+      textWrap.appendChild(el("small", "", app.tabTag[state.lang]));
+      btn.appendChild(textWrap);
 
       btn.addEventListener("click", function () {
-        if (state.projectId === proj.id) return;
-        state.projectId = proj.id;
-        state.selectorId = proj.selectorOptions[0].id;
-        state.scenarioId = proj.scenarios[0].id;
-        state.tools = initToolsFor(proj);
-        state.selectedNodeId = "n2";
-        renderAll(false);
+        if (state.appId === app.id) return;
+        state.appId = app.id;
+        state.promptId = app.prompts[0].id;
+        renderExperience(false);
       });
-
-      projectTabsEl.appendChild(btn);
+      tabsEl.appendChild(btn);
     });
   }
 
-  function renderControls(proj, sc) {
-    if (!controlsEl) return;
-    var c = uiCopy[state.lang];
-    controlsEl.innerHTML = "";
-
-    // Group 1: Selector (Industry / Channel / Service)
-    var g1 = el("div", "sb-ctrl-group");
-    g1.appendChild(el("span", "sb-ctrl-label", proj.selectorLabel[state.lang]));
-    var pills1 = el("div", "sb-pill-row");
-    proj.selectorOptions.forEach(function (opt) {
-      var active = opt.id === state.selectorId;
-      var b = el("button", "sb-pill" + (active ? " active" : ""), opt[state.lang]);
-      b.type = "button";
-      b.setAttribute("aria-pressed", active ? "true" : "false");
-      b.addEventListener("click", function () {
-        state.selectorId = opt.id;
-        renderAll(false);
-      });
-      pills1.appendChild(b);
-    });
-    g1.appendChild(pills1);
-
-    // Group 2: Scenarios (triggers conditional branching)
-    var g2 = el("div", "sb-ctrl-group");
-    g2.appendChild(el("span", "sb-ctrl-label", c.scenarioLabel));
-    var pills2 = el("div", "sb-pill-row");
-    proj.scenarios.forEach(function (item) {
-      var active = item.id === sc.id;
-      var b = el("button", "sb-pill sb-pill-scenario" + (active ? " active" : ""));
-      b.type = "button";
-      b.setAttribute("aria-pressed", active ? "true" : "false");
-      b.appendChild(el("span", "sb-branch-tag", item.branch));
-      b.appendChild(document.createTextNode(item[state.lang]));
-      b.addEventListener("click", function () {
-        state.scenarioId = item.id;
-        renderAll(false);
-      });
-      pills2.appendChild(b);
-    });
-    g2.appendChild(pills2);
-
-    // Group 3: Tool Toggles
-    var g3 = el("div", "sb-ctrl-group");
-    g3.appendChild(el("span", "sb-ctrl-label", c.toolsLabel));
-    var toggles = el("div", "sb-pill-row");
-    proj.tools.forEach(function (tool) {
-      var on = Boolean(state.tools[tool.id]);
-      var b = el("button", "sb-toggle" + (on ? " on" : ""));
-      b.type = "button";
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.appendChild(el("span", "sb-toggle-box", on ? "✓" : ""));
-      b.appendChild(document.createTextNode(tool.label));
-      b.addEventListener("click", function () {
-        state.tools[tool.id] = !state.tools[tool.id];
-        renderAll(false);
-      });
-      toggles.appendChild(b);
-    });
-    g3.appendChild(toggles);
-
-    controlsEl.appendChild(g1);
-    controlsEl.appendChild(g2);
-    controlsEl.appendChild(g3);
-  }
-
-  function findNodeById(graph, id) {
-    var all = graph.shared.concat(graph.branchA, graph.branchB);
-    for (var i = 0; i < all.length; i++) {
-      if (all[i].id === id) return all[i];
-    }
-    return graph.shared[0];
-  }
-
-  function renderInspector(graph, activeIds) {
-    if (!inspectorEl || !graph) return;
-    var c = uiCopy[state.lang];
-    var node = findNodeById(graph, state.selectedNodeId);
-    var isActive = activeIds.indexOf(node.id) !== -1;
-
-    inspectorEl.innerHTML = "";
-    var head = el("div", "sb-insp-head");
-    var titleWrap = el("div", "sb-insp-title-wrap");
-    titleWrap.appendChild(el("span", "sb-insp-kicker", c.inspectorTitle));
-    titleWrap.appendChild(el("strong", "sb-insp-name", node.title));
-    head.appendChild(titleWrap);
-
-    var badges = el("div", "sb-insp-badges");
-    badges.appendChild(el("span", "sb-kind-badge", node.kind));
-    var stateText = !isActive ? "SKIPPED BRANCH" : (node.status === "warn" ? "GUARD / WARN" : "SUCCESS ✓");
-    var stateCls = !isActive ? "skipped" : (node.status === "warn" ? "warn" : "ok");
-    badges.appendChild(el("span", "sb-status-badge " + stateCls, stateText));
-    badges.appendChild(el("span", "sb-ms-badge", isActive ? node.ms + "ms" : "0ms"));
-    head.appendChild(badges);
-    inspectorEl.appendChild(head);
-
-    var grids = el("div", "sb-insp-grid");
-    var inBox = el("div", "sb-json-box");
-    inBox.appendChild(el("span", "sb-json-label", c.inputJson));
-    var inPre = el("pre", "sb-json-pre", JSON.stringify(node.input, null, 2));
-    inPre.setAttribute("dir", "ltr");
-    inBox.appendChild(inPre);
-
-    var outBox = el("div", "sb-json-box");
-    outBox.appendChild(el("span", "sb-json-label", c.outputJson));
-    var outPayload = isActive
-      ? node.output
-      : { skipped: true, reason: "Conditional router took the alternate branch for this scenario." };
-    var outPre = el("pre", "sb-json-pre", JSON.stringify(outPayload, null, 2));
-    outPre.setAttribute("dir", "ltr");
-    outBox.appendChild(outPre);
-
-    grids.appendChild(inBox);
-    grids.appendChild(outBox);
-    inspectorEl.appendChild(grids);
-  }
-
-  function createNodeCard(node, activeIds) {
-    var isActive = activeIds.indexOf(node.id) !== -1;
-    var isSelected = node.id === state.selectedNodeId;
-    var card = el("button", "sb-node" + (isSelected ? " selected" : "") + (!isActive ? " skipped" : ""));
-    card.type = "button";
-    card.setAttribute("data-node-id", node.id);
-    card.setAttribute("dir", "ltr");
-
-    var top = el("div", "sb-node-top");
-    top.appendChild(el("span", "sb-node-kind", node.kind));
-    top.appendChild(el("span", "sb-node-state", isActive ? "READY" : "SKIPPED"));
-    card.appendChild(top);
-
-    card.appendChild(el("strong", "sb-node-title", node.title));
-    card.appendChild(el("span", "sb-node-sub", node.sub));
-
-    var foot = el("div", "sb-node-foot");
-    foot.appendChild(el("span", "sb-node-ms", isActive ? node.ms + "ms" : "—"));
-    foot.appendChild(el("span", "sb-node-inspect-hint", "{ JSON }"));
-    card.appendChild(foot);
-
-    card.addEventListener("click", function () {
-      state.selectedNodeId = node.id;
-      canvasNodesEl.querySelectorAll(".sb-node").forEach(function (n) {
-        n.classList.toggle("selected", n.getAttribute("data-node-id") === node.id);
-      });
-      renderInspector(state.lastGraph, state.lastActiveIds);
-    });
-
-    return card;
-  }
-
-  function drawConnectors(activeBranch) {
-    if (!canvasSvgEl || !canvasStageEl || !canvasNodesEl) return;
-    var stageRect = canvasStageEl.getBoundingClientRect();
-    if (!stageRect.width || !stageRect.height) return;
-
-    canvasSvgEl.setAttribute("viewBox", "0 0 " + stageRect.width + " " + stageRect.height);
-    canvasSvgEl.innerHTML = "";
-
-    var edges = [
-      { from: "n1", to: "n2", branch: "shared" },
-      { from: "n2", to: "a1", branch: "A" },
-      { from: "a1", to: "a2", branch: "A" },
-      { from: "n2", to: "b1", branch: "B" },
-      { from: "b1", to: "b2", branch: "B" }
-    ];
-
-    var isStacked = window.innerWidth <= 920;
-
-    edges.forEach(function (edge) {
-      var fromEl = canvasNodesEl.querySelector('[data-node-id="' + edge.from + '"]');
-      var toEl = canvasNodesEl.querySelector('[data-node-id="' + edge.to + '"]');
-      if (!fromEl || !toEl) return;
-
-      var r1 = fromEl.getBoundingClientRect();
-      var r2 = toEl.getBoundingClientRect();
-      var x1, y1, x2, y2, d;
-
-      if (isStacked) {
-        x1 = r1.left - stageRect.left + r1.width / 2;
-        y1 = r1.bottom - stageRect.top;
-        x2 = r2.left - stageRect.left + r2.width / 2;
-        y2 = r2.top - stageRect.top;
-        var midY = (y1 + y2) / 2;
-        d = "M " + x1 + " " + y1 + " C " + x1 + " " + midY + ", " + x2 + " " + midY + ", " + x2 + " " + y2;
-      } else {
-        x1 = r1.right - stageRect.left;
-        y1 = r1.top - stageRect.top + r1.height / 2;
-        x2 = r2.left - stageRect.left;
-        y2 = r2.top - stageRect.top + r2.height / 2;
-        var dx = Math.max(32, Math.abs(x2 - x1) * 0.5);
-        d = "M " + x1 + " " + y1 + " C " + (x1 + dx) + " " + y1 + ", " + (x2 - dx) + " " + y2 + ", " + x2 + " " + y2;
-      }
-
-      var isActive = edge.branch === "shared" || edge.branch === activeBranch;
-      var ns = "http://www.w3.org/2000/svg";
-
-      // Base track
-      var track = document.createElementNS(ns, "path");
-      track.setAttribute("d", d);
-      track.setAttribute("class", "sb-edge-track" + (isActive ? " active" : " skipped"));
-      canvasSvgEl.appendChild(track);
-
-      // Animated data-flow stroke overlay on active edges
-      if (isActive) {
-        var flow = document.createElementNS(ns, "path");
-        flow.setAttribute("d", d);
-        flow.setAttribute("class", "sb-edge-flow");
-        canvasSvgEl.appendChild(flow);
-      }
+  function renderStepStrip(steps, activeIndex, complete) {
+    if (!stepStripEl) return;
+    stepStripEl.innerHTML = "";
+    steps.forEach(function (label, idx) {
+      var cls = "ux-step";
+      if (complete || idx < activeIndex) cls += " done";
+      else if (idx === activeIndex) cls += " running";
+      var pill = el("div", cls);
+      pill.appendChild(el("span", "ux-step-dot"));
+      pill.appendChild(el("span", "", label));
+      stepStripEl.appendChild(pill);
     });
   }
 
-  function renderDomainOutput(proj, sc, pending) {
-    if (!outputStageEl) return;
-    outputStageEl.innerHTML = "";
-    var wrap = el("div", "sb-domain-card" + (pending ? " is-pending" : ""));
+  function renderOutcomeCard(app, prompt, pending) {
+    if (!outcomeStageEl) return;
+    outcomeStageEl.innerHTML = "";
 
-    var queryText = sc.query[state.selectorId] || "";
-    var replyText = sc.reply[state.lang] || sc.reply.en;
+    var card = el("div", "ux-outcome-card" + (pending ? " pending" : "") + (prompt.outcome.tone === "warn" ? " is-warn" : ""));
 
-    if (sc.previewType === "alsaeh-ticket" || sc.previewType === "alsaeh-alert") {
-      // Domain 1: Realistic WhatsApp Chat + VIP Saudi Transport ERP Ticket
-      var split = el("div", "sb-domain-split");
-
-      var waBox = el("div", "sb-wa-chat");
-      var waHead = el("div", "sb-wa-head");
-      waHead.appendChild(el("span", "sb-wa-dot"));
-      waHead.appendChild(el("strong", "", "Alsaeh WhatsApp AI · Live"));
-      waBox.appendChild(waHead);
-
-      var bUser = el("div", "sb-chat-bubble user", queryText);
-      bUser.setAttribute("dir", "auto");
-      var bBot = el("div", "sb-chat-bubble bot", pending ? "Validating ERP rates & state..." : replyText);
-      bBot.setAttribute("dir", "auto");
-      waBox.appendChild(bUser);
-      waBox.appendChild(bBot);
-
-      var ticket = el("div", "sb-ticket-card" + (sc.previewType === "alsaeh-alert" ? " is-alert" : ""));
-      ticket.appendChild(el("span", "sb-ticket-status", sc.ticket.status));
-      ticket.appendChild(el("strong", "sb-ticket-route", sc.ticket.route));
-      var metaList = el("div", "sb-ticket-meta");
-      metaList.appendChild(el("div", "", "VEHICLE: " + sc.ticket.vehicle));
-      metaList.appendChild(el("div", "", "RATE / SLA: " + sc.ticket.price));
-      metaList.appendChild(el("div", "sb-ticket-guard", sc.ticket.guard));
-      ticket.appendChild(metaList);
-
-      split.appendChild(waBox);
-      split.appendChild(ticket);
-      wrap.appendChild(split);
-    } else if (sc.previewType === "edith-console") {
-      // Domain 2: EDITH V4.0 Multi-Agent MCP Command Console
-      var edHead = el("div", "sb-edith-top");
-      edHead.appendChild(el("span", "sb-edith-mode", sc.consoleData.mode));
-      var chips = el("div", "sb-edith-agents");
-      sc.consoleData.agents.forEach(function (ag) {
-        chips.appendChild(el("span", "sb-agent-chip", "⚡ " + ag));
+    if (prompt.outcomeType === "alsaeh-booking") {
+      var o = prompt.outcome;
+      card.appendChild(el("span", "ux-status-pill" + (o.tone === "warn" ? " warn" : ""), o.status[state.lang]));
+      card.appendChild(el("h3", "ux-outcome-title", o.headline[state.lang]));
+      var list = el("div", "ux-kv-list");
+      o.rows.forEach(function (r) {
+        var row = el("div", "ux-kv-row");
+        row.appendChild(el("span", "ux-kv-k", r.k[state.lang]));
+        row.appendChild(el("strong", "ux-kv-v", r.v));
+        list.appendChild(row);
       });
-      edHead.appendChild(chips);
-      wrap.appendChild(edHead);
+      card.appendChild(list);
+      card.appendChild(el("div", "ux-highlight-foot", o.badge[state.lang]));
+    } else if (prompt.outcomeType === "edith-actions") {
+      var eo = prompt.outcome;
+      card.appendChild(el("span", "ux-status-pill" + (eo.tone === "warn" ? " warn" : ""), eo.status[state.lang]));
+      var feed = el("div", "ux-action-feed");
+      eo.actions.forEach(function (act) {
+        var item = el("div", "ux-action-item");
+        item.appendChild(el("span", "ux-action-ico", act.icon));
+        var txt = el("div", "ux-action-txt");
+        txt.appendChild(el("strong", "", act.title));
+        txt.appendChild(el("span", "", act.detail));
+        item.appendChild(txt);
+        item.appendChild(el("span", "ux-action-check", "✓"));
+        feed.appendChild(item);
+      });
+      card.appendChild(feed);
+    } else if (prompt.outcomeType === "crm-card") {
+      var co = prompt.outcome;
+      var top = el("div", "ux-crm-head");
+      top.appendChild(el("span", "ux-status-pill" + (co.tone === "warn" ? " warn" : ""), co.stage[state.lang]));
+      top.appendChild(el("span", "ux-crm-value", co.dealValue));
+      card.appendChild(top);
+      card.appendChild(el("h3", "ux-outcome-title", co.leadName));
 
-      var edSplit = el("div", "sb-domain-split");
-      var edAction = el("div", "sb-edith-action");
-      edAction.appendChild(el("span", "sb-mini-kicker", "EXECUTED WORKSPACE ACTION"));
-      edAction.appendChild(el("strong", "", sc.consoleData.primaryCardTitle));
-      edAction.appendChild(el("p", "", sc.consoleData.primaryCardMeta));
-      edAction.appendChild(el("span", "sb-ticket-guard", sc.consoleData.secondaryStatus));
+      var scoreWrap = el("div", "ux-score-wrap");
+      var scoreHead = el("div", "ux-score-head");
+      scoreHead.appendChild(el("span", "", state.lang === "ar" ? "درجة تأهيل العميل" : "Lead Qualification Score"));
+      scoreHead.appendChild(el("strong", "", co.score + " / 100"));
+      var bar = el("div", "ux-score-bar");
+      var fill = el("div", "ux-score-fill");
+      fill.style.width = (pending ? 25 : co.score) + "%";
+      bar.appendChild(fill);
+      scoreWrap.appendChild(scoreHead);
+      scoreWrap.appendChild(bar);
+      card.appendChild(scoreWrap);
 
-      var edReply = el("div", "sb-edith-reply");
-      edReply.appendChild(el("span", "sb-mini-kicker", "EDITH PWA RESPONSE"));
-      var rp = el("p", "", pending ? "Orchestrating MCP sub-agents..." : replyText);
-      rp.setAttribute("dir", "auto");
-      edReply.appendChild(rp);
-
-      edSplit.appendChild(edAction);
-      edSplit.appendChild(edReply);
-      wrap.appendChild(edSplit);
-    } else if (sc.previewType === "crm-deal") {
-      // Domain 3: Populated Node.js / MongoDB CRM Deal Card
-      var crmSplit = el("div", "sb-domain-split");
-      var dealCard = el("div", "sb-crm-card");
-      var dTop = el("div", "sb-crm-top");
-      dTop.appendChild(el("span", "sb-crm-stage", sc.deal.stage));
-      dTop.appendChild(el("span", "sb-crm-score", "SCORE " + sc.deal.score));
-      dealCard.appendChild(dTop);
-      dealCard.appendChild(el("strong", "sb-crm-lead", sc.deal.leadName[state.selectorId]));
-      dealCard.appendChild(el("div", "sb-crm-val", "DEAL VALUE: " + sc.deal.value[state.selectorId]));
-      dealCard.appendChild(el("span", "sb-ticket-guard", sc.deal.syncBadge));
-
-      var crmChat = el("div", "sb-edith-reply");
-      crmChat.appendChild(el("span", "sb-mini-kicker", "AUTOMATED SALES ACTION (" + state.selectorId.toUpperCase() + ")"));
-      var qP = el("p", "sb-crm-q", queryText);
-      qP.setAttribute("dir", "auto");
-      var aP = el("p", "", pending ? "Syncing lead & media with MongoDB CRM..." : replyText);
-      aP.setAttribute("dir", "auto");
-      crmChat.appendChild(qP);
-      crmChat.appendChild(aP);
-
-      crmSplit.appendChild(dealCard);
-      crmSplit.appendChild(crmChat);
-      wrap.appendChild(crmSplit);
-    } else if (sc.previewType === "clinic-pass") {
-      // Domain 4: Clinic Medical Appointment Pass / Conflict Guard
-      var clSplit = el("div", "sb-domain-split");
-      var passCard = el("div", "sb-clinic-card");
-      passCard.appendChild(el("span", "sb-ticket-status", sc.pass.status));
-      passCard.appendChild(el("strong", "sb-ticket-route", sc.pass.appointmentId + " · " + sc.pass.doctor[state.selectorId]));
-      var cm = el("div", "sb-ticket-meta");
-      cm.appendChild(el("div", "", "SLOT: " + sc.pass.slot));
-      cm.appendChild(el("div", "", "SERVICE: " + state.selectorId.toUpperCase()));
-      cm.appendChild(el("div", "sb-ticket-guard", sc.pass.guard));
-      passCard.appendChild(cm);
-
-      var clReply = el("div", "sb-edith-reply");
-      clReply.appendChild(el("span", "sb-mini-kicker", "PATIENT TELEGRAM REPLY"));
-      var cr = el("p", "", pending ? "Checking MongoDB doctor slots..." : replyText);
-      cr.setAttribute("dir", "auto");
-      clReply.appendChild(cr);
-
-      clSplit.appendChild(passCard);
-      clSplit.appendChild(clReply);
-      wrap.appendChild(clSplit);
+      var clist = el("div", "ux-kv-list");
+      co.details.forEach(function (d) {
+        var row = el("div", "ux-kv-row");
+        row.appendChild(el("span", "ux-kv-k", d.k[state.lang]));
+        row.appendChild(el("strong", "ux-kv-v", d.v));
+        clist.appendChild(row);
+      });
+      card.appendChild(clist);
+    } else if (prompt.outcomeType === "clinic-slots") {
+      var clo = prompt.outcome;
+      card.appendChild(el("span", "ux-status-pill" + (clo.tone === "warn" ? " warn" : ""), clo.status[state.lang]));
+      card.appendChild(el("h3", "ux-outcome-title", clo.doctor));
+      var grid = el("div", "ux-slots-grid");
+      clo.slots.forEach(function (s) {
+        var box = el("div", "ux-slot-tile " + s.state);
+        box.appendChild(el("strong", "", s.time));
+        box.appendChild(el("span", "", s.label));
+        grid.appendChild(box);
+      });
+      card.appendChild(grid);
+      card.appendChild(el("div", "ux-highlight-foot", clo.note[state.lang]));
     }
 
-    outputStageEl.appendChild(wrap);
+    outcomeStageEl.appendChild(card);
   }
 
-  function renderRoiBar(metrics) {
-    if (!roiBarEl) return;
-    var c = uiCopy[state.lang];
-    roiBarEl.innerHTML = "";
-    var items = [
-      { label: c.roiSaved, val: metrics.hoursSaved + " hrs/mo" },
-      { label: c.roiCost, val: metrics.costPerRun },
-      { label: c.roiSpeed, val: metrics.speedLabel },
-      { label: c.roiAcc, val: metrics.accuracy }
-    ];
-    items.forEach(function (it) {
-      var box = el("div", "sb-roi-item");
-      box.appendChild(el("span", "sb-roi-label", it.label));
-      box.appendChild(el("strong", "sb-roi-val", it.val));
-      roiBarEl.appendChild(box);
+  function renderTechDrawer(prompt) {
+    if (!techDrawerEl) return;
+    techDrawerEl.hidden = !state.showTech;
+    if (techToggleBtn) {
+      techToggleBtn.textContent = state.showTech ? copy[state.lang].techOpen : copy[state.lang].techClosed;
+      techToggleBtn.setAttribute("aria-expanded", state.showTech ? "true" : "false");
+    }
+    if (!state.showTech) return;
+
+    techDrawerEl.innerHTML = "";
+    var head = el("div", "ux-tech-head");
+    head.appendChild(el("span", "ux-tech-branch", prompt.tech.branch));
+    var nodesRow = el("div", "ux-tech-nodes");
+    prompt.tech.nodes.forEach(function (n, idx) {
+      nodesRow.appendChild(el("span", "ux-tech-node", n));
+      if (idx < prompt.tech.nodes.length - 1) {
+        nodesRow.appendChild(el("span", "ux-tech-arrow", "→"));
+      }
     });
+    var pre = el("pre", "ux-tech-json", JSON.stringify(prompt.tech.json, null, 2));
+    pre.setAttribute("dir", "ltr");
+
+    techDrawerEl.appendChild(head);
+    techDrawerEl.appendChild(nodesRow);
+    techDrawerEl.appendChild(pre);
   }
 
-  function renderCanvasAndRun(proj, sc, instant) {
+  function renderPhone(app, prompt, typing) {
+    if (!phoneEl) return;
+    phoneEl.className = "ux-phone style-" + app.appChrome.style;
+    phoneEl.innerHTML = "";
+
+    // Phone App Header
+    var head = el("div", "ux-phone-head");
+    head.appendChild(el("div", "ux-phone-avatar", app.appChrome.avatar));
+    var info = el("div", "ux-phone-info");
+    info.appendChild(el("strong", "", app.appChrome.title[state.lang]));
+    info.appendChild(el("span", "", app.appChrome.status[state.lang]));
+    head.appendChild(info);
+    head.appendChild(el("span", "ux-phone-live-dot"));
+    phoneEl.appendChild(head);
+
+    // Chat Messages Area
+    var chat = el("div", "ux-phone-chat");
+
+    var greet = el("div", "ux-bubble bot greet", app.appChrome.greeting[state.lang]);
+    greet.setAttribute("dir", "auto");
+    chat.appendChild(greet);
+
+    var uMsg = el("div", "ux-bubble user", prompt.userMsg[state.lang]);
+    uMsg.setAttribute("dir", "auto");
+    chat.appendChild(uMsg);
+
+    if (typing) {
+      var dots = el("div", "ux-bubble bot typing");
+      dots.appendChild(el("span", "dot"));
+      dots.appendChild(el("span", "dot"));
+      dots.appendChild(el("span", "dot"));
+      chat.appendChild(dots);
+    } else {
+      var bMsg = el("div", "ux-bubble bot reply", prompt.botReply[state.lang]);
+      bMsg.setAttribute("dir", "auto");
+      chat.appendChild(bMsg);
+    }
+    phoneEl.appendChild(chat);
+
+    // Quick-Tap Prompt Chips inside phone footer
+    var composer = el("div", "ux-phone-prompts");
+    composer.appendChild(el("span", "ux-prompts-label", copy[state.lang].promptHint));
+    var chips = el("div", "ux-prompts-list");
+    app.prompts.forEach(function (p) {
+      var active = p.id === prompt.id;
+      var btn = el("button", "ux-prompt-chip" + (active ? " active" : ""), p.chip[state.lang]);
+      btn.type = "button";
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+      btn.addEventListener("click", function () {
+        state.promptId = p.id;
+        renderExperience(false);
+      });
+      chips.appendChild(btn);
+    });
+    composer.appendChild(chips);
+    phoneEl.appendChild(composer);
+  }
+
+  function renderExperience(instant) {
     clearTimers();
-    var myToken = state.runToken;
-    var graph = proj.buildGraph(state.selectorId, sc, state.tools);
-    var activeBranch = sc.branch;
-    var activeChain = graph.shared.concat(activeBranch === "A" ? graph.branchA : graph.branchB);
-    var activeIds = activeChain.map(function (n) { return n.id; });
+    var myToken = state.token;
+    var app = getApp();
+    var prompt = getPrompt(app);
+    var c = copy[state.lang];
 
-    state.lastGraph = graph;
-    state.lastActiveIds = activeIds;
+    applyTheme(app);
+    if (eyebrowEl) eyebrowEl.textContent = c.eyebrow;
+    if (headlineEl) headlineEl.textContent = c.headline;
+    if (subEl) subEl.textContent = c.sub;
+    if (langBtn) langBtn.textContent = c.langBtn;
+    if (outcomeTitleEl) outcomeTitleEl.textContent = app.outcomeTitle[state.lang];
+    if (impactEl) impactEl.textContent = app.impactLine[state.lang];
+    if (ctaBtn) ctaBtn.textContent = c.ctaBtn;
 
-    if (activeIds.indexOf(state.selectedNodeId) === -1) {
-      state.selectedNodeId = activeChain[activeChain.length - 1].id;
-    }
-
-    canvasNodesEl.innerHTML = "";
-
-    var col1 = el("div", "sb-col-shared");
-    col1.appendChild(createNodeCard(graph.shared[0], activeIds));
-
-    var col2 = el("div", "sb-col-shared");
-    col2.appendChild(createNodeCard(graph.shared[1], activeIds));
-
-    var branchesWrap = el("div", "sb-branches-wrap");
-
-    var rowA = el("div", "sb-branch-row" + (activeBranch === "A" ? " active" : " skipped"));
-    rowA.appendChild(el("span", "sb-branch-row-label", proj.branchLabels.A[state.lang]));
-    var rowANodes = el("div", "sb-branch-nodes");
-    rowANodes.appendChild(createNodeCard(graph.branchA[0], activeIds));
-    rowANodes.appendChild(createNodeCard(graph.branchA[1], activeIds));
-    rowA.appendChild(rowANodes);
-
-    var rowB = el("div", "sb-branch-row" + (activeBranch === "B" ? " active" : " skipped"));
-    rowB.appendChild(el("span", "sb-branch-row-label", proj.branchLabels.B[state.lang]));
-    var rowBNodes = el("div", "sb-branch-nodes");
-    rowBNodes.appendChild(createNodeCard(graph.branchB[0], activeIds));
-    rowBNodes.appendChild(createNodeCard(graph.branchB[1], activeIds));
-    rowB.appendChild(rowBNodes);
-
-    branchesWrap.appendChild(rowA);
-    branchesWrap.appendChild(rowB);
-
-    canvasNodesEl.appendChild(col1);
-    canvasNodesEl.appendChild(col2);
-    canvasNodesEl.appendChild(branchesWrap);
-
-    var metrics = computeMetrics(proj, graph, activeBranch);
-    renderRoiBar(metrics);
-    renderInspector(graph, activeIds);
-
-    requestAnimationFrame(function () {
-      drawConnectors(activeBranch);
-    });
-
-    function markComplete() {
-      if (myToken !== state.runToken) return;
-      activeChain.forEach(function (node) {
-        var card = canvasNodesEl.querySelector('[data-node-id="' + node.id + '"]');
-        if (!card) return;
-        card.classList.remove("running");
-        card.classList.add("done");
-        if (node.status === "warn") card.classList.add("warn");
-        var st = card.querySelector(".sb-node-state");
-        if (st) st.textContent = node.status === "warn" ? "GUARD ✓" : "SUCCESS ✓";
-      });
-      renderDomainOutput(proj, sc, false);
-    }
+    renderTabs();
+    renderTechDrawer(prompt);
 
     if (instant || prefersReducedMotion) {
-      markComplete();
+      renderPhone(app, prompt, false);
+      renderStepStrip(prompt.steps, prompt.steps.length, true);
+      renderOutcomeCard(app, prompt, false);
       return;
     }
 
-    renderDomainOutput(proj, sc, true);
-    var gap = 280;
-    activeChain.forEach(function (node, idx) {
-      var t1 = setTimeout(function () {
-        if (myToken !== state.runToken) return;
-        var card = canvasNodesEl.querySelector('[data-node-id="' + node.id + '"]');
-        if (!card) return;
-        card.classList.add("running");
-        var st = card.querySelector(".sb-node-state");
-        if (st) st.textContent = "EXECUTING...";
-      }, idx * gap);
+    // Smooth typing + step-by-step live feel (~720ms total)
+    renderPhone(app, prompt, true);
+    renderOutcomeCard(app, prompt, true);
+    renderStepStrip(prompt.steps, 0, false);
 
-      var t2 = setTimeout(function () {
-        if (myToken !== state.runToken) return;
-        var card = canvasNodesEl.querySelector('[data-node-id="' + node.id + '"]');
-        if (!card) return;
-        card.classList.remove("running");
-        card.classList.add("done");
-        if (node.status === "warn") card.classList.add("warn");
-        var st = card.querySelector(".sb-node-state");
-        if (st) st.textContent = node.status === "warn" ? "GUARD ✓" : "SUCCESS ✓";
-      }, idx * gap + 220);
-
-      state.timers.push(t1, t2);
+    prompt.steps.forEach(function (_, idx) {
+      var t = setTimeout(function () {
+        if (myToken !== state.token) return;
+        renderStepStrip(prompt.steps, idx, false);
+      }, idx * 170);
+      state.timers.push(t);
     });
 
-    state.timers.push(setTimeout(markComplete, activeChain.length * gap + 80));
+    var tDone = setTimeout(function () {
+      if (myToken !== state.token) return;
+      renderPhone(app, prompt, false);
+      renderStepStrip(prompt.steps, prompt.steps.length, true);
+      renderOutcomeCard(app, prompt, false);
+    }, prompt.steps.length * 170 + 80);
+    state.timers.push(tDone);
   }
 
-  function renderAll(instant) {
-    var proj = getProject();
-    var sc = getScenario(proj);
-    applyTheme(proj);
-    renderHeaderCopy();
-    renderProjectTabs();
-    renderControls(proj, sc);
-    renderCanvasAndRun(proj, sc, Boolean(instant));
-  }
-
-  // Contextual "Build This For My Business" Modal
-  function getActiveBriefText() {
-    var proj = getProject();
-    var sc = getScenario(proj);
-    var selOpt = proj.selectorOptions.filter(function (o) { return o.id === state.selectorId; })[0];
-    var enabledTools = proj.tools.filter(function (t) { return state.tools[t.id]; }).map(function (t) { return t.label; });
+  // Modal helpers
+  function getBriefText() {
+    var app = getApp();
+    var prompt = getPrompt(app);
     var name = bfmNameInput ? bfmNameInput.value.trim() : "";
     var biz = bfmBizInput ? bfmBizInput.value.trim() : "";
     var notes = bfmNotesInput ? bfmNotesInput.value.trim() : "";
 
     var lines = [
-      "Hi Mohamed, I just tested your Interactive AI Automation Sandbox and want to build a similar system:",
-      "• System: " + proj.name.en,
-      "• " + proj.selectorLabel.en + ": " + (selOpt ? selOpt.en : state.selectorId),
-      "• Tested Scenario: " + sc.en + " (Branch " + sc.branch + ")",
-      "• Enabled Tools: " + (enabledTools.length ? enabledTools.join(", ") : "Core Workflow Only")
+      "Hi Mohamed, I just tried the live experience on your portfolio and want something similar:",
+      "• System: " + app.tabName.en + " (" + app.tabTag.en + ")",
+      "• Scenario Tried: " + prompt.chip.en
     ];
     if (name) lines.push("• Name: " + name);
     if (biz) lines.push("• Business: " + biz);
@@ -695,114 +385,78 @@
     return lines.join("\n");
   }
 
-  function openBfmModal() {
+  function openModal() {
     if (!bfmModal) return;
-    var proj = getProject();
-    var sc = getScenario(proj);
-    var selOpt = proj.selectorOptions.filter(function (o) { return o.id === state.selectorId; })[0];
-    var enabledTools = proj.tools.filter(function (t) { return state.tools[t.id]; }).map(function (t) { return t.label; });
-    var c = uiCopy[state.lang];
-
+    var app = getApp();
+    var prompt = getPrompt(app);
+    var c = copy[state.lang];
     if (bfmTitle) bfmTitle.textContent = c.modalTitle;
     if (bfmSub) bfmSub.textContent = c.modalSub;
     if (bfmConfigSummary) {
-      bfmConfigSummary.textContent =
-        proj.name[state.lang] +
-        " · " +
-        (selOpt ? selOpt[state.lang] : state.selectorId) +
-        " · " +
-        sc[state.lang] +
-        " · Tools: " +
-        (enabledTools.length ? enabledTools.join(" + ") : "Core Only");
+      bfmConfigSummary.textContent = app.tabName[state.lang] + " · " + prompt.chip[state.lang];
     }
-
     bfmModal.classList.add("open");
     bfmModal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     if (bfmClose) bfmClose.focus();
   }
 
-  function closeBfmModal() {
+  function closeModal() {
     if (!bfmModal) return;
     bfmModal.classList.remove("open");
     bfmModal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
 
-  if (langToggleBtn) {
-    langToggleBtn.addEventListener("click", function () {
+  if (langBtn) {
+    langBtn.addEventListener("click", function () {
       state.lang = state.lang === "en" ? "ar" : "en";
-      renderAll(true);
+      renderExperience(true);
     });
   }
-
-  if (runBtnEl) {
-    runBtnEl.addEventListener("click", function () {
-      renderAll(false);
+  if (techToggleBtn) {
+    techToggleBtn.addEventListener("click", function () {
+      state.showTech = !state.showTech;
+      renderTechDrawer(getPrompt(getApp()));
     });
   }
-
-  if (ctaBtnEl) {
-    ctaBtnEl.addEventListener("click", openBfmModal);
-  }
-  if (bfmClose) {
-    bfmClose.addEventListener("click", closeBfmModal);
-  }
+  if (ctaBtn) ctaBtn.addEventListener("click", openModal);
+  if (bfmClose) bfmClose.addEventListener("click", closeModal);
   if (bfmModal) {
     bfmModal.addEventListener("click", function (e) {
-      if (e.target === bfmModal) closeBfmModal();
+      if (e.target === bfmModal) closeModal();
     });
   }
   if (bfmWaBtn) {
     bfmWaBtn.addEventListener("click", function () {
-      var url = "https://wa.me/201038511009?text=" + encodeURIComponent(getActiveBriefText());
-      window.open(url, "_blank", "noopener,noreferrer");
+      window.open("https://wa.me/201038511009?text=" + encodeURIComponent(getBriefText()), "_blank", "noopener,noreferrer");
     });
   }
   if (bfmEmailBtn) {
     bfmEmailBtn.addEventListener("click", function () {
-      var proj = getProject();
-      var subject = "AI Automation Inquiry — " + proj.name.en;
+      var app = getApp();
       window.location.href =
         "mailto:mohamedyassergaber2005@gmail.com?subject=" +
-        encodeURIComponent(subject) +
+        encodeURIComponent("AI Automation Inquiry — " + app.tabName.en) +
         "&body=" +
-        encodeURIComponent(getActiveBriefText());
+        encodeURIComponent(getBriefText());
     });
   }
   if (bfmCopyBtn) {
     bfmCopyBtn.addEventListener("click", function () {
-      var text = getActiveBriefText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
+        navigator.clipboard.writeText(getBriefText()).then(function () {
           bfmCopyBtn.textContent = "BRIEF COPIED ✓";
-          setTimeout(function () { bfmCopyBtn.textContent = "COPY BRIEF"; }, 2200);
+          setTimeout(function () { bfmCopyBtn.textContent = "COPY BRIEF"; }, 2000);
         }).catch(function () {});
       }
     });
   }
-
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && bfmModal && bfmModal.classList.contains("open")) {
-      closeBfmModal();
+      closeModal();
     }
   });
 
-  var resizeTimer = null;
-  function handleCanvasResize() {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () {
-      var proj = getProject();
-      var sc = getScenario(proj);
-      drawConnectors(sc.branch);
-    }, 60);
-  }
-  window.addEventListener("resize", handleCanvasResize);
-  if ("ResizeObserver" in window && canvasStageEl) {
-    var ro = new ResizeObserver(handleCanvasResize);
-    ro.observe(canvasStageEl);
-  }
-
-  // Initial instant render so visitors immediately see a complete live canvas
-  renderAll(true);
+  renderExperience(true);
 })();
