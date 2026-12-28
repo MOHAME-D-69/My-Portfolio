@@ -957,6 +957,23 @@ h1 span {
   border-bottom: 0;
   border-right: 5px solid #111;
 }
+.big-panel .panel-art.photo-slot {
+  background: #16171a;
+}
+.big-panel .panel-art.photo-slot img {
+  object-fit: contain;
+  background: #16171a;
+}
+.flagship-art-badges {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: none;
+}
 
 .photo-slot img {
   width: 100%;
@@ -1697,6 +1714,8 @@ footer {
   .cv-highlights { grid-template-columns: 1fr; }
   .panel-highlights-mini { grid-template-columns: repeat(2, 1fr); }
   .arch-header { padding-left: 0; justify-content: flex-start; margin-top: 28px; }
+  .flagship-art-badges { top: auto; bottom: 10px; left: 10px; right: auto; }
+  .flagship-art-badges .arch-badge-red { display: none; }
 
   .steps { grid-template-columns: 1fr; }
   .steps > div { border-right: 0; border-bottom: 3px solid #111; }

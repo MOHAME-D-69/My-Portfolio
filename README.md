@@ -15,7 +15,7 @@ An interactive Spider-Man / Spider-Verse comic-book portfolio showcasing AI auto
 ## Missions Included
 
 1. **Alsaeh (السايح) — AI Booking & ERP Automation** (Flagship)
-2. **EDITH V3** — Personal AI Assistant (Telegram, Gemini, Notion, Gmail, MCP)
+2. **EDITH V4.0** — Multi-Agent MCP Personal AI Orchestrator (PWA Sync, Gemini, 5 MCP Agents, Proactive Alerts)
 3. **AI Clinic Booking System** — Dental Clinic Automation + Node.js/Express/MongoDB
 4. **AI Sales Assistant + CRM** — Telegram Sales Agent + Payment Proof + CRM
 5. **Restaurant CRM System** — Intent Router + Supabase RAG + Node.js/Express/MongoDB
@@ -37,7 +37,9 @@ An interactive Spider-Man / Spider-Verse comic-book portfolio showcasing AI auto
 | File | Location |
 |---|---|
 | `images/profile.jpg` | Hero comic ID card |
-| `images/edith.jpg` | EDITH V3 mission card |
+| `images/alsaeh-whatsapp.jpg` | Alsaeh (السايح) 205-node flagship mission card |
+| `images/edith.jpg` | EDITH V4.0 multi-agent MCP mission card |
+| `images/shopify-automation.png` | Shopify AI Store Assistant mission card |
 | `images/dental-clinic.jpg` | AI Clinic Booking System card |
 | `images/ai-sales-crm.jpg` | AI Sales Assistant + CRM card |
 | `images/restaurant-crm.jpg` | Restaurant CRM System card |
