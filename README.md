@@ -30,7 +30,8 @@ An interactive Spider-Man / Spider-Verse comic-book portfolio showcasing AI auto
 - Interactive **Web-Shooter FX** (`THWIP!`) canvas + comic onomatopoeia popups (`POW!`, `ZAP!`, `AUTOMATED!`, `SHIPPED!`).
 - Web scroll-progress bar, active chapter highlighting, and responsive mobile comic drawer menu.
 - Filterable Missions toolbar (`ALL MISSIONS`, `ALSAEH / ERP`, `AI AGENTS & N8N`, `BACKEND + CRM`).
-- Enhanced Mission & Certificate Lightbox with Prev/Next keyboard navigation, vector architecture previews, and direct GitHub repository links.
+- **Interactive Pipeline Simulator & Structured Case Study Engine (`missions-data.js`):** Every mission includes a 3-part Case Study (`Problem`, `Architecture & Safeguards`, `Outcome / Impact`) plus an interactive step-by-step workflow simulator (trigger, animated nodes, JSON state trace, agent output, and replay controls), alongside an inline Alsaeh (السايح) simulator directly below the flagship card.
+- Enhanced Mission & Certificate Lightbox with `CASE STUDY` / `⚡ LIVE SIMULATOR` tabs, Prev/Next keyboard navigation, and direct GitHub repository links.
 
 ## Assets (`images/` & `cv.pdf`)
 
