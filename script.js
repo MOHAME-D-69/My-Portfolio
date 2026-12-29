@@ -154,12 +154,16 @@
     }, 2600);
   }
 
+  function isVenom() {
+    return document.documentElement.getAttribute("data-theme") === "venom";
+  }
+
   function copyEmailToClipboard(email) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard
         .writeText(email)
         .then(function () {
-          showToast("THWIP! COPIED: " + email);
+          showToast((isVenom() ? "SYMBIOTE COPIED: " : "THWIP! COPIED: ") + email);
         })
         .catch(function () {});
     }
@@ -179,13 +183,14 @@
   });
 
   /* ---------------------------------------------------------
-     5. Spider-Verse Web-Shooter FX Canvas + Comic Pop Badges
+     5. Spider-Verse Web-Shooter / Venom Symbiote Tendril FX
   --------------------------------------------------------- */
   var canvas = document.getElementById("webFxCanvas");
   var ctx = canvas ? canvas.getContext("2d") : null;
   var popLayer = document.getElementById("comicPopLayer");
   var activeWebs = [];
-  var sfxWords = ["THWIP!", "POW!", "ZAP!", "AUTOMATED!", "SHIPPED!", "SNAPPED!"];
+  var spiderSfxWords = ["THWIP!", "POW!", "ZAP!", "AUTOMATED!", "SHIPPED!", "SNAPPED!"];
+  var venomSfxWords = ["WE ARE VENOM!", "SYMBIOTE!", "CHOMP!", "TAKEOVER!", "UNSTOPPABLE!", "DARK SHIP!"];
   var sfxCursor = 0;
 
   function resizeCanvas() {
@@ -198,11 +203,12 @@
 
   function spawnComicPop(x, y, text) {
     if (!popLayer) return;
+    var pool = isVenom() ? venomSfxWords : spiderSfxWords;
     var badge = document.createElement("div");
     badge.className = "comic-pop-badge";
-    badge.textContent = text || sfxWords[sfxCursor++ % sfxWords.length];
-    badge.style.left = Math.min(window.innerWidth - 70, Math.max(70, x)) + "px";
-    badge.style.top = Math.min(window.innerHeight - 50, Math.max(60, y)) + "px";
+    badge.textContent = text || pool[sfxCursor++ % pool.length];
+    badge.style.left = Math.min(window.innerWidth - 78, Math.max(78, x)) + "px";
+    badge.style.top = Math.min(window.innerHeight - 54, Math.max(64, y)) + "px";
     if (prefersReducedMotion) {
       badge.style.animation = "none";
       badge.style.opacity = "1";
@@ -214,13 +220,15 @@
     }, 1120);
   }
 
-  function shootWeb(originX, originY, targetX, targetY) {
+  function shootWeb(originX, originY, targetX, targetY, forceVenom) {
     if (!ctx) return;
     activeWebs.push({
       x1: originX,
       y1: originY,
       x2: targetX,
       y2: targetY,
+      bend: (Math.random() - 0.5) * 90,
+      venom: typeof forceVenom === "boolean" ? forceVenom : isVenom(),
       life: prefersReducedMotion ? 0.5 : 1
     });
     if (activeWebs.length === 1) requestAnimationFrame(renderWebs);
@@ -233,35 +241,90 @@
       var w = activeWebs[i];
       ctx.save();
       ctx.globalAlpha = Math.max(0, w.life);
-      // Main white web strand with cyan comic outline
-      ctx.strokeStyle = "#00e5ff";
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(w.x1, w.y1);
-      ctx.lineTo(w.x2, w.y2);
-      ctx.stroke();
 
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(w.x1, w.y1);
-      ctx.lineTo(w.x2, w.y2);
-      ctx.stroke();
+      if (w.venom) {
+        var cx = (w.x1 + w.x2) / 2 + w.bend;
+        var cy = (w.y1 + w.y2) / 2 - w.bend * 0.45;
+        ctx.lineCap = "round";
 
-      // Web splash rings at impact point
-      for (var r = 10; r <= 34; r += 12) {
-        ctx.strokeStyle = "rgba(255,255,255,0.8)";
-        ctx.lineWidth = 1.4;
+        // Outer toxic violet symbiote aura
+        ctx.strokeStyle = "#9333ea";
+        ctx.lineWidth = 9;
         ctx.beginPath();
-        ctx.arc(w.x2, w.y2, r * (1.25 - w.life * 0.25), 0, Math.PI * 2);
+        ctx.moveTo(w.x1, w.y1);
+        ctx.quadraticCurveTo(cx, cy, w.x2, w.y2);
         ctx.stroke();
-      }
-      for (var a = 0; a < 6; a++) {
-        var ang = (Math.PI * 2 * a) / 6;
+
+        // Core pitch-black symbiote tendril
+        ctx.strokeStyle = "#090a0f";
+        ctx.lineWidth = 5;
         ctx.beginPath();
-        ctx.moveTo(w.x2, w.y2);
-        ctx.lineTo(w.x2 + Math.cos(ang) * 34, w.y2 + Math.sin(ang) * 34);
+        ctx.moveTo(w.x1, w.y1);
+        ctx.quadraticCurveTo(cx, cy, w.x2, w.y2);
         ctx.stroke();
+
+        // Crisp lavender/white highlight filament
+        ctx.strokeStyle = "#e9d5ff";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(w.x1, w.y1);
+        ctx.quadraticCurveTo(cx + 4, cy - 3, w.x2, w.y2);
+        ctx.stroke();
+
+        // Jagged symbiote impact splatter spikes
+        var spread = 1.25 - w.life * 0.25;
+        for (var s = 0; s < 6; s++) {
+          var sAng = (Math.PI * 2 * s) / 6 + 0.35;
+          var len = (s % 2 === 0 ? 40 : 26) * spread;
+          var sx = w.x2 + Math.cos(sAng) * len;
+          var sy = w.y2 + Math.sin(sAng) * len;
+          ctx.strokeStyle = s % 2 === 0 ? "#090a0f" : "#c084fc";
+          ctx.lineWidth = s % 2 === 0 ? 4.5 : 2.5;
+          ctx.beginPath();
+          ctx.moveTo(w.x2, w.y2);
+          ctx.quadraticCurveTo(
+            w.x2 + Math.cos(sAng + 0.35) * len * 0.55,
+            w.y2 + Math.sin(sAng + 0.35) * len * 0.55,
+            sx,
+            sy
+          );
+          ctx.stroke();
+        }
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.arc(w.x2, w.y2, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Spider-Man white web strand with cyan comic outline
+        ctx.strokeStyle = "#00e5ff";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(w.x1, w.y1);
+        ctx.lineTo(w.x2, w.y2);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(w.x1, w.y1);
+        ctx.lineTo(w.x2, w.y2);
+        ctx.stroke();
+
+        // Web splash rings at impact point
+        for (var r = 10; r <= 34; r += 12) {
+          ctx.strokeStyle = "rgba(255,255,255,0.82)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.arc(w.x2, w.y2, r * (1.25 - w.life * 0.25), 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        for (var a = 0; a < 6; a++) {
+          var ang = (Math.PI * 2 * a) / 6;
+          ctx.beginPath();
+          ctx.moveTo(w.x2, w.y2);
+          ctx.lineTo(w.x2 + Math.cos(ang) * 34, w.y2 + Math.sin(ang) * 34);
+          ctx.stroke();
+        }
       }
       ctx.restore();
 
@@ -292,9 +355,179 @@
       var originX = rect.left + rect.width / 2;
       var originY = rect.top + rect.height / 2;
       shootWeb(originX - 140, originY + 80, originX, originY);
-      spawnComicPop(originX, originY - 12, btn.getAttribute("data-sfx") || "POW!");
+      spawnComicPop(originX, originY - 12, btn.getAttribute("data-sfx") || (isVenom() ? "CHOMP!" : "POW!"));
     });
   });
+
+  /* ---------------------------------------------------------
+     5B. Venom Symbiote Dark Mode Toggle & Live Comic Copy
+  --------------------------------------------------------- */
+  var symbioteToggle = document.getElementById("symbioteToggle");
+  var mobileSymbioteToggle = document.getElementById("mobileSymbioteToggle");
+  var symbioteFlash = document.getElementById("symbioteFlash");
+  var topbarIssue = document.getElementById("topbarIssue");
+  var topbarTitle = document.getElementById("topbarTitle");
+  var heroCaption = document.getElementById("heroCaption");
+  var heroPowBtn = document.getElementById("heroPowBtn");
+  var thwipLabel = document.getElementById("thwipLabel");
+  var idTopTag = document.getElementById("idTopTag");
+  var originSpeech = document.getElementById("originSpeech");
+
+  function applyTheme(mode, animate) {
+    var venomMode = mode === "venom";
+    if (venomMode) {
+      document.documentElement.setAttribute("data-theme", "venom");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+
+    try {
+      localStorage.setItem("my_portfolio_theme", venomMode ? "venom" : "spider");
+    } catch (e) {}
+
+    if (symbioteToggle) {
+      symbioteToggle.setAttribute("aria-pressed", venomMode ? "true" : "false");
+      var symLabel = symbioteToggle.querySelector(".sym-label");
+      if (symLabel) symLabel.textContent = venomMode ? "SPIDER MODE" : "VENOM MODE";
+    }
+    if (mobileSymbioteToggle) {
+      mobileSymbioteToggle.textContent = venomMode ? "SPIDER-MAN MODE" : "VENOM DARK MODE";
+    }
+    if (topbarIssue) {
+      topbarIssue.textContent = venomMode
+        ? "SYMBIOTE ISSUE #02 · WE ARE AUTOMATION"
+        : "ISSUE #02 · ALSAEH EDITION";
+    }
+    if (topbarTitle) {
+      topbarTitle.textContent = venomMode
+        ? "THE SYMBIOTE CHRONICLES"
+        : "THE AUTOMATION CHRONICLES";
+    }
+    if (heroCaption) {
+      heroCaption.textContent = venomMode
+        ? "WE DON'T JUST AUTOMATE. WE TAKE OVER THE WORKFLOW."
+        : "WITH GREAT CODE COMES GREAT AUTOMATION.";
+    }
+    if (heroPowBtn) {
+      heroPowBtn.textContent = venomMode ? "CHOMP!" : "POW!";
+      heroPowBtn.setAttribute("data-sfx", venomMode ? "WE ARE VENOM!" : "THWIP!");
+    }
+    if (thwipLabel) {
+      thwipLabel.textContent = venomMode ? "TENDRIL!" : "THWIP!";
+    }
+    if (idTopTag) {
+      idTopTag.textContent = venomMode ? "SYMBIOTE HOST" : "ISSUE #02 STAR";
+    }
+    if (originSpeech) {
+      originSpeech.innerHTML = venomMode
+        ? "WE DON'T JUST CONNECT TOOLS.<strong>WE BUILD UNSTOPPABLE SYSTEMS.</strong>"
+        : "I DON'T JUST CONNECT TOOLS.<strong>I BUILD SYSTEMS THAT NEVER DROP THE BALL.</strong>";
+    }
+
+    if (animate) {
+      if (symbioteFlash && !prefersReducedMotion) {
+        symbioteFlash.classList.remove("active");
+        void symbioteFlash.offsetWidth;
+        symbioteFlash.classList.add("active");
+        setTimeout(function () {
+          symbioteFlash.classList.remove("active");
+        }, 620);
+      }
+      var cx = window.innerWidth * 0.5;
+      var cy = Math.min(window.innerHeight * 0.42, 340);
+      shootWeb(0, window.innerHeight * 0.25, cx - 55, cy, venomMode);
+      shootWeb(window.innerWidth, window.innerHeight * 0.25, cx + 55, cy, venomMode);
+      spawnComicPop(cx, cy, venomMode ? "WE ARE VENOM!" : "THWIP! BACK IN RED!");
+    }
+  }
+
+  applyTheme(isVenom() ? "venom" : "spider", false);
+
+  if (symbioteToggle) {
+    symbioteToggle.addEventListener("click", function () {
+      applyTheme(isVenom() ? "spider" : "venom", true);
+    });
+  }
+  if (mobileSymbioteToggle) {
+    mobileSymbioteToggle.addEventListener("click", function () {
+      setDrawerOpen(false);
+      applyTheme(isVenom() ? "spider" : "venom", true);
+    });
+  }
+
+  /* ---------------------------------------------------------
+     5C. Subtle Desktop Hero Parallax (Spider-Man Depth Feel)
+  --------------------------------------------------------- */
+  var heroSection = document.getElementById("home");
+  var heroSkyline = document.querySelector("#heroStage .skyline");
+  var heroSun = document.querySelector("#heroStage .sun");
+  var spiderRigEl = document.getElementById("spiderRig");
+
+  if (heroSection && !prefersReducedMotion) {
+    var parallaxRaf = 0;
+    heroSection.addEventListener("mousemove", function (e) {
+      if (window.innerWidth <= 920) return;
+      var rect = heroSection.getBoundingClientRect();
+      var dx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      var dy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (parallaxRaf) cancelAnimationFrame(parallaxRaf);
+      parallaxRaf = requestAnimationFrame(function () {
+        if (heroSkyline) heroSkyline.style.translate = (dx * -10).toFixed(1) + "px " + (dy * -4).toFixed(1) + "px";
+        if (heroSun) heroSun.style.translate = (dx * 8).toFixed(1) + "px " + (dy * 6).toFixed(1) + "px";
+        if (spiderRigEl) spiderRigEl.style.translate = (dx * 9).toFixed(1) + "px " + (dy * 5).toFixed(1) + "px";
+      });
+    });
+
+    heroSection.addEventListener("mouseleave", function () {
+      if (parallaxRaf) cancelAnimationFrame(parallaxRaf);
+      if (heroSkyline) heroSkyline.style.translate = "0px 0px";
+      if (heroSun) heroSun.style.translate = "0px 0px";
+      if (spiderRigEl) spiderRigEl.style.translate = "0px 0px";
+    });
+  }
+
+  /* ---------------------------------------------------------
+     5D. Stat Count-Up Animation on Scroll
+  --------------------------------------------------------- */
+  var countTargets = Array.prototype.slice.call(document.querySelectorAll(".count-up[data-target]"));
+
+  function animateCount(el) {
+    var target = parseFloat(el.getAttribute("data-target"));
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    if (isNaN(target)) return;
+    if (prefersReducedMotion) {
+      el.textContent = target.toFixed(decimals) + suffix;
+      return;
+    }
+    var duration = 850;
+    var start = performance.now();
+    function tick(now) {
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 3);
+      var current = target * eased;
+      el.textContent = (t >= 1 ? target : current).toFixed(decimals) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  if (countTargets.length && !prefersReducedMotion && "IntersectionObserver" in window) {
+    var countIO = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            countIO.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    countTargets.forEach(function (el) {
+      countIO.observe(el);
+    });
+  }
 
   /* ---------------------------------------------------------
      6. Mission Category Filters

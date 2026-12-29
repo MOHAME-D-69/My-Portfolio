@@ -238,6 +238,46 @@ nav a.active { color: var(--yellow); }
   background: var(--cyan);
   color: #111;
 }
+.symbiote-toggle {
+  background: #0a0a0f;
+  color: #f8fafc;
+  border-color: #111;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  box-shadow: 4px 4px 0 #111, -2px -2px 0 rgba(168, 85, 247, .55);
+}
+.symbiote-toggle:hover {
+  background: #1a0b2e;
+  color: #fff;
+  box-shadow: 6px 6px 0 #111, -2px -2px 0 #c084fc;
+}
+.sym-eye-icon {
+  width: 14px;
+  height: 11px;
+  display: inline-block;
+  background: #fff;
+  clip-path: polygon(8% 0, 100% 38%, 78% 100%, 38% 72%, 0 92%, 18% 42%);
+  transition: transform .22s ease, background .22s ease;
+}
+.symbiote-toggle:hover .sym-eye-icon { transform: scale(1.16) rotate(-4deg); }
+
+.symbiote-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 98;
+  opacity: 0;
+  background: radial-gradient(circle at center, rgba(147, 51, 234, .45), rgba(5, 6, 10, .92) 68%);
+}
+.symbiote-flash.active {
+  animation: symbioteFlashAnim .58s ease-out forwards;
+}
+@keyframes symbioteFlashAnim {
+  0% { opacity: 0; transform: scale(.85); }
+  25% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
 
 .web-progress {
   position: absolute;
@@ -249,10 +289,23 @@ nav a.active { color: var(--yellow); }
   pointer-events: none;
 }
 .web-progress-fill {
+  position: relative;
   height: 100%;
   width: 0%;
   background: linear-gradient(90deg, var(--yellow), var(--cyan));
   transition: width .08s linear;
+}
+.web-crawler-dot {
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #111;
+  border: 2px solid var(--yellow);
+  box-shadow: 0 0 8px var(--cyan);
 }
 
 /* Mobile Menu Button & Drawer */
@@ -406,6 +459,22 @@ h1 span {
   transform: translate(-2px, -2px) skew(-4deg);
   box-shadow: 7px 7px 0 #111;
 }
+.comic-btn:active {
+  transform: translate(2px, 2px) skew(-4deg);
+  box-shadow: 2px 2px 0 #111;
+}
+.corner-web-svg {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  color: #111;
+  opacity: .14;
+  pointer-events: none;
+  z-index: 1;
+  transition: color .35s ease, opacity .35s ease;
+}
+.hero-web-tl { top: 0; left: 0; }
+.section-web-tr { top: 0; right: 0; }
 .comic-btn.red { background: var(--red); color: #fff; }
 .comic-btn.blue { background: var(--blue); color: #fff; }
 .comic-btn.green { background: var(--green); color: #fff; }
@@ -429,7 +498,7 @@ h1 span {
   border-radius: 50%;
 }
 
-/* Hero Right Stage — Clean Non-Overlapping Layout */
+/* Hero Right Stage — Enlarged Star Portrait + Non-Overlapping Swinging Spider */
 .hero-character {
   position: relative;
   background: linear-gradient(145deg, #166cb0 0%, #0b2d50 58%, #06111d 100%);
@@ -438,8 +507,9 @@ h1 span {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 520px;
-  padding: 235px 5% 24px;
+  min-height: 540px;
+  padding: 135px 5% 26px;
+  transition: background .4s ease, border-color .35s ease;
 }
 .hero-character::before {
   content: "";
@@ -451,6 +521,17 @@ h1 span {
   background-size: 86px 86px;
   opacity: .55;
   pointer-events: none;
+}
+.speed-lines {
+  position: absolute;
+  inset: -20%;
+  background: repeating-conic-gradient(from 0deg at 35% 60%, rgba(255, 255, 255, .04) 0deg 2deg, transparent 2deg 14deg);
+  pointer-events: none;
+  animation: speedSpin 38s linear infinite;
+}
+@keyframes speedSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 .comic-bursts {
   position: absolute;
@@ -493,28 +574,28 @@ h1 span {
     repeating-linear-gradient(90deg, transparent 0 17px, rgba(255, 210, 60, .2) 18px 20px);
 }
 
-/* Swinging Spider Rig positioned cleanly in upper stage */
+/* Swinging Spider Rig positioned cleanly in upper-right clear of big portrait */
 .spider-rig {
   position: absolute;
-  top: -10px;
-  right: 26%;
-  width: 240px;
-  height: 330px;
+  top: -18px;
+  right: 2%;
+  width: 220px;
+  height: 300px;
   transform-origin: top center;
-  animation: spiderSwing 5.5s ease-in-out infinite;
-  z-index: 2;
+  animation: spiderSwing 5s ease-in-out infinite;
+  z-index: 3;
   pointer-events: none;
 }
 @keyframes spiderSwing {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(5deg); }
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(6deg); }
 }
 .swing-line {
   position: absolute;
   width: 3px;
-  height: 150px;
+  height: 140px;
   background: linear-gradient(#fff, rgba(255, 255, 255, .7));
-  left: 124px;
+  left: 112px;
   top: 0;
   box-shadow: 0 0 8px rgba(0, 229, 255, .5);
 }
@@ -522,9 +603,11 @@ h1 span {
   position: relative;
   width: 240px;
   height: 280px;
-  top: 70px;
-  transform: scale(.78) rotate(8deg);
+  top: 52px;
+  left: -10px;
+  transform: scale(.66) rotate(8deg);
   filter: drop-shadow(10px 12px 0 #080a0e);
+  transition: filter .35s ease;
 }
 .spider-sense {
   position: absolute;
@@ -607,22 +690,27 @@ h1 span {
 
 .pow {
   position: absolute;
-  right: 6%;
-  top: 7%;
+  left: 6%;
+  top: 5%;
   z-index: 3;
   background: transparent;
   border: 0;
-  font: 72px Bangers, Impact, sans-serif;
+  font: 66px Bangers, Impact, sans-serif;
   color: var(--yellow);
   -webkit-text-stroke: 3px #111;
-  transform: rotate(12deg);
+  transform: rotate(-10deg);
   text-shadow: 6px 6px 0 #111;
   cursor: pointer;
-  transition: transform .18s ease;
+  animation: powFloat 3.6s ease-in-out infinite;
+  transition: transform .18s ease, color .3s ease;
 }
-.pow:hover { transform: rotate(6deg) scale(1.1); }
+@keyframes powFloat {
+  0%, 100% { transform: rotate(-10deg) translateY(0); }
+  50% { transform: rotate(-6deg) translateY(-5px); }
+}
+.pow:hover { transform: rotate(-3deg) scale(1.12); }
 
-/* Lower Stage Row: ID Card + Sticker NEVER collide */
+/* Lower Stage Row: BIG Star Portrait + Sticker NEVER collide */
 .hero-stage-bottom {
   position: relative;
   z-index: 4;
@@ -634,16 +722,32 @@ h1 span {
 }
 .id-card {
   position: relative;
-  width: 205px;
+  width: clamp(275px, 24vw, 330px);
   flex-shrink: 0;
   background: #fff;
   border: 5px solid #111;
-  box-shadow: 9px 9px 0 #111, -3px -3px 0 var(--cyan);
-  transform: rotate(-3deg);
-  padding: 10px 10px 13px;
-  transition: transform .25s ease;
+  box-shadow: 11px 11px 0 #111, -4px -4px 0 var(--cyan);
+  transform: rotate(-2.5deg);
+  padding: 12px 12px 15px;
+  transition: transform .25s ease, box-shadow .25s ease, background .35s ease, border-color .35s ease;
 }
-.id-card:hover { transform: rotate(-1deg) translateY(-4px); }
+.id-card:hover {
+  transform: rotate(-0.5deg) translateY(-6px) scale(1.02);
+  box-shadow: 14px 14px 0 var(--red), -5px -5px 0 var(--cyan);
+}
+.id-top-tag {
+  position: absolute;
+  top: -12px;
+  right: 12px;
+  background: var(--red);
+  color: #fff;
+  border: 2px solid #111;
+  padding: 3px 8px;
+  font: 800 8.5px Inter, sans-serif;
+  letter-spacing: 1.2px;
+  box-shadow: 3px 3px 0 #111;
+  z-index: 2;
+}
 .id-pin {
   position: absolute;
   top: -10px;
@@ -1757,14 +1861,15 @@ footer {
   .hero-character {
     border-left: 0;
     border-top: 7px solid #111;
-    min-height: 520px;
-    padding: 250px 5vw 26px;
+    min-height: 540px;
+    padding: 190px 5vw 28px;
   }
-  .spider-rig { right: 18%; }
+  .spider-rig { right: 4%; top: -18px; }
   .about-grid,
   .cv-grid,
   .training-card,
   .training-grid { grid-template-columns: 1fr; }
+  .personality-grid { grid-template-columns: repeat(2, 1fr); }
   .training-card-side {
     border-left: 0;
     border-top: 3px dashed rgba(0, 0, 0, .18);
@@ -1793,31 +1898,46 @@ footer {
   header { height: 68px; }
   .mobile-drawer { top: 68px; }
   .cta-head { display: none; }
-  .thwip-trigger { padding: 8px 11px; font-size: 9px; }
+  .thwip-trigger { padding: 8px 10px; font-size: 9px; }
+  .symbiote-toggle { padding: 8px 9px; font-size: 8.5px; }
+  .symbiote-toggle .sym-label { display: none; }
 
   .hero-copy { padding: 44px 5.5vw; }
   .hero-character {
-    min-height: 470px;
-    padding: 230px 5vw 22px;
+    min-height: 560px;
+    padding: 224px 5vw 28px;
   }
   .spider-rig {
-    right: 6%;
+    width: 150px;
+    height: 205px;
+    right: 10px;
+    top: -16px;
     transform-origin: top center;
   }
-  .hero-spider { transform: scale(.68) rotate(8deg); }
-  .pow { font-size: 52px; top: 5%; right: 5%; }
-  .hero-stage-bottom {
-    gap: 12px;
-    align-items: flex-end;
+  .swing-line {
+    left: 74px;
+    height: 92px;
   }
-  .id-card { width: 158px; padding: 9px 9px 11px; }
-  .id-label { font-size: 10.5px; }
-  .id-label small { font-size: 8px; }
-  .hero-sticker { padding: 10px 11px; font-size: 8.5px; max-width: 145px; }
-  .hero-sticker strong { font-size: 20px; }
+  .hero-spider {
+    top: 18px;
+    left: -44px;
+    transform: scale(.52) rotate(8deg);
+  }
+  .pow { font-size: 42px; top: 22px; left: 5%; right: auto; }
+  .hero-stage-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .id-card { width: min(268px, 82vw); padding: 11px 11px 14px; }
+  .id-label { font-size: 12.5px; }
+  .id-label small { font-size: 9px; }
+  .hero-sticker { padding: 10px 14px; font-size: 9.5px; max-width: 220px; text-align: center; }
+  .hero-sticker strong { font-size: 22px; }
 
   .stats,
   .power-grid,
+  .personality-grid,
   .training-grid,
   .cv-highlights { grid-template-columns: 1fr; }
   .panel-highlights-mini { grid-template-columns: repeat(2, 1fr); }
@@ -2617,6 +2737,464 @@ footer {
   .ux-tech-toggle { width: 100%; text-align: center; }
   .bfm-fields { grid-template-columns: 1fr; }
   .bfm-actions .comic-btn { width: 100%; }
+}
+
+/* =========================================================
+   ORIGIN & PERSONALITY DNA CARDS
+========================================================= */
+.about-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+.identity-dossier {
+  background: #111;
+  color: #fff;
+  border: 4px solid #111;
+  box-shadow: 7px 7px 0 var(--blue);
+  padding: 20px 22px;
+}
+.dossier-head {
+  display: inline-block;
+  background: var(--yellow);
+  color: #111;
+  padding: 4px 10px;
+  font: 800 9px "JetBrains Mono", Inter, monospace;
+  letter-spacing: 1.5px;
+  margin-bottom: 14px;
+}
+.dossier-rows {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+.dossier-rows > div {
+  border-left: 3px solid var(--red);
+  padding-left: 10px;
+}
+.dossier-rows span {
+  display: block;
+  font: 800 8px "JetBrains Mono", Inter, monospace;
+  letter-spacing: 1.3px;
+  color: #9ba5b8;
+  margin-bottom: 3px;
+}
+.dossier-rows strong {
+  display: block;
+  font: 700 12.5px/1.35 Inter, sans-serif;
+  color: #f8fafc;
+}
+
+.personality-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 42px;
+}
+.trait-card {
+  background: #fff;
+  border: 4px solid #111;
+  border-top: 8px solid var(--red);
+  padding: 22px 20px;
+  box-shadow: 6px 6px 0 #111;
+  transition: transform .2s ease, box-shadow .2s ease, background .35s ease, border-color .35s ease;
+}
+.trait-card:nth-child(2) { border-top-color: var(--blue); }
+.trait-card:nth-child(3) { border-top-color: var(--yellow); }
+.trait-card:nth-child(4) { border-top-color: var(--cyan); }
+.trait-card:hover {
+  transform: translate(-3px, -5px);
+  box-shadow: 9px 9px 0 var(--red);
+}
+.trait-num {
+  display: inline-block;
+  background: #111;
+  color: var(--yellow);
+  padding: 3px 8px;
+  font: 800 8.5px "JetBrains Mono", Inter, monospace;
+  letter-spacing: 1.3px;
+}
+.trait-card h3 {
+  font-size: 27px;
+  line-height: .96;
+  margin: 14px 0 8px;
+}
+.trait-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #4a4f58;
+}
+
+@media (max-width: 1060px) {
+  .personality-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .dossier-rows { grid-template-columns: 1fr; }
+  .personality-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================================
+   VENOM SYMBIOTE DARK MODE (COMICS EDITION)
+   Palette: Pitch Black · Stark Symbiote White · Toxic Violet · Venom Cyan
+========================================================= */
+html[data-theme="venom"] {
+  --paper: #07080e;
+  --paper-alt: #0c0e17;
+  --ink: #f1f5f9;
+  --muted: #9ca8bc;
+  --red: #9333ea;
+  --blue: #38bdf8;
+  --yellow: #f8fafc;
+  --cyan: #c084fc;
+}
+
+html[data-theme="venom"] body {
+  background: #07080e;
+  color: #f1f5f9;
+}
+html[data-theme="venom"] body::before {
+  opacity: .065;
+  background-image: radial-gradient(rgba(255, 255, 255, .45) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Venom Topbar & Header */
+html[data-theme="venom"] .topbar {
+  background: #030407;
+  border-bottom: 1px solid rgba(192, 132, 252, .3);
+  color: #e2e8f0;
+}
+html[data-theme="venom"] .topbar .issue { color: #c084fc; }
+html[data-theme="venom"] header {
+  background: #06070c;
+  color: #fff;
+  border-bottom: 5px solid #f8fafc;
+  box-shadow: 0 5px 0 rgba(147, 51, 234, .45);
+}
+html[data-theme="venom"] .spider-emblem {
+  background: #0a0b12;
+  border-color: #f8fafc;
+  box-shadow: 3px 3px 0 #9333ea;
+}
+html[data-theme="venom"] .spider-emblem svg ellipse { fill: #f8fafc; }
+html[data-theme="venom"] .spider-emblem svg path { stroke: #f8fafc; }
+html[data-theme="venom"] .logo-text span { color: #c084fc; }
+html[data-theme="venom"] nav a::after { background: #c084fc; }
+html[data-theme="venom"] nav a:hover,
+html[data-theme="venom"] nav a.active { color: #c084fc; }
+
+html[data-theme="venom"] .symbiote-toggle {
+  background: #ed1c24;
+  color: #fff;
+  border-color: #fff;
+  box-shadow: 4px 4px 0 #000, -2px -2px 0 #38bdf8;
+}
+html[data-theme="venom"] .symbiote-toggle:hover {
+  background: #ff2c35;
+  color: #fff;
+}
+html[data-theme="venom"] .thwip-trigger {
+  background: #9333ea;
+  color: #fff;
+  border-color: #f8fafc;
+}
+html[data-theme="venom"] .thwip-trigger:hover {
+  background: #f8fafc;
+  color: #090a0f;
+}
+html[data-theme="venom"] .cta-head {
+  background: #f8fafc;
+  color: #090a0f;
+  border-color: #c084fc;
+}
+html[data-theme="venom"] .web-progress-fill {
+  background: linear-gradient(90deg, #9333ea, #f8fafc, #38bdf8);
+}
+html[data-theme="venom"] .web-crawler-dot {
+  background: #05060a;
+  border-color: #f8fafc;
+  box-shadow: 0 0 10px #c084fc;
+}
+
+/* Venom Hero & Symbiote Transformation */
+html[data-theme="venom"] .hero {
+  background: radial-gradient(circle at 15% 25%, rgba(147, 51, 234, .14), transparent 52%), #07080e;
+  border-bottom-color: #f8fafc;
+}
+html[data-theme="venom"] .corner-web-svg {
+  color: #c084fc;
+  opacity: .22;
+}
+html[data-theme="venom"] .caption {
+  background: #f8fafc;
+  color: #07080e;
+  box-shadow: 4px 4px 0 #9333ea;
+}
+html[data-theme="venom"] h1 {
+  color: #f8fafc;
+  text-shadow: 6px 6px 0 #000, -3px -2px 0 rgba(192, 132, 252, .65);
+}
+html[data-theme="venom"] h1 span {
+  color: #c084fc;
+  -webkit-text-stroke: 2px #f8fafc;
+}
+html[data-theme="venom"] .role { color: #e2e8f0; }
+html[data-theme="venom"] .role-sep { color: #c084fc; }
+html[data-theme="venom"] .hero-copy p { color: #b8c4d8; }
+html[data-theme="venom"] .hero-facts { color: #cbd5e1; }
+html[data-theme="venom"] .hero-facts i { background: #c084fc; }
+
+html[data-theme="venom"] .comic-btn {
+  border-color: #f8fafc;
+  box-shadow: 5px 5px 0 #000;
+}
+html[data-theme="venom"] .comic-btn.red { background: #9333ea; color: #fff; }
+html[data-theme="venom"] .comic-btn.blue { background: #1e293b; color: #38bdf8; border-color: #38bdf8; }
+html[data-theme="venom"] .comic-btn.yellow { background: #f8fafc; color: #090a0f; border-color: #090a0f; }
+html[data-theme="venom"] .comic-btn.dark-outline { background: #111522; color: #f8fafc; border-color: #c084fc; }
+
+/* Venom Stage + Spider Transforms Into Venom Symbiote */
+html[data-theme="venom"] .hero-character {
+  background: linear-gradient(155deg, #1b0a33 0%, #090714 55%, #020306 100%);
+  border-left-color: #f8fafc;
+}
+html[data-theme="venom"] .sun {
+  background: radial-gradient(circle, #c084fc 0 14%, rgba(147, 51, 234, .45) 36%, transparent 72%);
+}
+html[data-theme="venom"] .building {
+  background: #040509;
+  border-color: rgba(192, 132, 252, .22);
+}
+html[data-theme="venom"] .building::after {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 19px, rgba(192, 132, 252, .25) 20px 22px),
+    repeating-linear-gradient(90deg, transparent 0 17px, rgba(56, 189, 248, .2) 18px 20px);
+}
+html[data-theme="venom"] .swing-line {
+  background: linear-gradient(#111, #c084fc, #f8fafc);
+  width: 4px;
+  box-shadow: 0 0 12px #9333ea;
+}
+html[data-theme="venom"] .hero-spider {
+  filter: drop-shadow(0 0 16px rgba(147, 51, 234, .75)) drop-shadow(8px 10px 0 #000);
+}
+html[data-theme="venom"] .spider-sense {
+  border-color: rgba(192, 132, 252, .7);
+}
+html[data-theme="venom"] .head {
+  background: #07080d;
+  border-color: #f8fafc;
+}
+html[data-theme="venom"] .head::after {
+  background-image: radial-gradient(circle at 30% 30%, rgba(192, 132, 252, .28), transparent 60%);
+}
+html[data-theme="venom"] .body {
+  background: linear-gradient(135deg, #07080d 0 45%, #1d0c35 50%, #07080d 55%);
+  border-color: #f8fafc;
+}
+html[data-theme="venom"] .body::after {
+  color: #f8fafc;
+  text-shadow: 0 0 10px #c084fc;
+}
+html[data-theme="venom"] .eye {
+  background: #fff;
+  border-color: #07080d;
+  width: 34px;
+  height: 48px;
+  clip-path: polygon(8% 0, 100% 35%, 80% 100%, 42% 72%, 0 92%, 18% 42%);
+  filter: drop-shadow(0 0 6px #fff);
+}
+html[data-theme="venom"] .leg {
+  background: #07080d;
+  border-color: #c084fc;
+}
+html[data-theme="venom"] .pow {
+  color: #f8fafc;
+  -webkit-text-stroke: 3px #000;
+  text-shadow: 6px 6px 0 #9333ea;
+}
+
+/* Venom Enlarged Portrait Card & Sticker */
+html[data-theme="venom"] .id-card {
+  background: #0c0f1a;
+  border-color: #f8fafc;
+  box-shadow: 11px 11px 0 #9333ea, -4px -4px 0 #38bdf8;
+}
+html[data-theme="venom"] .id-pin {
+  background: #c084fc;
+  border-color: #f8fafc;
+}
+html[data-theme="venom"] .id-top-tag {
+  background: #9333ea;
+  color: #fff;
+  border-color: #f8fafc;
+}
+html[data-theme="venom"] .id-card .id-photo { border-color: #c084fc; }
+html[data-theme="venom"] .id-label { color: #f8fafc; }
+html[data-theme="venom"] .id-label small { color: #c084fc; }
+html[data-theme="venom"] .hero-sticker {
+  background: #0c0f1a;
+  color: #f8fafc;
+  border-color: #f8fafc;
+  box-shadow: 7px 7px 0 #9333ea;
+}
+html[data-theme="venom"] .hero-sticker strong { color: #c084fc; }
+
+/* Venom Sections & Cards (High Contrast Readability) */
+html[data-theme="venom"] .comic-section {
+  background: #090b12;
+  border-bottom-color: #1e2436;
+  color: #f1f5f9;
+}
+html[data-theme="venom"] .comic-section:nth-of-type(odd) { background: #0d101a; }
+html[data-theme="venom"] .chapter {
+  background: #f8fafc;
+  color: #07080e;
+  box-shadow: 4px 4px 0 #9333ea;
+}
+html[data-theme="venom"] .section-title > span { color: #c084fc; }
+html[data-theme="venom"] .section-title h2 { color: #f8fafc; }
+html[data-theme="venom"] .section-title h2 b {
+  color: #c084fc;
+  text-shadow: 3px 3px 0 #000;
+}
+
+html[data-theme="venom"] .speech {
+  background: #121625;
+  color: #f8fafc;
+  border-color: #f8fafc;
+  box-shadow: 9px 9px 0 #9333ea;
+}
+html[data-theme="venom"] .speech::after { border-top-color: #f8fafc; }
+html[data-theme="venom"] .speech strong { color: #c084fc; }
+html[data-theme="venom"] .identity-dossier {
+  background: #0c0f19;
+  border-color: #c084fc;
+  box-shadow: 7px 7px 0 #000;
+}
+html[data-theme="venom"] .dossier-head { background: #9333ea; color: #fff; }
+html[data-theme="venom"] .dossier-rows > div { border-left-color: #c084fc; }
+html[data-theme="venom"] .about-text p { color: #cbd5e1; }
+html[data-theme="venom"] .stats div,
+html[data-theme="venom"] .trait-card,
+html[data-theme="venom"] .power-grid article,
+html[data-theme="venom"] .training-card,
+html[data-theme="venom"] .steps > div,
+html[data-theme="venom"] .cv-copy {
+  background: #121625;
+  color: #f1f5f9;
+  border-color: #334155;
+  box-shadow: 6px 6px 0 #000;
+}
+html[data-theme="venom"] .trait-card { border-top-color: #c084fc; }
+html[data-theme="venom"] .trait-card:nth-child(2) { border-top-color: #38bdf8; }
+html[data-theme="venom"] .trait-card:nth-child(3) { border-top-color: #f8fafc; }
+html[data-theme="venom"] .trait-card:nth-child(4) { border-top-color: #9333ea; }
+html[data-theme="venom"] .trait-num { background: #9333ea; color: #fff; }
+html[data-theme="venom"] .trait-card p,
+html[data-theme="venom"] .power-grid p,
+html[data-theme="venom"] .training-card p,
+html[data-theme="venom"] .steps p,
+html[data-theme="venom"] .cv-copy > p { color: #cbd5e1; }
+
+html[data-theme="venom"] .stats b,
+html[data-theme="venom"] .steps b { color: #c084fc; }
+html[data-theme="venom"] .power-icon {
+  background: #9333ea;
+  border-color: #f8fafc;
+  box-shadow: 3px 3px 0 #38bdf8;
+}
+html[data-theme="venom"] .power-grid article:hover,
+html[data-theme="venom"] .trait-card:hover {
+  border-color: #f8fafc;
+  box-shadow: 9px 9px 0 #9333ea;
+}
+
+/* Venom Missions Cards */
+html[data-theme="venom"] .missions { background: #05060b !important; }
+html[data-theme="venom"] .panel {
+  background: #111522;
+  color: #f1f5f9;
+  border-color: #2f3a54;
+  box-shadow: 8px 8px 0 #000;
+}
+html[data-theme="venom"] .panel:hover {
+  border-color: #f8fafc;
+  box-shadow: 11px 11px 0 #9333ea;
+}
+html[data-theme="venom"] .big-panel {
+  border-color: #c084fc;
+  box-shadow: 10px 10px 0 #000, -4px -4px 0 #9333ea;
+}
+html[data-theme="venom"] .panel-copy label { color: #c084fc; }
+html[data-theme="venom"] .panel-copy p { color: #cbd5e1; }
+html[data-theme="venom"] .panel-highlights-mini span {
+  background: #0a0d16;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+html[data-theme="venom"] .panel-highlights-mini strong { color: #c084fc; }
+html[data-theme="venom"] .panel-footer { border-top-color: rgba(255, 255, 255, .14); }
+html[data-theme="venom"] .repo-btn { background: #1e293b; color: #f8fafc; border-color: #475569; }
+html[data-theme="venom"] .repo-btn:hover { background: #f8fafc; color: #07080e; }
+html[data-theme="venom"] .sim-btn { background: #9333ea; color: #fff; border-color: #f8fafc; }
+html[data-theme="venom"] .sim-btn:hover { background: #c084fc; color: #07080e; }
+html[data-theme="venom"] .view-btn { background: #f8fafc; color: #07080e; border-color: #f8fafc; }
+html[data-theme="venom"] .view-btn:hover { background: #38bdf8; color: #07080e; border-color: #38bdf8; }
+
+/* Venom Certificates, Quote, CV, Modals */
+html[data-theme="venom"] .certificate-card {
+  background: #121625;
+  color: #f1f5f9;
+  border-color: #334155;
+  box-shadow: 7px 7px 0 #000;
+}
+html[data-theme="venom"] .certificate-caption span { color: #94a3b8; }
+html[data-theme="venom"] .training-badge { background: #9333ea; }
+html[data-theme="venom"] .training-badge.excellence { background: #f8fafc; color: #07080e; }
+html[data-theme="venom"] .training-meta span { background: #070910; border: 1px solid #334155; }
+html[data-theme="venom"] .quote {
+  background: linear-gradient(135deg, #1b0736 0%, #090512 100%);
+  border-bottom-color: #f8fafc;
+}
+html[data-theme="venom"] .quote p b { color: #c084fc; }
+html[data-theme="venom"] .steps { border-color: #334155; box-shadow: 8px 8px 0 #000; }
+html[data-theme="venom"] .steps > div { border-color: #334155; }
+html[data-theme="venom"] .cv-highlights > div { background: #0a0d16; border-color: #334155; }
+html[data-theme="venom"] .cv-highlights b { color: #c084fc; }
+html[data-theme="venom"] .cv-highlights span { color: #cbd5e1; }
+html[data-theme="venom"] .cv-facts > div { background: #0a0d16; border-color: #334155; box-shadow: 5px 5px 0 #9333ea; }
+html[data-theme="venom"] .cv-facts span { color: #c084fc; }
+html[data-theme="venom"] .contact { background: #040509; }
+html[data-theme="venom"] .contact h2 span { color: #c084fc; }
+
+html[data-theme="venom"] .lightbox-box,
+html[data-theme="venom"] .bfm-box {
+  background: #0f1320;
+  color: #f1f5f9;
+  border-color: #f8fafc;
+}
+html[data-theme="venom"] .lightbox-topbar,
+html[data-theme="venom"] .bfm-top { border-bottom-color: #9333ea; }
+html[data-theme="venom"] .lightbox-copy,
+html[data-theme="venom"] .bfm-body { color: #f1f5f9; }
+html[data-theme="venom"] .lightbox-copy p,
+html[data-theme="venom"] .bfm-sub { color: #cbd5e1; }
+html[data-theme="venom"] .cs-card { background: #161c2e; border-color: #334155; }
+html[data-theme="venom"] .cs-card p { color: #cbd5e1 !important; }
+html[data-theme="venom"] .bfm-fields label { color: #e2e8f0; }
+html[data-theme="venom"] .bfm-fields input,
+html[data-theme="venom"] .bfm-fields textarea {
+  background: #070910;
+  color: #f8fafc;
+  border-color: #475569;
+}
+html[data-theme="venom"] .comic-pop-badge {
+  background: #090a10;
+  color: #f8fafc;
+  border-color: #f8fafc;
+  box-shadow: 4px 4px 0 #9333ea, -3px -3px 0 #38bdf8;
 }
 
 @media (prefers-reduced-motion: reduce) {

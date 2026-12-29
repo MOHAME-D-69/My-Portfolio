@@ -12,8 +12,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261229d">
+<link rel="stylesheet" href="style.css?v=20261229g">
 <script>
+try {
+  if (localStorage.getItem("my_portfolio_theme") === "venom") {
+    document.documentElement.setAttribute("data-theme", "venom");
+  }
+} catch (e) {}
 function handleImgError(el, label) {
   el.onerror = null;
   var ph = document.createElement("div");
@@ -25,12 +30,13 @@ function handleImgError(el, label) {
 </head>
 <body>
 <canvas id="webFxCanvas" aria-hidden="true"></canvas>
+<div class="symbiote-flash" id="symbioteFlash" aria-hidden="true"></div>
 <div class="comic-pop-layer" id="comicPopLayer" aria-hidden="true"></div>
 <div class="toast-banner" id="toastBanner" role="status" aria-live="polite"></div>
 
 <div class="topbar">
-  <div class="issue">ISSUE #02 · ALSAEH EDITION</div>
-  <div class="top-title">THE AUTOMATION CHRONICLES</div>
+  <div class="issue" id="topbarIssue">ISSUE #02 · ALSAEH EDITION</div>
+  <div class="top-title" id="topbarTitle">THE AUTOMATION CHRONICLES</div>
   <div class="signal"><span class="pulse-dot" aria-hidden="true"></span> SYSTEM ONLINE</div>
 </div>
 
@@ -58,8 +64,12 @@ function handleImgError(el, label) {
   </nav>
 
   <div class="header-actions">
-    <button type="button" class="web-btn thwip-trigger" id="shootWebBtn" title="Fire Web-Shooter FX">
-      THWIP!
+    <button type="button" class="web-btn symbiote-toggle" id="symbioteToggle" aria-pressed="false" title="Switch between Spider-Man Mode & Venom Symbiote Dark Mode">
+      <span class="sym-eye-icon" aria-hidden="true"></span>
+      <span class="sym-label">VENOM MODE</span>
+    </button>
+    <button type="button" class="web-btn thwip-trigger" id="shootWebBtn" title="Fire Web-Shooter / Symbiote Tendril FX">
+      <span id="thwipLabel">THWIP!</span>
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4"/>
         <circle cx="12" cy="12" r="9" stroke-dasharray="3 2"/>
@@ -71,20 +81,23 @@ function handleImgError(el, label) {
       <span></span><span></span><span></span>
     </button>
   </div>
-  <div class="web-progress" aria-hidden="true"><div class="web-progress-fill" id="webProgressFill"></div></div>
+  <div class="web-progress" aria-hidden="true">
+    <div class="web-progress-fill" id="webProgressFill"><span class="web-crawler-dot"></span></div>
+  </div>
 </header>
 
 <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
   <div class="mobile-drawer-inner">
     <a href="#about">01 · THE ORIGIN</a>
     <a href="#powers">02 · THE POWERS</a>
-    <a href="#workflowSandbox">⚡ LIVE WORKFLOW SANDBOX</a>
+    <a href="#workflowSandbox">⚡ LIVE EXPERIENCE</a>
     <a href="#projects">03 · THE MISSIONS</a>
     <a href="#training">04 · THE TRAINING</a>
     <a href="#process">05 · THE METHOD</a>
     <a href="#cv">06 · THE DOSSIER (CV)</a>
     <a href="#contact">07 · CALL ME</a>
     <div class="mobile-drawer-cta">
+      <button type="button" class="comic-btn dark-outline mobile-sym-btn" id="mobileSymbioteToggle">VENOM DARK MODE</button>
       <a class="comic-btn yellow" href="https://github.com/MOHAME-D-69" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
       <a class="comic-btn red" href="#contact">SHOOT A WEB &#8599;</a>
     </div>
@@ -93,26 +106,35 @@ function handleImgError(el, label) {
 
 <main>
 <section id="home" class="hero">
+  <svg class="corner-web-svg hero-web-tl" viewBox="0 0 180 180" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M0 0L180 0M0 0L165 68M0 0L128 128M0 0L68 165M0 0L0 180"/>
+      <path d="M45 0Q42 25 32 32Q20 42 0 45"/>
+      <path d="M95 0Q88 52 68 68Q46 86 0 95"/>
+      <path d="M145 0Q132 82 104 104Q72 130 0 145"/>
+    </g>
+  </svg>
   <div class="hero-copy">
-    <div class="caption">WITH GREAT CODE COMES GREAT AUTOMATION.</div>
+    <div class="caption" id="heroCaption">WITH GREAT CODE COMES GREAT AUTOMATION.</div>
     <h1 data-text="MOHAMED YASSER">MOHAMED<br><span>YASSER</span></h1>
     <div class="role">AI AUTOMATION ENGINEER <span class="role-sep">&times;</span> BACKEND DEVELOPER (NODE.JS)</div>
     <p>I build production AI agents, resilient n8n workflows, and Node.js / Express / MongoDB backends — connecting WhatsApp, Telegram, ERP ledgers, and databases into systems that actually ship.</p>
     <div class="actions">
-      <a class="comic-btn red" href="#workflowSandbox">TRY LIVE SANDBOX &#9889;</a>
+      <a class="comic-btn red" href="#workflowSandbox">TRY LIVE EXPERIENCE &#9889;</a>
       <a class="comic-btn blue" href="#projects">SEE ALL 9 MISSIONS &#8600;</a>
       <a class="comic-btn dark-outline" href="https://github.com/MOHAME-D-69" target="_blank" rel="noopener noreferrer">GITHUB PROFILE &#8599;</a>
     </div>
     <div class="hero-facts">
       <span>ASSIUT, EGYPT</span><i></i>
+      <span>NTI TOP GRADUATE</span><i></i>
       <span>ALSAEH 205-NODE AI</span><i></i>
-      <span>N8N + NODE.JS</span><i></i>
-      <span>PRODUCTION APIS</span>
+      <span>N8N + NODE.JS</span>
     </div>
   </div>
 
   <div class="hero-character" id="heroStage">
     <div class="comic-bursts" aria-hidden="true"></div>
+    <div class="speed-lines" aria-hidden="true"></div>
     <div class="sun" aria-hidden="true"></div>
     <div class="skyline" aria-hidden="true">
       <div class="building b1"></div>
@@ -121,7 +143,7 @@ function handleImgError(el, label) {
       <div class="building b4"></div>
     </div>
 
-    <div class="spider-rig" aria-hidden="true">
+    <div class="spider-rig" id="spiderRig" aria-hidden="true">
       <div class="swing-line"></div>
       <div class="hero-spider" id="heroSpider">
         <div class="spider-sense"></div>
@@ -134,46 +156,91 @@ function handleImgError(el, label) {
       </div>
     </div>
 
-    <button type="button" class="pow comic-sfx-btn" data-sfx="THWIP!" aria-label="Trigger POW comic burst">POW!</button>
+    <button type="button" class="pow comic-sfx-btn" id="heroPowBtn" data-sfx="THWIP!" aria-label="Trigger comic action burst">POW!</button>
 
     <div class="hero-stage-bottom">
-      <div class="id-card">
+      <div class="id-card" id="heroIdCard">
         <div class="id-pin" aria-hidden="true"></div>
+        <span class="id-top-tag" id="idTopTag">ISSUE #02 STAR</span>
         <div class="id-photo photo-slot">
           <img src="images/profile.jpg" alt="Mohamed Yasser Spider-Man portrait" onerror="handleImgError(this,'ADD YOUR PHOTO')">
         </div>
         <div class="id-label">
           MOHAMED YASSER
-          <small>AI AUTOMATION &amp; NODE.JS</small>
+          <small>AI AUTOMATION &amp; NODE.JS BACKEND</small>
         </div>
       </div>
 
-      <div class="hero-sticker">
-        <span>YOUR FRIENDLY</span>
-        <strong>AUTOMATION</strong>
-        <span>+ BACKEND ENGINEER</span>
+      <div class="hero-sticker" id="heroSticker">
+        <span class="sticker-top">YOUR FRIENDLY</span>
+        <strong class="sticker-main">AUTOMATION</strong>
+        <span class="sticker-sub">+ BACKEND ENGINEER</span>
       </div>
     </div>
   </div>
 </section>
 
 <section id="about" class="comic-section">
+  <svg class="corner-web-svg section-web-tr" viewBox="0 0 180 180" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M180 0L0 0M180 0L15 68M180 0L52 128M180 0L112 165M180 0L180 180"/>
+      <path d="M135 0Q138 25 148 32Q160 42 180 45"/>
+      <path d="M85 0Q92 52 112 68Q134 86 180 95"/>
+      <path d="M35 0Q48 82 76 104Q108 130 180 145"/>
+    </g>
+  </svg>
   <div class="chapter">CHAPTER 01</div>
-  <div class="section-title"><span>THE ORIGIN</span><h2>FROM STUDENT<br>TO <b>SYSTEM BUILDER.</b></h2></div>
+  <div class="section-title"><span>THE ORIGIN &amp; PERSONALITY</span><h2>BEHIND THE <b>MASK:</b><br>WHO I REALLY AM.</h2></div>
   <div class="about-grid">
-    <div class="speech reveal">
-      I DON'T JUST CONNECT TOOLS.
-      <strong>I BUILD THE BACKEND &amp; SAFEGUARDS THAT RUN THEM.</strong>
-    </div>
-    <div class="about-text">
-      <p>AI Automation Engineer &amp; Backend Developer (Node.js) who designs AI agents and multi-workflow n8n systems, backed by real production APIs, concurrency locks, and validated databases — not fragile zaps sitting on their own.</p>
-      <p>From a 205-node Saudi transportation WhatsApp &amp; ERP automation system (<strong>Alsaeh / السايح</strong>) to Node.js/Express/MongoDB CRMs and clinic schedulers, I own the full pipeline from prompt &amp; state engine down to the API and ledger.</p>
-      <div class="stats">
-        <div class="reveal"><b>10+</b><small>GITHUB SYSTEMS</small></div>
-        <div class="reveal"><b>205</b><small>NODES IN ALSAEH</small></div>
-        <div class="reveal"><b>2027</b><small>GRADUATION</small></div>
+    <div class="about-left-col">
+      <div class="speech reveal" id="originSpeech">
+        I DON'T JUST CONNECT TOOLS.
+        <strong>I BUILD SYSTEMS THAT NEVER DROP THE BALL.</strong>
+      </div>
+      <div class="identity-dossier reveal">
+        <div class="dossier-head">SECRET IDENTITY DOSSIER</div>
+        <div class="dossier-rows">
+          <div><span>HOME BASE</span><strong>Assiut, Egypt</strong></div>
+          <div><span>UNIVERSITY</span><strong>Assiut National Univ. (CS &amp; AI ’27)</strong></div>
+          <div><span>DISTINCTION</span><strong>NTI × ITIDA Top Graduate (98.5%)</strong></div>
+          <div><span>MINDSET</span><strong>Calm Under Chaos · Ship Clean Code</strong></div>
+        </div>
       </div>
     </div>
+
+    <div class="about-text">
+      <p>I’m <strong>Mohamed Yasser Gaber</strong> — a Computer Science &amp; AI student, <strong>AI Automation Engineer</strong>, and <strong>Node.js Backend Developer</strong> obsessed with turning repetitive, messy business workflows into calm, self-running systems.</p>
+      <p>What defines my personality as an engineer is simple: <strong>curiosity + ownership</strong>. I don’t stop when a prototype works once on my screen — I ask what breaks at 3 AM, what happens if two messages hit at the same millisecond, and how to make the end-user experience feel effortless.</p>
+      <p>That’s how I went from learning fundamentals to shipping a <strong>205-node WhatsApp &amp; ERP production automation system (Alsaeh / السايح)</strong>, multi-agent MCP orchestrators like <strong>EDITH V4.0</strong>, and full-stack Node.js / Express / MongoDB backends.</p>
+      <div class="stats">
+        <div class="reveal"><b class="count-up" data-target="10" data-suffix="+">10+</b><small>GITHUB SYSTEMS</small></div>
+        <div class="reveal"><b class="count-up" data-target="205" data-suffix="">205</b><small>NODES IN ALSAEH</small></div>
+        <div class="reveal"><b class="count-up" data-target="98.5" data-decimals="1" data-suffix="%">98.5%</b><small>NTI TOP GRADUATE</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="personality-grid">
+    <article class="trait-card reveal">
+      <span class="trait-num">DNA · 01</span>
+      <h3>SYSTEMS-FIRST THINKER</h3>
+      <p>I design around state machines, validation guards, optimistic locks, and real databases — so automation holds up in real production traffic.</p>
+    </article>
+    <article class="trait-card reveal">
+      <span class="trait-num">DNA · 02</span>
+      <h3>RELENTLESS FINISHER</h3>
+      <p>Once I lock onto a problem, I iterate until every edge case, error path, and test scenario passes cleanly — no half-built demos.</p>
+    </article>
+    <article class="trait-card reveal">
+      <span class="trait-num">DNA · 03</span>
+      <h3>HUMAN &amp; BUSINESS MINDED</h3>
+      <p>Tech only matters if clients feel the value. I translate messy business operations into simple WhatsApp/Telegram experiences teams love using.</p>
+    </article>
+    <article class="trait-card reveal">
+      <span class="trait-num">DNA · 04</span>
+      <h3>CREATIVE BUILDER</h3>
+      <p>Inspired by Spider-Man comics and clean product craft — I believe great engineering should feel fast, bold, alive, and memorable.</p>
+    </article>
   </div>
 </section>
 
@@ -715,9 +782,9 @@ function handleImgError(el, label) {
   </div>
 </div>
 
-<script src="missions-data.js?v=20261229d"></script>
-<script src="sandbox-data.js?v=20261229d"></script>
-<script src="sandbox.js?v=20261229e"></script>
-<script src="script.js?v=20261229d"></script>
+<script src="missions-data.js?v=20261229f"></script>
+<script src="sandbox-data.js?v=20261229f"></script>
+<script src="sandbox.js?v=20261229f"></script>
+<script src="script.js?v=20261229f"></script>
 </body>
 </html>

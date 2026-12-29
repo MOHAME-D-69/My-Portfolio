@@ -26,9 +26,11 @@ An interactive Spider-Man / Spider-Verse comic-book portfolio showcasing AI auto
 
 ## Visual & Interactive Features
 
-- Spider-Verse comic palette, Ben-Day halftone dot overlay, chromatic offset titles, and swinging hero rig with non-overlapping ID card & sticker stage.
-- Interactive **Web-Shooter FX** (`THWIP!`) canvas + comic onomatopoeia popups (`POW!`, `ZAP!`, `AUTOMATED!`, `SHIPPED!`).
-- Web scroll-progress bar, active chapter highlighting, and responsive mobile comic drawer menu.
+- **Spider-Man ↔ Venom Symbiote Dark Mode Toggle (`#symbioteToggle`):** Switches the entire portfolio between Spider-Verse Comic Red/Blue/Paper and **Venom Symbiote Comics Dark Mode** (pitch black, stark white, toxic violet, venom cyan), transforming the hero spider into Venom with jagged white symbiote eyes, swapping copy (`POW!` → `CHOMP!`, `THWIP!` → `TENDRIL!`), firing black-and-violet symbiote tendrils on the canvas, and persisting preference via `localStorage`.
+- **Enlarged Hero Portrait & Lively Comic Motion:** Larger star portrait card with zero overlap against the swinging hero rig, rotating halftone speed lines, corner spider-web SVGs, subtle desktop hero parallax, tactile comic buttons, and animated scroll-triggered stat counters.
+- **Expanded Origin & Personality (`#about`):** Features a Secret Identity Dossier (Assiut National University CS & AI ’27, NTI × ITIDA Top Graduate 98.5%), deeper engineering philosophy, and 4 Personality DNA cards.
+- Interactive **Web-Shooter / Symbiote Tendril FX** canvas + comic onomatopoeia popups (`THWIP!`, `POW!`, `WE ARE VENOM!`, `CHOMP!`).
+- Web scroll-progress bar with crawler dot, active chapter highlighting, and responsive mobile comic drawer menu.
 - Filterable Missions toolbar (`ALL MISSIONS`, `ALSAEH / ERP`, `AI AGENTS & N8N`, `BACKEND + CRM`).
 - **Unified User-First Live App Experience across All 9 Missions (`sandbox-data.js` + `sandbox.js`):** Every mission features its own themed interactive app mockup (WhatsApp, EDITH OS, Telegram Store/Property, Dental Clinic, Restaurant Bistro, Startup Studio, CV Screener) with quick-tap messages, animated typing replies, synchronized live business screens, EN/AR (RTL) toggle, optional Behind-the-Scenes n8n/JSON drawer, and a pre-filled *"Build This For My Business"* modal — showcased both in the 4-tab hero sandbox and inside the Lightbox for all 9 projects.
 - **Structured Case Studies (`missions-data.js`):** Every mission's Lightbox pairs the `CASE STUDY` tab (`Problem`, `Architecture & Safeguards`, `Outcome / Impact`) with the `⚡ LIVE EXPERIENCE` tab and Prev/Next keyboard navigation.
