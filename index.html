@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261229c">
+<link rel="stylesheet" href="style.css?v=20261229d">
 <script>
 function handleImgError(el, label) {
   el.onerror = null;
@@ -207,32 +207,7 @@ function handleImgError(el, label) {
     </div>
 
     <div class="ux-tabs" id="sbProjectTabs" role="tablist" aria-label="Choose a live app experience"></div>
-
-    <div class="ux-stage">
-      <div class="ux-phone-wrap">
-        <div class="ux-phone" id="sbPhoneMockup"></div>
-      </div>
-
-      <div class="ux-outcome-col">
-        <div class="ux-outcome-panel">
-          <div class="ux-outcome-kicker">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span id="sbOutcomeTitle">WHAT YOUR TEAM RECEIVES LIVE</span>
-          </div>
-          <div id="sbOutcomeStage"></div>
-          <div class="ux-step-strip" id="sbStepStrip" aria-label="Automation flow progress"></div>
-        </div>
-
-        <div class="ux-footer-card">
-          <p class="ux-impact-line" id="sbImpactLine"></p>
-          <div class="ux-footer-actions">
-            <button type="button" class="sb-cta-btn" id="sbCtaBtn">BUILD THIS FOR MY BUSINESS &#8599;</button>
-            <button type="button" class="ux-tech-toggle" id="sbTechToggle" aria-expanded="false" aria-controls="sbTechDrawer">&#9881;&#65039; Behind the Scenes (n8n &amp; JSON)</button>
-          </div>
-          <div class="ux-tech-drawer" id="sbTechDrawer" hidden></div>
-        </div>
-      </div>
-    </div>
+    <div id="sbStageHost"></div>
   </div>
 </section>
 
@@ -290,7 +265,7 @@ function handleImgError(el, label) {
           <span class="impact">N8N · WHATSAPP · TELEGRAM · ERP · JS ENGINE</span>
           <div class="panel-actions">
             <a class="repo-btn" href="https://github.com/MOHAME-D-69/alsaeh-whatsapp-ai" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
-            <button type="button" class="sim-btn">&#9889; SIMULATE</button>
+            <button type="button" class="sim-btn">&#9889; TRY LIVE</button>
             <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
           </div>
         </div>
@@ -322,7 +297,7 @@ function handleImgError(el, label) {
           <span class="impact">MCP · GEMINI · PWA BRIDGE · DATA TABLES</span>
           <div class="panel-actions">
             <a class="repo-btn" href="https://github.com/MOHAME-D-69/edith-v3" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
-            <button type="button" class="sim-btn">&#9889; SIMULATE</button>
+            <button type="button" class="sim-btn">&#9889; TRY LIVE</button>
             <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
           </div>
         </div>
@@ -351,7 +326,7 @@ function handleImgError(el, label) {
           <span class="impact">NODE.JS · EXPRESS · MONGODB · N8N</span>
           <div class="panel-actions">
             <a class="repo-btn" href="https://github.com/MOHAME-D-69/ai-clinic-appointment-automation" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
-            <button type="button" class="sim-btn">&#9889; SIMULATE</button>
+            <button type="button" class="sim-btn">&#9889; TRY LIVE</button>
             <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
           </div>
         </div>
@@ -380,7 +355,7 @@ function handleImgError(el, label) {
           <span class="impact">NODE.JS · EXPRESS · MONGODB · AI AGENT</span>
           <div class="panel-actions">
             <a class="repo-btn" href="https://github.com/MOHAME-D-69/ai-sales-agent-telegram" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
-            <button type="button" class="sim-btn">&#9889; SIMULATE</button>
+            <button type="button" class="sim-btn">&#9889; TRY LIVE</button>
             <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
           </div>
         </div>
@@ -409,7 +384,7 @@ function handleImgError(el, label) {
           <span class="impact">NODE.JS · EXPRESS · MONGODB · RAG</span>
           <div class="panel-actions">
             <a class="repo-btn" href="https://github.com/MOHAME-D-69/ai-restaurant-assistant" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
-            <button type="button" class="sim-btn">&#9889; SIMULATE</button>
+            <button type="button" class="sim-btn">&#9889; TRY LIVE</button>
             <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
           </div>
         </div>
@@ -438,7 +413,7 @@ function handleImgError(el, label) {
           <span class="impact">SHOPIFY · WHATSAPP · VOICE AI · N8N</span>
           <div class="panel-actions">
             <a class="repo-btn" href="https://github.com/MOHAME-D-69/shopify-automation" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
-            <button type="button" class="sim-btn">&#9889; SIMULATE</button>
+            <button type="button" class="sim-btn">&#9889; TRY LIVE</button>
             <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
           </div>
         </div>
@@ -465,7 +440,7 @@ function handleImgError(el, label) {
         <div class="panel-footer">
           <span class="impact">GEMINI · SUPABASE VECTOR · CALENDAR</span>
           <div class="panel-actions">
-            <button type="button" class="sim-btn">&#9889; SIMULATE</button>
+            <button type="button" class="sim-btn">&#9889; TRY LIVE</button>
             <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
           </div>
         </div>
@@ -494,7 +469,7 @@ function handleImgError(el, label) {
           <span class="impact">MULTI-AGENT · GEMINI · WEB SEARCH · GMAIL</span>
           <div class="panel-actions">
             <a class="repo-btn" href="https://github.com/MOHAME-D-69/ai-business-analyzer" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
-            <button type="button" class="sim-btn">&#9889; SIMULATE</button>
+            <button type="button" class="sim-btn">&#9889; TRY LIVE</button>
             <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
           </div>
         </div>
@@ -523,7 +498,7 @@ function handleImgError(el, label) {
           <span class="impact">OPENAI · ADZUNA API · PDF · GMAIL</span>
           <div class="panel-actions">
             <a class="repo-btn" href="https://github.com/MOHAME-D-69/ai-cv-screening-recruitment" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
-            <button type="button" class="sim-btn">&#9889; SIMULATE</button>
+            <button type="button" class="sim-btn">&#9889; TRY LIVE</button>
             <button type="button" class="view-btn">VIEW MISSION &#8599;</button>
           </div>
         </div>
@@ -544,8 +519,8 @@ function handleImgError(el, label) {
     </div>
     <div class="lightbox-tabs" id="lightboxTabs" role="tablist" aria-label="Mission inspection mode">
       <button type="button" class="lb-tab active" id="lbTabCase" data-lb-tab="case" role="tab" aria-selected="true" aria-controls="lbPaneCase">CASE STUDY</button>
-      <button type="button" class="lb-tab" id="lbTabSim" data-lb-tab="sim" role="tab" aria-selected="false" aria-controls="lbPaneSim">&#9889; LIVE SIMULATOR</button>
-      <span class="lb-sim-honesty">INTERACTIVE SIMULATION &middot; PRODUCTION LOGIC</span>
+      <button type="button" class="lb-tab" id="lbTabSim" data-lb-tab="sim" role="tab" aria-selected="false" aria-controls="lbPaneSim">&#9889; LIVE EXPERIENCE</button>
+      <span class="lb-sim-honesty">EXPERIENCE IT AS A REAL USER</span>
     </div>
     <div class="lightbox-body">
       <div class="lightbox-content" id="lbPaneCase" role="tabpanel" aria-labelledby="lbTabCase">
@@ -561,11 +536,7 @@ function handleImgError(el, label) {
         </div>
       </div>
       <div class="lightbox-sim-pane" id="lbPaneSim" role="tabpanel" aria-labelledby="lbTabSim" hidden>
-        <div class="lb-sim-header">
-          <h3 id="lbSimTitle"></h3>
-          <span class="impact" id="lbSimImpact"></span>
-        </div>
-        <div id="lightboxSimMount" class="sim-mount"></div>
+        <div id="lightboxSimMount"></div>
       </div>
     </div>
   </div>
@@ -744,9 +715,9 @@ function handleImgError(el, label) {
   </div>
 </div>
 
-<script src="missions-data.js?v=20261229c"></script>
-<script src="sandbox-data.js?v=20261229c"></script>
-<script src="script.js?v=20261229c"></script>
-<script src="sandbox.js?v=20261229c"></script>
+<script src="missions-data.js?v=20261229d"></script>
+<script src="sandbox-data.js?v=20261229d"></script>
+<script src="sandbox.js?v=20261229e"></script>
+<script src="script.js?v=20261229d"></script>
 </body>
 </html>

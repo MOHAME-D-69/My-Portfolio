@@ -30,8 +30,8 @@ An interactive Spider-Man / Spider-Verse comic-book portfolio showcasing AI auto
 - Interactive **Web-Shooter FX** (`THWIP!`) canvas + comic onomatopoeia popups (`POW!`, `ZAP!`, `AUTOMATED!`, `SHIPPED!`).
 - Web scroll-progress bar, active chapter highlighting, and responsive mobile comic drawer menu.
 - Filterable Missions toolbar (`ALL MISSIONS`, `ALSAEH / ERP`, `AI AGENTS & N8N`, `BACKEND + CRM`).
-- **User-First Live App Experience (`sandbox-data.js` + `sandbox.js`):** 4 interactive product mockups (*Alsaeh WhatsApp*, *EDITH V4.0 AI*, *AI Sales + CRM*, *AI Dental Clinic*) styled after each real app, letting visitors tap sample user messages, watch live replies and synchronized business screens (ERP booking ticket, completed workspace actions, live CRM deal card, doctor schedule board), toggle EN/AR (RTL), inspect optional Behind-the-Scenes n8n/JSON details, and open a pre-filled *"Build This For My Business"* modal.
-- **Interactive Pipeline Simulator & Structured Case Study Engine (`missions-data.js`):** Every one of the 9 missions includes a 3-part Case Study (`Problem`, `Architecture & Safeguards`, `Outcome / Impact`) plus a Lightbox workflow simulator (`CASE STUDY` / `⚡ LIVE SIMULATOR` tabs).
+- **Unified User-First Live App Experience across All 9 Missions (`sandbox-data.js` + `sandbox.js`):** Every mission features its own themed interactive app mockup (WhatsApp, EDITH OS, Telegram Store/Property, Dental Clinic, Restaurant Bistro, Startup Studio, CV Screener) with quick-tap messages, animated typing replies, synchronized live business screens, EN/AR (RTL) toggle, optional Behind-the-Scenes n8n/JSON drawer, and a pre-filled *"Build This For My Business"* modal — showcased both in the 4-tab hero sandbox and inside the Lightbox for all 9 projects.
+- **Structured Case Studies (`missions-data.js`):** Every mission's Lightbox pairs the `CASE STUDY` tab (`Problem`, `Architecture & Safeguards`, `Outcome / Impact`) with the `⚡ LIVE EXPERIENCE` tab and Prev/Next keyboard navigation.
 
 ## Assets (`images/` & `cv.pdf`)
 

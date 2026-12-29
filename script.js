@@ -303,7 +303,6 @@
   var allMissionCards = Array.prototype.slice.call(document.querySelectorAll(".panel[data-project]"));
   var flagshipSubChapter = document.querySelector("#projects .sub-chapter:not(.alt)");
   var secondarySubChapter = document.querySelector("#projects .sub-chapter.alt");
-  var inlineSimShell = document.getElementById("alsaehInlineSim");
 
   filterBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -329,7 +328,6 @@
       });
 
       if (flagshipSubChapter) flagshipSubChapter.classList.toggle("is-hidden", !hasFlagship);
-      if (inlineSimShell) inlineSimShell.classList.toggle("is-hidden", !hasFlagship);
       if (secondarySubChapter) secondarySubChapter.classList.toggle("is-hidden", !hasSecondary);
 
       var r = btn.getBoundingClientRect();
@@ -338,233 +336,7 @@
   });
 
   /* ---------------------------------------------------------
-     7. Reusable Interactive Pipeline Simulator Engine
-  --------------------------------------------------------- */
-  function createPipelineSimulator(mountEl) {
-    var timers = [];
-    var runId = 0;
-    var currentProjectKey = null;
-    var currentScenarioIdx = 0;
-
-    function clearTimers() {
-      timers.forEach(function (t) {
-        clearTimeout(t);
-      });
-      timers = [];
-      runId += 1;
-    }
-
-    function createEl(tag, className, text) {
-      var el = document.createElement(tag);
-      if (className) el.className = className;
-      if (typeof text === "string") el.textContent = text;
-      return el;
-    }
-
-    function runScenario(scenario, opts) {
-      clearTimers();
-      var myRun = runId;
-      var instant = Boolean((opts && opts.instant) || prefersReducedMotion);
-
-      var triggerChannelEl = mountEl.querySelector(".sim-channel-tag");
-      var triggerTextEl = mountEl.querySelector(".sim-trigger-text");
-      var pipelineEl = mountEl.querySelector(".sim-pipeline");
-      var stateStatusEl = mountEl.querySelector(".sim-state-status");
-      var jsonEl = mountEl.querySelector(".sim-json");
-      var outputCardEl = mountEl.querySelector(".sim-output-card");
-      var outputTextEl = mountEl.querySelector(".sim-output-text");
-
-      if (!pipelineEl) return;
-
-      triggerChannelEl.textContent = scenario.channel || "WORKFLOW TRIGGER";
-      triggerTextEl.textContent = scenario.triggerText || "";
-      pipelineEl.innerHTML = "";
-
-      var nodeEls = scenario.nodes.map(function (node, i) {
-        var row = createEl("div", "sim-node");
-        var step = createEl("span", "sim-node-step", String(i + 1));
-        var info = createEl("div", "sim-node-info");
-        info.appendChild(createEl("span", "sim-node-name", node.name));
-        info.appendChild(createEl("span", "sim-node-role", node.role));
-        var ms = createEl("span", "sim-node-ms", "QUEUED");
-        row.appendChild(step);
-        row.appendChild(info);
-        row.appendChild(ms);
-        pipelineEl.appendChild(row);
-        return { row: row, ms: ms, data: node };
-      });
-
-      var totalMs = scenario.nodes.reduce(function (sum, n) {
-        return sum + (n.ms || 120);
-      }, 0);
-
-      function finishAll() {
-        if (myRun !== runId) return;
-        nodeEls.forEach(function (item) {
-          item.row.classList.remove("running");
-          item.row.classList.add("done");
-          if (item.data.status === "warn") item.row.classList.add("warn");
-          item.ms.textContent = (item.data.ms || 120) + "ms";
-        });
-        stateStatusEl.textContent = "PIPELINE COMPLETE · " + totalMs + "ms (SIMULATED)";
-        stateStatusEl.classList.add("ready");
-        jsonEl.textContent = JSON.stringify(scenario.stateJson, null, 2);
-        outputCardEl.classList.remove("pending");
-        outputTextEl.textContent = scenario.outputText || "";
-      }
-
-      if (instant) {
-        finishAll();
-        return;
-      }
-
-      stateStatusEl.classList.remove("ready");
-      stateStatusEl.textContent = "EXECUTING NODE 1 / " + nodeEls.length + "...";
-      jsonEl.textContent = "{\n  \"status\": \"running\",\n  \"active_node\": \"" + scenario.nodes[0].name + "\"\n}";
-      outputCardEl.classList.add("pending");
-      outputTextEl.textContent = "Running workflow nodes and validating state...";
-
-      var stepGap = 240;
-      nodeEls.forEach(function (item, idx) {
-        var tStart = setTimeout(function () {
-          if (myRun !== runId) return;
-          item.row.classList.add("running");
-          item.ms.textContent = "RUNNING...";
-          stateStatusEl.textContent = "EXECUTING NODE " + (idx + 1) + " / " + nodeEls.length + "...";
-          jsonEl.textContent = JSON.stringify(
-            {
-              status: "executing",
-              step: idx + 1 + " / " + nodeEls.length,
-              active_node: item.data.name,
-              action: item.data.role
-            },
-            null,
-            2
-          );
-        }, idx * stepGap);
-
-        var tDone = setTimeout(function () {
-          if (myRun !== runId) return;
-          item.row.classList.remove("running");
-          item.row.classList.add("done");
-          if (item.data.status === "warn") item.row.classList.add("warn");
-          item.ms.textContent = (item.data.ms || 120) + "ms";
-        }, idx * stepGap + 190);
-
-        timers.push(tStart, tDone);
-      });
-
-      var tFinish = setTimeout(finishAll, nodeEls.length * stepGap + 90);
-      timers.push(tFinish);
-    }
-
-    function load(projectKey, scenarioIdx, opts) {
-      clearTimers();
-      if (!mountEl) return;
-      var data = window.MISSIONS_DATA && window.MISSIONS_DATA[projectKey];
-      if (!data || !data.scenarios || !data.scenarios.length) {
-        mountEl.innerHTML = "";
-        return;
-      }
-
-      currentProjectKey = projectKey;
-      currentScenarioIdx = typeof scenarioIdx === "number" ? scenarioIdx : 0;
-      mountEl.innerHTML = "";
-
-      var controls = createEl("div", "sim-controls");
-      var scenariosWrap = createEl("div", "sim-scenarios");
-      scenariosWrap.setAttribute("role", "group");
-      scenariosWrap.setAttribute("aria-label", "Workflow simulation scenarios");
-
-      var chipEls = data.scenarios.map(function (sc, idx) {
-        var chip = createEl("button", "sim-chip" + (idx === currentScenarioIdx ? " active" : ""), sc.label);
-        chip.type = "button";
-        chip.setAttribute("aria-pressed", idx === currentScenarioIdx ? "true" : "false");
-        chip.addEventListener("click", function () {
-          currentScenarioIdx = idx;
-          chipEls.forEach(function (c, cIdx) {
-            var active = cIdx === idx;
-            c.classList.toggle("active", active);
-            c.setAttribute("aria-pressed", active ? "true" : "false");
-          });
-          runScenario(data.scenarios[idx], { instant: false });
-        });
-        scenariosWrap.appendChild(chip);
-        return chip;
-      });
-
-      var replayBtn = createEl("button", "sim-replay-btn", "REPLAY ↻");
-      replayBtn.type = "button";
-      replayBtn.addEventListener("click", function () {
-        if (currentProjectKey && window.MISSIONS_DATA[currentProjectKey]) {
-          runScenario(window.MISSIONS_DATA[currentProjectKey].scenarios[currentScenarioIdx], { instant: false });
-        }
-      });
-
-      controls.appendChild(scenariosWrap);
-      controls.appendChild(replayBtn);
-      mountEl.appendChild(controls);
-
-      var grid = createEl("div", "sim-grid");
-
-      // Left column: Trigger + Pipeline Nodes
-      var leftCol = createEl("div", "sim-col");
-      var triggerCard = createEl("div", "sim-trigger-card");
-      var triggerHeader = createEl("div", "sim-card-label");
-      triggerHeader.appendChild(createEl("span", "", "INCOMING TRIGGER"));
-      triggerHeader.appendChild(createEl("span", "sim-channel-tag", ""));
-      var triggerText = createEl("p", "sim-trigger-text", "");
-      triggerText.setAttribute("dir", "auto");
-      triggerCard.appendChild(triggerHeader);
-      triggerCard.appendChild(triggerText);
-
-      var pipeline = createEl("div", "sim-pipeline");
-      leftCol.appendChild(triggerCard);
-      leftCol.appendChild(pipeline);
-
-      // Right column: State JSON + Agent Output
-      var rightCol = createEl("div", "sim-col");
-      var stateCard = createEl("div", "sim-state-card");
-      var stateHeader = createEl("div", "sim-card-label");
-      stateHeader.appendChild(createEl("span", "", "STATE / JSON TRACE"));
-      stateHeader.appendChild(createEl("span", "sim-state-status", "READY"));
-      var jsonPre = createEl("pre", "sim-json", "");
-      stateCard.appendChild(stateHeader);
-      stateCard.appendChild(jsonPre);
-
-      var outputCard = createEl("div", "sim-output-card");
-      var outputHeader = createEl("div", "sim-card-label");
-      outputHeader.appendChild(createEl("span", "", "AGENT / SYSTEM OUTPUT"));
-      var outputText = createEl("p", "sim-output-text", "");
-      outputText.setAttribute("dir", "auto");
-      outputCard.appendChild(outputHeader);
-      outputCard.appendChild(outputText);
-
-      rightCol.appendChild(stateCard);
-      rightCol.appendChild(outputCard);
-
-      grid.appendChild(leftCol);
-      grid.appendChild(rightCol);
-      mountEl.appendChild(grid);
-
-      runScenario(data.scenarios[currentScenarioIdx], opts || { instant: false });
-    }
-
-    return {
-      load: load,
-      stop: clearTimers
-    };
-  }
-
-  // Mount inline Alsaeh simulator directly below flagship card
-  var inlineSimMount = document.getElementById("alsaehInlineSimMount");
-  var inlineSim = inlineSimMount ? createPipelineSimulator(inlineSimMount) : null;
-  if (inlineSim) {
-    inlineSim.load("alsaeh", 0, { instant: true });
-  }
-
-  /* ---------------------------------------------------------
-     8. Upgraded Lightbox (Case Study + Live Simulator + Certificates)
+     7. Unified Lightbox (Case Study + Live User Experience + Certificates)
   --------------------------------------------------------- */
   var lb = document.getElementById("missionLightbox");
   if (!lb) return;
@@ -584,10 +356,16 @@
   var lbTabSim = document.getElementById("lbTabSim");
   var lbPaneCase = document.getElementById("lbPaneCase");
   var lbPaneSim = document.getElementById("lbPaneSim");
-  var lbSimTitle = document.getElementById("lbSimTitle");
-  var lbSimImpact = document.getElementById("lbSimImpact");
   var lbSimMount = document.getElementById("lightboxSimMount");
-  var lightboxSim = lbSimMount ? createPipelineSimulator(lbSimMount) : null;
+
+  var lightboxExp =
+    lbSimMount && lbPaneSim && window.LiveAppExperience
+      ? window.LiveAppExperience.createInstance({
+          themeTarget: lbPaneSim,
+          stageHost: lbSimMount,
+          showInlineLangToggle: true
+        })
+      : null;
 
   var activeGroup = [];
   var activeIndex = -1;
@@ -596,8 +374,8 @@
   var lastFocusedEl = null;
 
   function setLightboxTab(tabName) {
-    var hasSim = Boolean(activeProjectKey && window.MISSIONS_DATA && window.MISSIONS_DATA[activeProjectKey]);
-    activeTab = tabName === "sim" && hasSim ? "sim" : "case";
+    var hasLive = Boolean(activeProjectKey && window.LiveAppExperience && window.LiveAppExperience.hasApp(activeProjectKey));
+    activeTab = tabName === "sim" && hasLive ? "sim" : "case";
 
     if (lbTabCase && lbTabSim) {
       lbTabCase.classList.toggle("active", activeTab === "case");
@@ -609,10 +387,10 @@
     if (lbPaneCase) lbPaneCase.hidden = activeTab !== "case";
     if (lbPaneSim) lbPaneSim.hidden = activeTab !== "sim";
 
-    if (activeTab === "sim" && lightboxSim && activeProjectKey) {
-      lightboxSim.load(activeProjectKey, 0, { instant: false });
-    } else if (lightboxSim) {
-      lightboxSim.stop();
+    if (activeTab === "sim" && lightboxExp && activeProjectKey) {
+      lightboxExp.load(activeProjectKey, { instant: true });
+    } else if (lightboxExp) {
+      lightboxExp.stop();
     }
   }
 
@@ -643,20 +421,14 @@
     activeIndex = activeGroup.indexOf(el);
     activeProjectKey = el.getAttribute("data-project");
     var missionData = activeProjectKey && window.MISSIONS_DATA ? window.MISSIONS_DATA[activeProjectKey] : null;
+    var hasLive = Boolean(activeProjectKey && window.LiveAppExperience && window.LiveAppExperience.hasApp(activeProjectKey));
 
-    if (lightboxSim) lightboxSim.stop();
+    if (lightboxExp) lightboxExp.stop();
     lbMedia.innerHTML = "";
     lbLinks.innerHTML = "";
 
     var imgSrc = el.getAttribute("data-img");
-    var vectorArt = el.querySelector(".vector-art");
-
-    if (vectorArt) {
-      var clone = vectorArt.cloneNode(true);
-      var zoomTag = clone.querySelector(".art-zoom-tag");
-      if (zoomTag) zoomTag.remove();
-      lbMedia.appendChild(clone);
-    } else if (imgSrc) {
+    if (imgSrc) {
       var img = document.createElement("img");
       img.src = imgSrc;
       img.alt = el.getAttribute("data-title") || "Preview";
@@ -674,26 +446,20 @@
     lbImpact.textContent = impact;
     lbImpact.style.display = impact ? "inline-block" : "none";
 
-    if (lbSimTitle) lbSimTitle.textContent = titleText;
-    if (lbSimImpact) {
-      lbSimImpact.textContent = impact;
-      lbSimImpact.style.display = impact ? "inline-block" : "none";
-    }
-
-    if (missionData && missionData.caseStudy) {
+    if (missionData && missionData.caseStudy && hasLive) {
       if (lbTabs) lbTabs.classList.remove("is-hidden");
       renderCaseStudyBlocks(missionData.caseStudy);
       lbCaseStudy.classList.remove("is-hidden");
       lbDetail.style.display = "none";
 
-      var launchSimBtn = document.createElement("button");
-      launchSimBtn.type = "button";
-      launchSimBtn.className = "comic-btn red small-btn";
-      launchSimBtn.textContent = "⚡ RUN LIVE SIMULATOR →";
-      launchSimBtn.addEventListener("click", function () {
+      var launchLiveBtn = document.createElement("button");
+      launchLiveBtn.type = "button";
+      launchLiveBtn.className = "comic-btn red small-btn";
+      launchLiveBtn.textContent = "⚡ TRY LIVE EXPERIENCE →";
+      launchLiveBtn.addEventListener("click", function () {
         setLightboxTab("sim");
       });
-      lbLinks.appendChild(launchSimBtn);
+      lbLinks.appendChild(launchLiveBtn);
     } else {
       if (lbTabs) lbTabs.classList.add("is-hidden");
       lbCaseStudy.innerHTML = "";
@@ -742,7 +508,7 @@
   }
 
   function closeLightbox() {
-    if (lightboxSim) lightboxSim.stop();
+    if (lightboxExp) lightboxExp.stop();
     lb.classList.remove("open");
     lb.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -790,14 +556,6 @@
     });
   });
 
-  var inlineExpandBtn = document.getElementById("inlineSimExpandBtn");
-  var alsaehCard = document.getElementById("alsaeh-feature");
-  if (inlineExpandBtn && alsaehCard) {
-    inlineExpandBtn.addEventListener("click", function () {
-      openLightbox(alsaehCard, getVisibleMissions(), "case");
-    });
-  }
-
   var certCards = Array.prototype.slice.call(document.querySelectorAll(".certificate-card"));
   certCards.forEach(function (card) {
     card.addEventListener("click", function () {
@@ -826,9 +584,13 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
+      var bfm = document.getElementById("buildForMeModal");
+      if (bfm && bfm.classList.contains("open")) return;
       if (lb.classList.contains("open")) closeLightbox();
       if (mobileDrawer && mobileDrawer.classList.contains("open")) setDrawerOpen(false);
     } else if (lb.classList.contains("open")) {
+      var bfm2 = document.getElementById("buildForMeModal");
+      if (bfm2 && bfm2.classList.contains("open")) return;
       if (e.key === "ArrowLeft") stepLightbox(-1);
       if (e.key === "ArrowRight") stepLightbox(1);
     }
