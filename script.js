@@ -607,12 +607,15 @@
   }
 
   /* ---------------------------------------------------------
-     5C. Subtle Desktop Hero Parallax (Spider-Man Depth Feel)
+     5C. Interactive Desktop Hero Depth Parallax, 3D Tilt & Click-to-Web
   --------------------------------------------------------- */
   var heroSection = document.getElementById("home");
+  var heroStage = document.getElementById("heroStage");
   var heroSkyline = document.querySelector("#heroStage .skyline");
   var heroSun = document.querySelector("#heroStage .sun");
   var spiderRigEl = document.getElementById("spiderRig");
+  var heroIdCard = document.getElementById("heroIdCard");
+  var heroStickerEl = document.getElementById("heroSticker");
 
   if (heroSection) {
     var parallaxRaf = 0;
@@ -623,9 +626,21 @@
       var dy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
       if (parallaxRaf) cancelAnimationFrame(parallaxRaf);
       parallaxRaf = requestAnimationFrame(function () {
-        if (heroSkyline) heroSkyline.style.translate = (dx * -10).toFixed(1) + "px " + (dy * -4).toFixed(1) + "px";
-        if (heroSun) heroSun.style.translate = (dx * 8).toFixed(1) + "px " + (dy * 6).toFixed(1) + "px";
-        if (spiderRigEl) spiderRigEl.style.translate = (dx * 9).toFixed(1) + "px " + (dy * 5).toFixed(1) + "px";
+        if (heroStage) {
+          var sRect = heroStage.getBoundingClientRect();
+          var mx = Math.max(0, Math.min(100, ((e.clientX - sRect.left) / sRect.width) * 100));
+          var my = Math.max(0, Math.min(100, ((e.clientY - sRect.top) / sRect.height) * 100));
+          heroStage.style.setProperty("--mx", mx.toFixed(1) + "%");
+          heroStage.style.setProperty("--my", my.toFixed(1) + "%");
+        }
+        if (heroSkyline) heroSkyline.style.translate = (dx * -28).toFixed(1) + "px " + (dy * -12).toFixed(1) + "px";
+        if (heroSun) heroSun.style.translate = (dx * 24).toFixed(1) + "px " + (dy * 16).toFixed(1) + "px";
+        if (spiderRigEl) spiderRigEl.style.translate = (dx * 22).toFixed(1) + "px " + (dy * 12).toFixed(1) + "px";
+        if (heroStickerEl) heroStickerEl.style.translate = (dx * -12).toFixed(1) + "px " + (dy * -8).toFixed(1) + "px";
+        if (heroIdCard) {
+          heroIdCard.style.setProperty("--tilt-x", (dy * -8).toFixed(2) + "deg");
+          heroIdCard.style.setProperty("--tilt-y", (dx * 10).toFixed(2) + "deg");
+        }
       });
     });
 
@@ -634,8 +649,46 @@
       if (heroSkyline) heroSkyline.style.translate = "0px 0px";
       if (heroSun) heroSun.style.translate = "0px 0px";
       if (spiderRigEl) spiderRigEl.style.translate = "0px 0px";
+      if (heroStickerEl) heroStickerEl.style.translate = "0px 0px";
+      if (heroIdCard) {
+        heroIdCard.style.setProperty("--tilt-x", "0deg");
+        heroIdCard.style.setProperty("--tilt-y", "0deg");
+      }
     });
   }
+
+  // Click anywhere on the Hero stage background to fire a web / Venom tendril from the rig!
+  if (heroStage) {
+    heroStage.addEventListener("click", function (e) {
+      if (e.target.closest("button, a")) return;
+      var originX = window.innerWidth * 0.85;
+      var originY = 180;
+      if (spiderRigEl) {
+        var r = spiderRigEl.getBoundingClientRect();
+        originX = r.left + r.width * 0.5;
+        originY = r.top + r.height * 0.58;
+      }
+      shootWeb(originX, originY, e.clientX, e.clientY);
+      spawnComicPop(e.clientX, e.clientY - 12);
+      playWebSfx(isVenom());
+    });
+  }
+
+  // Tactile 3D hover tilt on desktop cards (Powers & Personality DNA cards)
+  var tiltCards = Array.prototype.slice.call(document.querySelectorAll(".power-grid article, .trait-card"));
+  tiltCards.forEach(function (card) {
+    card.addEventListener("mousemove", function (e) {
+      if (window.innerWidth <= 920) return;
+      var rect = card.getBoundingClientRect();
+      var x = (e.clientX - rect.left) / rect.width - 0.5;
+      var y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform =
+        "perspective(650px) rotateX(" + (y * -9).toFixed(1) + "deg) rotateY(" + (x * 10).toFixed(1) + "deg) translate(-3px, -5px)";
+    });
+    card.addEventListener("mouseleave", function () {
+      card.style.transform = "";
+    });
+  });
 
   /* ---------------------------------------------------------
      5D. Stat Count-Up Animation on Scroll

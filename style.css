@@ -432,6 +432,19 @@ h1, h2, h3 {
   font-family: Bangers, Impact, sans-serif;
   font-weight: 400;
 }
+.hero-copy > * {
+  animation: heroComicDrop .62s cubic-bezier(.22, 1.18, .36, 1) both;
+}
+.hero-copy > *:nth-child(1) { animation-delay: .04s; }
+.hero-copy > *:nth-child(2) { animation-delay: .12s; }
+.hero-copy > *:nth-child(3) { animation-delay: .20s; }
+.hero-copy > *:nth-child(4) { animation-delay: .27s; }
+.hero-copy > *:nth-child(5) { animation-delay: .34s; }
+.hero-copy > *:nth-child(6) { animation-delay: .42s; }
+@keyframes heroComicDrop {
+  0% { opacity: 0; transform: translateY(22px) scale(.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
 h1 {
   font-size: clamp(52px, 8.6vw, 134px);
   line-height: .82;
@@ -439,6 +452,21 @@ h1 {
   letter-spacing: 2px;
   text-shadow: 6px 6px 0 #111, -2px -2px 0 rgba(0, 229, 255, .35);
   transition: text-shadow .2s ease;
+  animation: heroComicDrop .62s cubic-bezier(.22, 1.18, .36, 1) .12s both, comicGlitch 4.8s ease-in-out 1.4s infinite;
+}
+@keyframes comicGlitch {
+  0%, 90%, 100% {
+    text-shadow: 6px 6px 0 #111, -2px -2px 0 rgba(0, 229, 255, .38);
+  }
+  92% {
+    text-shadow: 9px 6px 0 #111, -6px -3px 0 var(--cyan), 4px -2px 0 var(--red);
+  }
+  94% {
+    text-shadow: 4px 7px 0 #111, 5px -2px 0 var(--cyan), -5px 2px 0 var(--yellow);
+  }
+  96% {
+    text-shadow: 6px 6px 0 #111, -3px -2px 0 var(--cyan);
+  }
 }
 h1:hover {
   text-shadow: 7px 7px 0 #111, -4px -3px 0 var(--cyan);
@@ -501,7 +529,27 @@ h1 span {
 }
 .hero-web-tl { top: 0; left: 0; }
 .section-web-tr { top: 0; right: 0; }
-.comic-btn.red { background: var(--red); color: #fff; }
+.comic-btn.red {
+  background: var(--red);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.comic-btn.red::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, .35) 50%, transparent 100%);
+  animation: btnSheen 3.8s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+@keyframes btnSheen {
+  0%, 72% { left: -130%; }
+  100% { left: 160%; }
+}
 .comic-btn.blue { background: var(--blue); color: #fff; }
 .comic-btn.green { background: var(--green); color: #fff; }
 .comic-btn.yellow { background: var(--yellow); color: #111; }
@@ -548,12 +596,37 @@ h1 span {
   opacity: .55;
   pointer-events: none;
 }
+.hero-mouse-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: .85;
+  background: radial-gradient(
+    340px circle at var(--mx, 65%) var(--my, 35%),
+    rgba(0, 229, 255, .28),
+    rgba(237, 28, 36, .12) 45%,
+    transparent 74%
+  );
+  transition: opacity .3s ease;
+}
+html[data-theme="venom"] .hero-mouse-glow {
+  background: radial-gradient(
+    360px circle at var(--mx, 65%) var(--my, 35%),
+    rgba(192, 132, 252, .34),
+    rgba(56, 189, 248, .14) 45%,
+    transparent 74%
+  );
+}
 .speed-lines {
   position: absolute;
-  inset: -20%;
-  background: repeating-conic-gradient(from 0deg at 35% 60%, rgba(255, 255, 255, .04) 0deg 2deg, transparent 2deg 14deg);
+  inset: -25%;
+  background: repeating-conic-gradient(from 0deg at 38% 58%, rgba(255, 255, 255, .095) 0deg 2.2deg, transparent 2.2deg 13deg);
   pointer-events: none;
-  animation: speedSpin 38s linear infinite;
+  animation: speedSpin 20s linear infinite;
+}
+html[data-theme="venom"] .speed-lines {
+  background: repeating-conic-gradient(from 0deg at 38% 58%, rgba(192, 132, 252, .11) 0deg 2.2deg, transparent 2.2deg 13deg);
 }
 @keyframes speedSpin {
   from { transform: rotate(0deg); }
@@ -562,29 +635,36 @@ h1 span {
 .comic-bursts {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 65% 28%, rgba(0, 229, 255, .16), transparent 45%);
+  background: radial-gradient(circle at 65% 28%, rgba(0, 229, 255, .2), transparent 48%);
   pointer-events: none;
 }
 .sun {
   position: absolute;
-  width: 360px;
-  height: 360px;
+  width: 380px;
+  height: 380px;
   border-radius: 50%;
-  background: radial-gradient(circle, #ed1c24 0 18%, rgba(237, 28, 36, .45) 35%, transparent 70%);
+  background: radial-gradient(circle, #ed1c24 0 20%, rgba(237, 28, 36, .48) 38%, transparent 72%);
   right: 8%;
   top: 8%;
   pointer-events: none;
+  animation: sunPulse 3.2s ease-in-out infinite;
+  transition: translate .16s ease-out;
+}
+@keyframes sunPulse {
+  0%, 100% { transform: scale(.93); opacity: .78; }
+  50% { transform: scale(1.1); opacity: 1; }
 }
 .skyline {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  transition: translate .18s ease-out;
 }
 .building {
   position: absolute;
   bottom: 0;
   background: #071018;
-  border: 2px solid rgba(255, 255, 255, .12);
+  border: 2px solid rgba(255, 255, 255, .14);
   width: 96px;
 }
 .b1 { height: 42%; left: 3%; }
@@ -596,8 +676,16 @@ h1 span {
   position: absolute;
   inset: 14px;
   background:
-    repeating-linear-gradient(0deg, transparent 0 19px, rgba(255, 210, 60, .25) 20px 22px),
-    repeating-linear-gradient(90deg, transparent 0 17px, rgba(255, 210, 60, .2) 18px 20px);
+    repeating-linear-gradient(0deg, transparent 0 19px, rgba(255, 210, 60, .32) 20px 22px),
+    repeating-linear-gradient(90deg, transparent 0 17px, rgba(255, 210, 60, .26) 18px 20px);
+  animation: cityGlow 3.6s ease-in-out infinite;
+}
+.b2::after { animation-delay: .9s; }
+.b3::after { animation-delay: 1.8s; }
+.b4::after { animation-delay: 2.5s; }
+@keyframes cityGlow {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
 }
 
 /* Swinging Spider Rig positioned cleanly in upper-right clear of big portrait */
@@ -608,22 +696,23 @@ h1 span {
   width: 220px;
   height: 300px;
   transform-origin: top center;
-  animation: spiderSwing 5s ease-in-out infinite;
+  animation: spiderSwing 2.9s ease-in-out infinite;
   z-index: 3;
   pointer-events: none;
+  transition: translate .16s ease-out;
 }
 @keyframes spiderSwing {
-  0%, 100% { transform: rotate(-5deg); }
-  50% { transform: rotate(6deg); }
+  0%, 100% { transform: rotate(-14deg) translateY(0); }
+  50% { transform: rotate(14deg) translateY(10px); }
 }
 .swing-line {
   position: absolute;
   width: 3px;
   height: 140px;
-  background: linear-gradient(#fff, rgba(255, 255, 255, .7));
+  background: linear-gradient(#fff, rgba(255, 255, 255, .75));
   left: 112px;
   top: 0;
-  box-shadow: 0 0 8px rgba(0, 229, 255, .5);
+  box-shadow: 0 0 10px rgba(0, 229, 255, .7);
 }
 .hero-spider {
   position: relative;
@@ -631,9 +720,12 @@ h1 span {
   height: 280px;
   top: 52px;
   left: -10px;
-  transform: scale(.66) rotate(8deg);
+  transform: scale(.70) rotate(8deg);
   filter: drop-shadow(10px 12px 0 #080a0e);
   transition: filter .35s ease;
+}
+@media (min-width: 1420px) {
+  .hero-spider { transform: scale(.82) rotate(8deg); }
 }
 .spider-sense {
   position: absolute;
@@ -642,12 +734,13 @@ h1 span {
   width: 155px;
   height: 155px;
   border-radius: 50%;
-  border: 2px dashed rgba(255, 212, 42, .55);
-  animation: sensePulse 2.6s ease-out infinite;
+  border: 3px dashed rgba(255, 212, 42, .85);
+  box-shadow: 0 0 18px rgba(0, 229, 255, .4);
+  animation: sensePulse 1.9s ease-out infinite;
 }
 @keyframes sensePulse {
-  0% { transform: scale(.85); opacity: .8; }
-  100% { transform: scale(1.25); opacity: 0; }
+  0% { transform: scale(.76); opacity: .95; }
+  100% { transform: scale(1.42); opacity: 0; }
 }
 .head {
   position: absolute;
@@ -721,20 +814,20 @@ h1 span {
   z-index: 3;
   background: transparent;
   border: 0;
-  font: 66px Bangers, Impact, sans-serif;
+  font: 68px Bangers, Impact, sans-serif;
   color: var(--yellow);
   -webkit-text-stroke: 3px #111;
   transform: rotate(-10deg);
   text-shadow: 6px 6px 0 #111;
   cursor: pointer;
-  animation: powFloat 3.6s ease-in-out infinite;
+  animation: powFloat 2.2s ease-in-out infinite;
   transition: transform .18s ease, color .3s ease;
 }
 @keyframes powFloat {
-  0%, 100% { transform: rotate(-10deg) translateY(0); }
-  50% { transform: rotate(-6deg) translateY(-5px); }
+  0%, 100% { transform: rotate(-11deg) translateY(0) scale(1); }
+  50% { transform: rotate(-4deg) translateY(-10px) scale(1.09); }
 }
-.pow:hover { transform: rotate(-3deg) scale(1.12); }
+.pow:hover { transform: rotate(-2deg) scale(1.16); }
 
 /* Lower Stage Row: BIG Star Portrait + Sticker NEVER collide */
 .hero-stage-bottom {
@@ -745,6 +838,7 @@ h1 span {
   justify-content: space-between;
   gap: 18px;
   width: 100%;
+  perspective: 900px;
 }
 .id-card {
   position: relative;
@@ -753,13 +847,19 @@ h1 span {
   background: #fff;
   border: 5px solid #111;
   box-shadow: 11px 11px 0 #111, -4px -4px 0 var(--cyan);
-  transform: rotate(-2.5deg);
+  transform: rotate(-2.4deg) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   padding: 12px 12px 15px;
-  transition: transform .25s ease, box-shadow .25s ease, background .35s ease, border-color .35s ease;
+  animation: idCardFloat 3.8s ease-in-out infinite;
+  transition: transform .14s ease-out, box-shadow .25s ease, background .35s ease, border-color .35s ease;
+  will-change: transform, translate;
+}
+@keyframes idCardFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
 }
 .id-card:hover {
-  transform: rotate(-0.5deg) translateY(-6px) scale(1.02);
-  box-shadow: 14px 14px 0 var(--red), -5px -5px 0 var(--cyan);
+  transform: rotate(-0.5deg) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.03);
+  box-shadow: 15px 15px 0 var(--red), -5px -5px 0 var(--cyan);
 }
 .id-top-tag {
   position: absolute;
@@ -787,11 +887,31 @@ h1 span {
   box-shadow: 0 3px 0 #111;
 }
 .id-card .id-photo {
+  position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   border: 3px solid #111;
   overflow: hidden;
   background: #0c1520;
+}
+.id-card .id-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.id-card .id-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 22%, rgba(255, 255, 255, .28) 48%, transparent 72%);
+  transform: translateX(-140%);
+  animation: photoSheen 4.4s ease-in-out 1s infinite;
+  pointer-events: none;
+}
+@keyframes photoSheen {
+  0%, 68% { transform: translateX(-140%); }
+  100% { transform: translateX(150%); }
 }
 .id-label {
   font: 800 13px Inter, sans-serif;
@@ -821,6 +941,12 @@ h1 span {
   flex-direction: column;
   max-width: 185px;
   flex-shrink: 0;
+  animation: stickerFloat 3.4s ease-in-out .6s infinite;
+  transition: translate .16s ease-out, transform .2s ease;
+}
+@keyframes stickerFloat {
+  0%, 100% { transform: rotate(-4deg) translateY(0); }
+  50% { transform: rotate(-1.5deg) translateY(-7px); }
 }
 .hero-sticker strong {
   font: 26px Bangers, Impact, sans-serif;
@@ -1954,7 +2080,7 @@ footer {
   .hero-stage-bottom {
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 20px;
   }
   .id-card { width: min(268px, 82vw); padding: 11px 11px 14px; }
   .id-label { font-size: 12.5px; }
@@ -2961,6 +3087,21 @@ html[data-theme="venom"] .caption {
 html[data-theme="venom"] h1 {
   color: #f8fafc;
   text-shadow: 6px 6px 0 #000, -3px -2px 0 rgba(192, 132, 252, .65);
+  animation: heroComicDrop .62s cubic-bezier(.22, 1.18, .36, 1) .12s both, comicGlitchVenom 4.8s ease-in-out 1.4s infinite;
+}
+@keyframes comicGlitchVenom {
+  0%, 90%, 100% {
+    text-shadow: 6px 6px 0 #000, -3px -2px 0 rgba(192, 132, 252, .65);
+  }
+  92% {
+    text-shadow: 9px 6px 0 #000, -6px -3px 0 #c084fc, 5px -2px 0 #38bdf8;
+  }
+  94% {
+    text-shadow: 4px 7px 0 #000, 6px -2px 0 #38bdf8, -5px 2px 0 #9333ea;
+  }
+  96% {
+    text-shadow: 6px 6px 0 #000, -4px -2px 0 #c084fc;
+  }
 }
 html[data-theme="venom"] h1 span {
   color: #c084fc;
