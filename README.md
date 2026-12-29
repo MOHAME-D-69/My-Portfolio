@@ -39,7 +39,8 @@ An interactive Spider-Man / Spider-Verse comic-book portfolio showcasing AI auto
 
 | File | Location |
 |---|---|
-| `images/profile.jpg` | Hero comic ID card |
+| `images/profile.jpg` | Hero comic ID card (Spider-Man Mode) |
+| `images/profile-venom.jpg` | Hero comic ID card (Venom Symbiote Dark Mode crossfade) |
 | `images/alsaeh-whatsapp.jpg` | Alsaeh (السايح) 205-node flagship mission card |
 | `images/edith.jpg` | EDITH V4.0 multi-agent MCP mission card |
 | `images/shopify-automation.png` | Shopify AI Store Assistant mission card |

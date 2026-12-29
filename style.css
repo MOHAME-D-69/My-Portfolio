@@ -900,6 +900,18 @@ html[data-theme="venom"] .speed-lines {
   object-fit: cover;
   display: block;
 }
+.id-card .id-photo .id-photo-venom {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity .5s ease, transform .5s ease;
+  pointer-events: none;
+}
+html[data-theme="venom"] .id-card .id-photo .id-photo-venom {
+  opacity: 1;
+  transform: scale(1);
+}
 .id-card .id-photo::after {
   content: "";
   position: absolute;
