@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261229g">
+<link rel="stylesheet" href="style.css?v=20261229h">
 <script>
 try {
   if (localStorage.getItem("my_portfolio_theme") === "venom") {
@@ -64,9 +64,21 @@ function handleImgError(el, label) {
   </nav>
 
   <div class="header-actions">
-    <button type="button" class="web-btn symbiote-toggle" id="symbioteToggle" aria-pressed="false" title="Switch between Spider-Man Mode & Venom Symbiote Dark Mode">
+    <button type="button" class="web-btn symbiote-toggle" id="symbioteToggle" aria-pressed="false" title="Switch between Spider-Man Mode & Venom Symbiote Dark Mode (with Venom Voice)">
       <span class="sym-eye-icon" aria-hidden="true"></span>
       <span class="sym-label">VENOM MODE</span>
+    </button>
+    <button type="button" class="web-btn sfx-mute-btn" id="sfxMuteBtn" aria-pressed="false" title="Mute or unmute Venom voice & web SFX" aria-label="Toggle Sound Effects">
+      <svg class="sfx-icon-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+      <svg class="sfx-icon-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
     </button>
     <button type="button" class="web-btn thwip-trigger" id="shootWebBtn" title="Fire Web-Shooter / Symbiote Tendril FX">
       <span id="thwipLabel">THWIP!</span>
@@ -98,6 +110,7 @@ function handleImgError(el, label) {
     <a href="#contact">07 · CALL ME</a>
     <div class="mobile-drawer-cta">
       <button type="button" class="comic-btn dark-outline mobile-sym-btn" id="mobileSymbioteToggle">VENOM DARK MODE</button>
+      <button type="button" class="comic-btn dark-outline mobile-sfx-btn" id="mobileSfxMuteBtn">SFX: ON</button>
       <a class="comic-btn yellow" href="https://github.com/MOHAME-D-69" target="_blank" rel="noopener noreferrer">GITHUB &#8599;</a>
       <a class="comic-btn red" href="#contact">SHOOT A WEB &#8599;</a>
     </div>
@@ -785,6 +798,6 @@ function handleImgError(el, label) {
 <script src="missions-data.js?v=20261229f"></script>
 <script src="sandbox-data.js?v=20261229f"></script>
 <script src="sandbox.js?v=20261229f"></script>
-<script src="script.js?v=20261229f"></script>
+<script src="script.js?v=20261229h"></script>
 </body>
 </html>

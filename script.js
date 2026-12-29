@@ -158,6 +158,153 @@
     return document.documentElement.getAttribute("data-theme") === "venom";
   }
 
+  /* ---------------------------------------------------------
+     4B. Venom Voice ("We Are Venom") & Spider-Man Web SFX Engine
+  --------------------------------------------------------- */
+  var sfxMuted = false;
+  try {
+    sfxMuted = localStorage.getItem("my_portfolio_sfx") === "muted";
+  } catch (e) {}
+
+  var venomAudio = null;
+  var audioCtx = null;
+
+  function initVenomAudio() {
+    if (venomAudio) return venomAudio;
+    try {
+      venomAudio = new Audio("audio/we-are-venom.mp3?v=20261229h");
+      venomAudio.preload = "auto";
+      venomAudio.volume = 0.92;
+    } catch (e) {
+      venomAudio = null;
+    }
+    return venomAudio;
+  }
+
+  function getAudioCtx() {
+    if (audioCtx) {
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(function () {});
+      }
+      return audioCtx;
+    }
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    } catch (e) {
+      audioCtx = null;
+    }
+    return audioCtx;
+  }
+
+  function stopVenomVoice() {
+    if (!venomAudio) return;
+    try {
+      venomAudio.pause();
+      venomAudio.currentTime = 0;
+    } catch (e) {}
+  }
+
+  function playVenomVoice() {
+    if (sfxMuted) return;
+    var a = initVenomAudio();
+    if (!a) return;
+    try {
+      a.currentTime = 0;
+      var p = a.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    } catch (e) {}
+  }
+
+  function playWebSfx(venomStyle) {
+    if (sfxMuted) return;
+    var ac = getAudioCtx();
+    if (!ac) return;
+    try {
+      var now = ac.currentTime;
+      var dur = venomStyle ? 0.28 : 0.16;
+      var bufSize = Math.floor(ac.sampleRate * dur);
+      var buffer = ac.createBuffer(1, bufSize, ac.sampleRate);
+      var ch = buffer.getChannelData(0);
+      for (var i = 0; i < bufSize; i++) {
+        ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * (venomStyle ? 0.45 : 0.3)));
+      }
+      var noise = ac.createBufferSource();
+      noise.buffer = buffer;
+
+      var filter = ac.createBiquadFilter();
+      filter.type = "bandpass";
+      if (venomStyle) {
+        filter.frequency.setValueAtTime(950, now);
+        filter.frequency.exponentialRampToValueAtTime(160, now + dur);
+        filter.Q.value = 2.4;
+      } else {
+        filter.frequency.setValueAtTime(2400, now);
+        filter.frequency.exponentialRampToValueAtTime(4800, now + dur * 0.5);
+        filter.frequency.exponentialRampToValueAtTime(1100, now + dur);
+        filter.Q.value = 3.2;
+      }
+
+      var gain = ac.createGain();
+      gain.gain.setValueAtTime(venomStyle ? 0.28 : 0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ac.destination);
+      noise.start(now);
+
+      // Add a quick deep thump for Venom tendril or crisp snap for Spider THWIP
+      var osc = ac.createOscillator();
+      var oscGain = ac.createGain();
+      osc.type = venomStyle ? "sawtooth" : "triangle";
+      if (venomStyle) {
+        osc.frequency.setValueAtTime(115, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.24);
+        oscGain.gain.setValueAtTime(0.18, now);
+        oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      } else {
+        osc.frequency.setValueAtTime(720, now);
+        osc.frequency.exponentialRampToValueAtTime(180, now + 0.11);
+        oscGain.gain.setValueAtTime(0.14, now);
+        oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      }
+      osc.connect(oscGain);
+      oscGain.connect(ac.destination);
+      osc.start(now);
+      osc.stop(now + (venomStyle ? 0.26 : 0.13));
+    } catch (e) {}
+  }
+
+  var sfxMuteBtn = document.getElementById("sfxMuteBtn");
+  var mobileSfxMuteBtn = document.getElementById("mobileSfxMuteBtn");
+
+  function syncMuteUI() {
+    if (sfxMuteBtn) {
+      sfxMuteBtn.classList.toggle("is-muted", sfxMuted);
+      sfxMuteBtn.setAttribute("aria-pressed", sfxMuted ? "true" : "false");
+      sfxMuteBtn.title = sfxMuted ? "Unmute Venom voice & web SFX" : "Mute Venom voice & web SFX";
+    }
+    if (mobileSfxMuteBtn) {
+      mobileSfxMuteBtn.textContent = sfxMuted ? "SFX: MUTED" : "SFX: ON";
+    }
+  }
+
+  function toggleMute() {
+    sfxMuted = !sfxMuted;
+    try {
+      localStorage.setItem("my_portfolio_sfx", sfxMuted ? "muted" : "on");
+    } catch (e) {}
+    if (sfxMuted) stopVenomVoice();
+    syncMuteUI();
+    showToast(sfxMuted ? "SOUND FX MUTED" : "SOUND FX ENABLED");
+  }
+
+  syncMuteUI();
+  initVenomAudio();
+  if (sfxMuteBtn) sfxMuteBtn.addEventListener("click", toggleMute);
+  if (mobileSfxMuteBtn) mobileSfxMuteBtn.addEventListener("click", toggleMute);
+
   function copyEmailToClipboard(email) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard
@@ -346,6 +493,7 @@
       var ty = window.innerHeight * (0.35 + Math.random() * 0.35);
       shootWeb(rect.left + rect.width / 2, rect.bottom, tx, ty);
       spawnComicPop(tx, ty);
+      playWebSfx(isVenom());
     });
   }
 
@@ -356,6 +504,11 @@
       var originY = rect.top + rect.height / 2;
       shootWeb(originX - 140, originY + 80, originX, originY);
       spawnComicPop(originX, originY - 12, btn.getAttribute("data-sfx") || (isVenom() ? "CHOMP!" : "POW!"));
+      if (btn.id === "heroPowBtn" && isVenom()) {
+        playVenomVoice();
+      } else {
+        playWebSfx(isVenom());
+      }
     });
   });
 
@@ -438,6 +591,12 @@
       shootWeb(0, window.innerHeight * 0.25, cx - 55, cy, venomMode);
       shootWeb(window.innerWidth, window.innerHeight * 0.25, cx + 55, cy, venomMode);
       spawnComicPop(cx, cy, venomMode ? "WE ARE VENOM!" : "THWIP! BACK IN RED!");
+      if (venomMode) {
+        playVenomVoice();
+      } else {
+        stopVenomVoice();
+        playWebSfx(false);
+      }
     }
   }
 

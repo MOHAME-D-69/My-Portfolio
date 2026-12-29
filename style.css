@@ -262,6 +262,32 @@ nav a.active { color: var(--yellow); }
 }
 .symbiote-toggle:hover .sym-eye-icon { transform: scale(1.16) rotate(-4deg); }
 
+.sfx-mute-btn {
+  padding: 9px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  color: var(--yellow);
+  border-color: #111;
+}
+.sfx-mute-btn .sfx-icon-off { display: none; }
+.sfx-mute-btn.is-muted {
+  background: #2b2f38;
+  color: #9ca3af;
+}
+.sfx-mute-btn.is-muted .sfx-icon-on { display: none; }
+.sfx-mute-btn.is-muted .sfx-icon-off { display: block; }
+html[data-theme="venom"] .sfx-mute-btn {
+  background: #111522;
+  color: #c084fc;
+  border-color: #c084fc;
+}
+html[data-theme="venom"] .sfx-mute-btn.is-muted {
+  color: #64748b;
+  border-color: #475569;
+}
+
 .symbiote-flash {
   position: fixed;
   inset: 0;
@@ -1898,6 +1924,7 @@ footer {
   header { height: 68px; }
   .mobile-drawer { top: 68px; }
   .cta-head { display: none; }
+  .sfx-mute-btn { display: none; }
   .thwip-trigger { padding: 8px 10px; font-size: 9px; }
   .symbiote-toggle { padding: 8px 9px; font-size: 8.5px; }
   .symbiote-toggle .sym-label { display: none; }
