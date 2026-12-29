@@ -3223,17 +3223,3 @@ html[data-theme="venom"] .comic-pop-badge {
   border-color: #f8fafc;
   box-shadow: 4px 4px 0 #9333ea, -3px -3px 0 #38bdf8;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-  .comic-pop-badge {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: translate(-50%, -65%) rotate(-4deg) scale(1) !important;
-  }
-}

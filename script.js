@@ -1,9 +1,6 @@
 (function () {
   "use strict";
 
-  var prefersReducedMotion =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   /* ---------------------------------------------------------
      1. Reliable Scroll Reveal (Never leaves jumped cards invisible)
   --------------------------------------------------------- */
@@ -20,7 +17,7 @@
     });
   }
 
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+  if (!("IntersectionObserver" in window)) {
     revealTargets.forEach(function (el) {
       el.classList.add("in");
     });
@@ -132,7 +129,7 @@
       if (target) {
         e.preventDefault();
         setDrawerOpen(false);
-        target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+        target.scrollIntoView({ behavior: "smooth" });
         setTimeout(sweepVisibleReveals, 280);
       }
     });
@@ -356,11 +353,6 @@
     badge.textContent = text || pool[sfxCursor++ % pool.length];
     badge.style.left = Math.min(window.innerWidth - 78, Math.max(78, x)) + "px";
     badge.style.top = Math.min(window.innerHeight - 54, Math.max(64, y)) + "px";
-    if (prefersReducedMotion) {
-      badge.style.animation = "none";
-      badge.style.opacity = "1";
-      badge.style.transform = "translate(-50%, -65%) rotate(-4deg) scale(1)";
-    }
     popLayer.appendChild(badge);
     setTimeout(function () {
       if (badge.parentNode) badge.parentNode.removeChild(badge);
@@ -376,7 +368,7 @@
       y2: targetY,
       bend: (Math.random() - 0.5) * 90,
       venom: typeof forceVenom === "boolean" ? forceVenom : isVenom(),
-      life: prefersReducedMotion ? 0.5 : 1
+      life: 1
     });
     if (activeWebs.length === 1) requestAnimationFrame(renderWebs);
   }
@@ -578,7 +570,7 @@
     }
 
     if (animate) {
-      if (symbioteFlash && !prefersReducedMotion) {
+      if (symbioteFlash) {
         symbioteFlash.classList.remove("active");
         void symbioteFlash.offsetWidth;
         symbioteFlash.classList.add("active");
@@ -622,7 +614,7 @@
   var heroSun = document.querySelector("#heroStage .sun");
   var spiderRigEl = document.getElementById("spiderRig");
 
-  if (heroSection && !prefersReducedMotion) {
+  if (heroSection) {
     var parallaxRaf = 0;
     heroSection.addEventListener("mousemove", function (e) {
       if (window.innerWidth <= 920) return;
@@ -655,10 +647,6 @@
     var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
     var suffix = el.getAttribute("data-suffix") || "";
     if (isNaN(target)) return;
-    if (prefersReducedMotion) {
-      el.textContent = target.toFixed(decimals) + suffix;
-      return;
-    }
     var duration = 850;
     var start = performance.now();
     function tick(now) {
@@ -671,7 +659,7 @@
     requestAnimationFrame(tick);
   }
 
-  if (countTargets.length && !prefersReducedMotion && "IntersectionObserver" in window) {
+  if (countTargets.length && "IntersectionObserver" in window) {
     var countIO = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {

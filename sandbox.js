@@ -4,9 +4,6 @@
   var apps = window.SANDBOX_APPS;
   if (!Array.isArray(apps) || !apps.length) return;
 
-  var prefersReducedMotion =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   var copy = {
     en: {
       eyebrow: "LIVE EXPERIENCE · TRY IT AS A USER",
@@ -430,7 +427,7 @@
       applyThemeVars(themeTarget, app, state.lang);
       if (onRenderMeta) onRenderMeta(app, prompt, state.lang);
 
-      if (instant || prefersReducedMotion) {
+      if (instant) {
         paintStage(app, prompt, false, prompt.steps.length, true);
         return;
       }
